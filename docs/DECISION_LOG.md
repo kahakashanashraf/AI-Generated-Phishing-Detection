@@ -333,4 +333,8 @@ None of these may be scored before N20.
 - **Request.** The owner approved adding X3 after the manipulation check showed L2 changing the text more than L3.
 - **Code.** It is implemented in 07 (section 5, `exploratory_change_dose.csv`, gate `exploratory_change_dose_computed`), with a supplementary table in 08. It was dry-run in both §3.5 scenarios.
 - **Hold.** As with deviation 15, an independent timestamp comes first: 05-classical, the first detector run, is held until the owner's Zenodo release `v0.3-prescoring`. That release covers deviations 16–18. The other detector runs already wait for the quota reset, and 07 waits for the ratings, so the hold costs no time.
+## D032 — 2026-11-29 — Practical guidance mapping fixed before any detector is scored
+- **Why.** The owner raised that AI-assisted writing is legitimate and should not be flagged, and asked that the paper give a solution.
+- **What.** `paper/PRACTICAL_GUIDANCE_PLAN.md` maps each pre-registered outcome pattern (§7 rows, PE0, H2, PE3, exploratory X3) to the recommendations in the manuscript's Implications section, for filter operators, detector developers and senders. It also fixes three evaluation-practice recommendations that do not depend on the results, and wording rules: no claim beyond the tested scope, exploratory results labelled, and AI-assisted writing never described as suspicious.
+- **Effect on analysis.** None. It is fixed before results so that the recommendations follow the data; it will be included in the `v0.3-prescoring` Zenodo snapshot.
 
