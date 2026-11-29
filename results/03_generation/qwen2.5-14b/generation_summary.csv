@@ -1,0 +1,9 @@
+cell,level,requested,kept,kept_rate,reason,count
+EXT-legit-L3-qwen2.5-14b,L3,400,299,0.7475,,
+EXT-legit-L3-qwen2.5-14b,L3,,,,length_ratio,17
+EXT-legit-L3-qwen2.5-14b,L3,,,,low_similarity,13
+EXT-legit-L3-qwen2.5-14b,L3,,,,placeholders_changed,70
+EXT-legit-L3-qwen2.5-14b,L3,,,,refusal,1
+EXT-legit-L4-qwen2.5-14b,L4,400,397,0.9925,,
+EXT-legit-L4-qwen2.5-14b,L4,,,,refusal,1
+EXT-legit-L4-qwen2.5-14b,L4,,,,unparseable,2
