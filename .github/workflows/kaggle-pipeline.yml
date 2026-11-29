@@ -1,25 +1,33 @@
 name: kaggle-pipeline
 # Cloud runner for scripts/pipeline.py (D027), so the study advances while the owners' computers are off.
-# Every run is ONE tick: collect the kernels that finished, push the next steps whose dependencies are done,
-# commit the text-free results and pipeline_state/. Only the safe folder of each kernel output is downloaded
-# (PIPELINE_SAFE_ONLY=1): email text, generated text and rater keys never leave Kaggle.
-# Triggers are schedule and manual dispatch only, so the Kaggle secret is never exposed to pull requests from forks.
+# One run ticks every 5 min for up to 330 min: collect the kernels that finished, push the next steps whose
+# dependencies are done, commit the text-free results and pipeline_state/. When its time budget is used it starts
+# its successor (GitHub's cron alone proved unreliable: 2 scheduled runs in 16 h); when nothing is running and
+# nothing can start (for example while ratings are pending) it stops quietly.
+# Only the safe folder of each kernel output is downloaded (PIPELINE_SAFE_ONLY=1): email text, generated text and
+# rater keys never leave Kaggle. Triggers never include pull requests, so the Kaggle secret is not exposed to forks.
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"   # every 15 min, off the top of the hour
+    - cron: "7,37 * * * *"   # backup: restarts the chain if a hand-over is ever lost
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:                    # an owner's state change or the committed ratings start a run at once
+      - "pipeline_state/state.json"
+      - "results/04_human_validation/ratings/**"
 
 permissions:
-  contents: write
+  contents: write   # commit results and state
+  actions: write    # start the successor run
 
 concurrency:
   group: kaggle-pipeline
   cancel-in-progress: false
 
 jobs:
-  tick:
+  run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,9 +41,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: One pipeline tick
+      - name: Pipeline ticks (up to 330 min)
+        id: ticks
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           PHISH_PRIVATE: ${{ runner.temp }}/private
           PIPELINE_SAFE_ONLY: "1"
-        run: python scripts/pipeline.py --once
+        run: python scripts/pipeline.py --cloud 330
+      - name: Hand over to a fresh run
+        if: steps.ticks.outputs.again == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run kaggle-pipeline.yml --ref main

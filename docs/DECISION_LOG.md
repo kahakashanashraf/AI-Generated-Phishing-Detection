@@ -316,4 +316,15 @@ None of these may be scored before N20.
   - A unit test covers this.
 - **Checked on the real inputs.** 395 RW and 100 DN items; practice 12 RW (from 43 and 67 available) and 8 DN; both gates pass; no practice item or parent is in the real sample.
 - **Other code checked.** 03 (continuation parent lookup), 05 (M1/M2 positions over training rows only) and 07 (per-cell indexes) use `sample_id` only for lookups within one cell or where the twins hold identical text, so they are not affected. In 08, the attrition analysis would have assigned IN tasks to INFULL-* cells; it is fixed before 08 has ever run.
+## D030 — 2026-11-29 — Cloud runner keeps itself alive; 04-kit done; E2 waits for the quota reset
+- **Runner.** GitHub's cron started only 2 runs in 16 h, so the workflow no longer depends on it.
+  - Each run now ticks every 5 min for up to 330 min, then starts its successor (`gh workflow run` with the job token).
+  - It stops quietly when nothing is running and nothing can start.
+  - A push that changes `pipeline_state/state.json` or the committed ratings also starts a run.
+  - Every tick, local or cloud, first pulls, so all runners share one committed state.
+- **04-kit run 3:** COMPLETED, all gates PASS.
+  - Items: 395 RW and 100 DN (deviation 16); practice: 12 RW and 8 DN.
+  - Key SHA-256 `288655606e6e…`, practice key `2e5355c1d34a…`, rating guide `d8a51d3d8dca…`.
+  - The practice workbooks go to the raters first (docs/HUMAN_VALIDATION_PROTOCOL.md).
+- **Quota.** About 6.5 GPU hours remain this week. EXT3 Qwen (re-run, deviation 17) and EXT3 Phi run now. E2 (Qwen2.5-14B) waits for the weekly reset (not before 2026-12-05 00:10 UTC), so it cannot be cut off mid-run.
 

@@ -12,8 +12,10 @@ State and log live in pipeline_state/ (committed; step names, states and Kaggle 
 can stop and resume.
 
 Usage:
-  python scripts/pipeline.py --once            one tick (what the scheduled GitHub Actions workflow runs; D027)
-  python scripts/pipeline.py [--only a,b]      a local loop that polls every 90 s (never while the workflow is enabled)
+  python scripts/pipeline.py --cloud 330       the GitHub Actions runner (D027): ticks every 5 min for up to 330 min,
+                                               then the workflow starts its successor; stops quietly when idle
+  python scripts/pipeline.py --once            one cloud tick (for testing)
+  python scripts/pipeline.py [--only a,b]      a local loop that polls every 90 s (never while the workflow is active)
 With PIPELINE_SAFE_ONLY=1 (the cloud runner), a finished kernel's outputs are downloaded for its safe folder ONLY,
 so private files (email text, generated text, rater keys) never leave Kaggle.
 """
@@ -39,7 +41,8 @@ SAFE_ONLY = os.environ.get("PIPELINE_SAFE_ONLY") == "1"
 LOCK = PRIVATE / "pipeline.lock"   # local loop only: refreshed every poll; a second local runner exits while it is fresh
 OWNER = "ddipra"
 MAX_SLOTS = 2
-POLL = 90
+POLL = 90           # local loop
+CLOUD_POLL = 300    # cloud loop: gentle on the Kaggle API; runs last hours, so 5 min adds little delay
 sys.path.insert(0, str(REPO / "scripts" / "notebook_builders"))
 from common import kernel_metadata  # noqa: E402
 
@@ -265,48 +268,77 @@ def tick(st: dict, todo: list[str]) -> None:
         save_state(st)
 
 
-def main(only: list[str] | None, once: bool = False) -> int:
+def kaggle_ready() -> int | None:
+    """Cloud runs change nothing unless Kaggle answers for a known, finished kernel. None = ready, else the exit code."""
+    tok = os.environ.get("KAGGLE_API_TOKEN", "")
+    if tok != tok.strip():   # a secret pasted with a trailing newline or space breaks the Authorization header
+        os.environ["KAGGLE_API_TOKEN"] = tok = tok.strip()
+    if not tok and not (Path.home() / ".kaggle").is_dir():
+        print("no Kaggle credentials (repository secret KAGGLE_API_TOKEN is not set): runner inactive, nothing changed")
+        return 0
+    probe = sh(CLI, "kernels", "status", K01, check=False)
+    if "COMPLETE" not in probe:
+        print("Kaggle API not reachable or not authenticated: nothing changed\n" + redact(probe)[-800:])
+        return 1
+    return None
+
+
+def idle(st: dict, todo: list[str]) -> bool:
+    """Nothing is running on Kaggle and nothing can start until an owner action (for example ratings) or a fix."""
+    return not any(st[n]["state"] == "running" for n in todo) and not any(
+        st[n]["state"] == "pending" and all(st.get(d, {}).get("state") == "done" for d in STEPS[n]["deps"])
+        and available(n) for n in todo) and not any(st[n]["state"] == "pending" and not_yet(st[n]) for n in todo)
+
+
+def main(only: list[str] | None, once: bool = False, cloud_minutes: float | None = None) -> int:
+    """Local loop (default), one cloud tick (--once), or a cloud loop of up to N minutes (--cloud N).
+
+    Every iteration re-reads the committed state (after git pull in the cloud), so a state change pushed by the
+    owners is picked up. A cloud loop that ends on its time budget writes again=true to $GITHUB_OUTPUT so the
+    workflow hands over to a fresh run; an idle cloud loop stops quietly (no log line, no commit).
+    """
     PRIVATE.mkdir(parents=True, exist_ok=True)
     STATE_DIR.mkdir(parents=True, exist_ok=True)
-    if once:
-        # the scheduled cloud runner: do nothing at all unless Kaggle answers for a known, finished kernel
-        tok = os.environ.get("KAGGLE_API_TOKEN", "")
-        if tok != tok.strip():   # a secret pasted with a trailing newline or space breaks the Authorization header
-            os.environ["KAGGLE_API_TOKEN"] = tok = tok.strip()
-        if not tok and not (Path.home() / ".kaggle").is_dir():
-            print("no Kaggle credentials (repository secret KAGGLE_API_TOKEN is not set): runner inactive, nothing changed")
-            return 0
-        probe = sh(CLI, "kernels", "status", K01, check=False)
-        if "COMPLETE" not in probe:
-            print("Kaggle API not reachable or not authenticated: nothing changed\n" + redact(probe)[-800:])
-            return 1
-        sh("git", "pull", "--rebase", "--autostash", "-q", "origin", "main")
+    cloud = once or cloud_minutes is not None
+    if cloud:
+        rc = kaggle_ready()
+        if rc is not None:
+            return rc
     else:
         if LOCK.exists() and time.time() - LOCK.stat().st_mtime < 3 * POLL:
             log(f"another runner is active ({LOCK.read_text(encoding='utf-8')}); exiting")
             return 1
         heartbeat()
-    st = load_state()
     todo = [n for n in ORDER if (not only or n in only)]
-    for n in todo:
-        st.setdefault(n, {"state": "pending"})
-    save_state(st)
+    t0, again = time.time(), False
     while True:
+        sh("git", "pull", "--rebase", "--autostash", "-q", "origin", "main")   # one shared state: what any runner committed
+        st = load_state()
+        for n in todo:
+            st.setdefault(n, {"state": "pending"})
         tick(st, todo)
+        save_state(st)
         commit_state()
         if once:
-            return 0
-        if all(st[n]["state"] in ("done", "failed", "blocked") for n in todo):
             break
-        if not any(st[n]["state"] == "running" for n in todo) and not any(
-                st[n]["state"] == "pending" and all(st.get(d, {}).get("state") == "done" for d in STEPS[n]["deps"])
-                and available(n) for n in todo) and not any(
-                st[n]["state"] == "pending" and not_yet(st[n]) for n in todo):
-            log("nothing runnable: waiting for builders or dependencies"); break
-        heartbeat()
-        time.sleep(POLL)
-    log("pipeline stop: " + json.dumps({n: st[n]["state"] for n in todo}))
-    commit_state()
+        if idle(st, todo):
+            if not cloud:
+                log("nothing runnable: waiting for builders or dependencies")
+            print("idle: nothing running and nothing can start; runner stops", flush=True)
+            break
+        if cloud_minutes is not None and time.time() - t0 > cloud_minutes * 60:
+            again = True
+            print("time budget used: handing over to the next run", flush=True)
+            break
+        if not cloud:
+            heartbeat()
+        time.sleep(CLOUD_POLL if cloud else POLL)
+    if not cloud:
+        log("pipeline stop: " + json.dumps({n: st[n]["state"] for n in todo}))
+        commit_state()
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"again={'true' if again else 'false'}\n")
     LOCK.unlink(missing_ok=True)
     return 0
 
@@ -314,8 +346,9 @@ def main(only: list[str] | None, once: bool = False) -> int:
 if __name__ == "__main__":
     only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
     once = "--once" in sys.argv
+    cloud_minutes = float(sys.argv[sys.argv.index("--cloud") + 1]) if "--cloud" in sys.argv else None
     try:
-        sys.exit(main(only, once))
+        sys.exit(main(only, once, cloud_minutes))
     except Exception:   # record the reason (committed, so the cloud runner's crash is visible too), release the lock
         import traceback
         log("CRASH: " + " | ".join(traceback.format_exc().splitlines())[-1500:])   # log() redacts tokens and paths

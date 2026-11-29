@@ -7,9 +7,10 @@ from common import code, env_cell, header, md, params_cell, selftest_cell, write
 
 OUT, COMMIT, GEN = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 MODE = sys.argv[4] if len(sys.argv) > 4 else "main"
-assert MODE in ("main", "cont", "ext3", "e2"), MODE
-CONT = MODE == "cont"                                   # deviation 14: continuation of a partial run
-TASK_SET = MODE if MODE in ("ext3", "e2") else "main"   # deviation 15: exploratory extensions E1 (ext3) and E2 (e2)
+assert MODE in ("main", "cont", "ext3", "e2", "ext3-cont", "e2-cont"), MODE
+CONT = MODE == "cont" or MODE.endswith("-cont")         # deviation 14 (and 17: also for the extension task sets)
+_BASE = MODE.removesuffix("-cont")
+TASK_SET = _BASE if _BASE in ("ext3", "e2") else "main"   # deviation 15: exploratory extensions E1 (ext3) and E2 (e2)
 assert TASK_SET != "e2" or GEN == "qwen2.5-14b", "E2 is defined for Qwen2.5-14B only"
 OUTSTEM = f"{GEN}__ext3" if TASK_SET == "ext3" else GEN
 PARAMS = {
@@ -18,7 +19,8 @@ PARAMS = {
     "SEED": 2026,
     "GENERATOR": GEN,
     "GENERATORS": {
-        "qwen2.5-7b": {"repo": "Qwen/Qwen2.5-7B-Instruct", "role": "test", "kv_budget_gb": 6.0, "dtype": "float16"},
+        # deviation 17: 6.0 -> 4.5 after the EXT3 run ran out of memory at 6.0 (the complete main run used 6.0)
+        "qwen2.5-7b": {"repo": "Qwen/Qwen2.5-7B-Instruct", "role": "test", "kv_budget_gb": 4.5, "dtype": "float16"},
         # deviation 12: Phi in float16 (float32 needed > 12 h); KV budgets use the memory left after the weights
         # deviation 14: KV budgets leave headroom for outputs longer than the batching estimate
         "phi-3.5-mini": {"repo": "microsoft/Phi-3.5-mini-instruct", "role": "test", "kv_budget_gb": 9.0, "dtype": "float16"},
@@ -38,7 +40,7 @@ PARAMS = {
     "OUTPUT_STEM": OUTSTEM,          # file and folder stem of this run's outputs
     "EXTENSION_LEVELS": ["L3", "L4"],
     "E2_N_PARENTS": 400,
-    "RETRY_REASONS": ["not_run_time_limit", "oom"],   # technical failures, never §3.4 quality exclusions
+    "RETRY_REASONS": ["not_run_time_limit", "oom", "not_run_cuda_error"],   # technical failures, never §3.4 quality exclusions
     "EXPECTED_VERSIONS": {"sklearn": "1.6.1", "transformers": "5.20.2", "sentence_transformers": "5.7.0"},
 }
 
@@ -208,14 +210,24 @@ def run_batch(batch):
     n_new = (out[:, enc["input_ids"].shape[1]:] != tok.pad_token_id).sum(dim=1).tolist()
     return [(r, t, n) for r, t, n in zip(batch, texts, n_new)]
 
-results, new_tokens = [], 0
+results, new_tokens, CUDA_ERROR = [], 0, None
 for bi, batch in enumerate(batches):
     if time.time() - T0 > MAX_GEN_SECONDS:   # time guard: record the rest as not run, so nothing already generated is lost
         for b2 in batches[bi:]:
             results += [(r, None, "not_run_time_limit") for r in b2]
         log(f"TIME GUARD at batch {bi+1}/{len(batches)}: {sum(len(b2) for b2 in batches[bi:])} tasks not run")
         break
-    for r, text, n in run_batch(batch):
+    try:
+        outs = run_batch(batch)
+    except RuntimeError as e:   # deviation 17: a sticky CUDA fault (for example "unspecified launch failure") poisons the
+        if "cuda" not in str(e).lower():   # context; record the rest as not run so the finished tasks are kept
+            raise
+        CUDA_ERROR = f"{type(e).__name__}: {str(e).strip().splitlines()[0][:200]}"
+        for b2 in batches[bi:]:
+            results += [(r, None, "not_run_cuda_error") for r in b2]
+        log(f"CUDA ERROR at batch {bi+1}/{len(batches)} ({CUDA_ERROR}): {sum(len(b2) for b2 in batches[bi:])} tasks not run")
+        break
+    for r, text, n in outs:
         if text is None:
             results.append((r, None, "oom")); continue
         new_tokens += n
@@ -236,7 +248,7 @@ md("## 3. Cosine similarity filter (L1–L3) and manipulation check (deviation 5
 code("""
 from sentence_transformers import SentenceTransformer
 EMBED_REV = PREV["embed_revision"] if CONTINUATION else api.model_info(EMBED_REPO).sha
-embedder = SentenceTransformer(EMBED_REPO, revision=EMBED_REV, device="cuda:0")
+embedder = SentenceTransformer(EMBED_REPO, revision=EMBED_REV, device="cpu" if CUDA_ERROR else "cuda:0")   # deviation 17
 def emb(texts): return embedder.encode(texts, batch_size=128, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
 
 passed = [(r, res) for r, res, why in results if why is None]
@@ -327,10 +339,17 @@ safe_blob = "\\n".join(p.read_text(encoding="utf-8") for p in SAFE.glob("*") if 
 probe = random.Random(SEED).sample(final, min(300, len(final))) if final else []
 leaks = sum(1 for r in probe if len(textnorm.normalize(r["body"])) >= 40 and textnorm.normalize(r["body"])[:40] in textnorm.normalize(safe_blob))
 gates = {"privacy_no_text_in_safe_outputs": leaks == 0,
-         "every_task_attempted": not any(why == "not_run_time_limit" for _, _, why in results)}
+         "every_task_attempted": not any(why in ("not_run_time_limit", "not_run_cuda_error") for _, _, why in results)}
 ATTRITION = {c: round(kept[c] / requested[c], 4) for c in sorted(requested) if kept[c] / requested[c] < ATTRITION_FLAG_BELOW}
+def _gpu_names():
+    try:
+        return [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+    except Exception as e:   # after a CUDA fault the device may not answer
+        return [f"unavailable after CUDA error: {type(e).__name__}"]
+STATUS = ("COMPLETED" if all(gates.values()) else "COMPLETED_WITH_GATE_FAILURES" if not gates["privacy_no_text_in_safe_outputs"]
+          else "PARTIAL_CUDA_ERROR" if CUDA_ERROR else "PARTIAL_TIME_LIMIT")
 manifest.write_json(SAFE / "run_manifest.json", {
-    "notebook": f"03_Graded_AI_Assistance_Generation[{OUTPUT_STEM}]", "task_set": TASK_SET, "status": "COMPLETED" if all(gates.values()) else ("PARTIAL_TIME_LIMIT" if gates["privacy_no_text_in_safe_outputs"] else "COMPLETED_WITH_GATE_FAILURES"),
+    "notebook": f"03_Graded_AI_Assistance_Generation[{OUTPUT_STEM}]", "task_set": TASK_SET, "status": STATUS, "cuda_error": CUDA_ERROR,
     "attrition_flags_kept_rate_below_0.80": ATTRITION, "private_files_sha256": PRIVATE_HASHES,
     "gates": gates, "generator": GENERATOR, "model_repo": CFG["repo"], "model_revision": REV, "role": CFG["role"],
     "dtype": CFG["dtype"], "decoding": generation.DECODING, "seeding": "per batch (deviation 2)",
@@ -338,7 +357,7 @@ manifest.write_json(SAFE / "run_manifest.json", {
     "records_01_sha256": RECORDS_01_SHA256, "phishbench_commit": CODE_COMMIT,
     "requests": N_ALL_REQUESTS, "requests_this_run": len(requests), "kept": len(final), "batches": len(batches), "new_tokens": new_tokens,
     "continuation_of": ({k: v for k, v in PREV.items() if k not in ("final", "rejected", "reasons")} | {"redo_tasks": len(REDO)}) if CONTINUATION else None,
-    "runtime_seconds": round(time.time() - T0, 1), "gpus": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
+    "runtime_seconds": round(time.time() - T0, 1), "gpus": _gpu_names(),
     "params": PARAMS, "environment": ENV, "selftest": SELFTEST, "files": manifest.file_hashes(SAFE),
 })
 log("gates", gates)

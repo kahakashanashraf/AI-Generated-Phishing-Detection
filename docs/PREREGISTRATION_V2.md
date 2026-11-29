@@ -494,3 +494,14 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - *Effect on §3.5:* the label-preservation rate per generator rests on 197–198 instead of 200 items, so the rule and its threshold are unchanged.
 - *Why:* deviation 9 fixed the stratum size but not the case of a stratum that is smaller than its target.
 
+**Deviation 17 (2026-11-29, before any detector is trained or scored): a CUDA fault no longer loses a generation run.**
+- *Finding:* the first E1 run of Qwen2.5-7B (EXT3) ran out of GPU memory at batch 22 of 33 (672 of 1,000 tasks done). The recovery's `torch.cuda.empty_cache()` then raised "CUDA error: unspecified launch failure". That error poisons the CUDA context, so the kernel stopped and wrote no output. The deviation-14 recovery had not met a real out-of-memory event before: the Phi continuation and OLMo had none.
+- *Safety net:*
+  - A CUDA error raised by a batch stops generation. That batch and every later one are recorded as `not_run_cuda_error`.
+  - The cosine filter then runs on CPU, and the outputs are written with status `PARTIAL_CUDA_ERROR`.
+  - `not_run_cuda_error` joins the technical retry reasons, and continuation is also available for the extension task sets (`ext3-cont`, `e2-cont`). A continuation redoes exactly those tasks with the same model and embedder revisions.
+  - §3.4 quality exclusions are never redone.
+- *Headroom:* Qwen2.5-7B's batching KV budget is lowered from 6.0 to 4.5 GB, as deviation 14 did for Phi and OLMo. This affects only the EXT3 run, because the main Qwen run is complete. Batching changes run time, not the decoding settings.
+- *Re-run:* the lost EXT3 Qwen run produced no data and is re-run from the start.
+- *Checked:* a dry run injected a CUDA fault at batch 2. The run ended `PARTIAL_CUDA_ERROR` with every task kept or excluded with a reason, and an `ext3-cont` run redid exactly the 11 tasks not run and completed.
+

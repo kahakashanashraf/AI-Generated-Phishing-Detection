@@ -33,7 +33,7 @@
     "state": "pending"
   },
   "05-classical": {
-    "state": "blocked"
+    "state": "pending"
   },
   "07": {
     "state": "pending"
@@ -97,16 +97,21 @@
     "finished": "2026-11-28T15:01:32.702632+00:00"
   },
   "03-ext3-qwen2.5-7b": {
-    "state": "failed",
-    "pushed": "2026-11-28T15:03:18.710767+00:00",
-    "commit": "b10744b6caca1f04191376b1c3d7262f9915cd75",
-    "finished": "2026-11-28T15:42:22.145607+00:00"
+    "state": "pending",
+    "note": "run 1 lost to a CUDA fault after OOM (no outputs); re-run with deviation 17",
+    "previous": {
+      "state": "failed",
+      "pushed": "2026-11-28T15:03:18.710767+00:00",
+      "commit": "b10744b6caca1f04191376b1c3d7262f9915cd75",
+      "finished": "2026-11-28T15:42:22.145607+00:00"
+    }
   },
   "03-ext3-phi-3.5-mini": {
     "state": "pending"
   },
   "03-e2-qwen2.5-14b": {
     "state": "pending",
-    "note": "hold released 2026-11-28: deviation 15 timestamped by Zenodo v0.2-extensions 10.5281/zenodo.24629702 (D026)"
+    "not_before": "2026-12-05T00:10:00+00:00",
+    "note": "waits for the weekly GPU quota reset (D030)"
   }
 }
