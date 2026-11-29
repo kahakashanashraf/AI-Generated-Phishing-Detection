@@ -35,8 +35,10 @@
     "note": "GPU-heavy (05-transformers about 8-9 h in two shards): starts after the weekly reset so no run is cut off by the quota"
   },
   "05-classical": {
-    "state": "pending",
-    "note": "released after Zenodo v0.3-prescoring 10.5281/zenodo.24653349 (D033)"
+    "state": "running",
+    "note": "released after Zenodo v0.3-prescoring 10.5281/zenodo.24653349 (D033)",
+    "pushed": "2026-11-29T14:04:06.659461+00:00",
+    "commit": "eed5e2512a55e1943c82dc9944015a03bc496145"
   },
   "07": {
     "state": "pending"
