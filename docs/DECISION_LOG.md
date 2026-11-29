@@ -337,4 +337,12 @@ None of these may be scored before N20.
 - **Why.** The owner raised that AI-assisted writing is legitimate and should not be flagged, and asked that the paper give a solution.
 - **What.** `paper/PRACTICAL_GUIDANCE_PLAN.md` maps each pre-registered outcome pattern (§7 rows, PE0, H2, PE3, exploratory X3) to the recommendations in the manuscript's Implications section, for filter operators, detector developers and senders. It also fixes three evaluation-practice recommendations that do not depend on the results, and wording rules: no claim beyond the tested scope, exploratory results labelled, and AI-assisted writing never described as suspicious.
 - **Effect on analysis.** None. It is fixed before results so that the recommendations follow the data; it will be included in the `v0.3-prescoring` Zenodo snapshot.
+## D033 — 2026-11-29 — Deviations 16–18 and D032 timestamped on Zenodo; first detector run released
+- **Record.** GitHub release `v0.3-prescoring` (tag at commit 4acfe29, which contains deviations 16–18, D031 and D032) was archived by Zenodo as **10.5281/zenodo.24653349** (same concept DOI 10.5281/zenodo.24627572). It was created on 2026-11-29 at 14:00:45 UTC.
+- **Timing.** No detector had been trained or scored. 05-classical was on hold (D031), and 06 and 05-transformers wait for the quota reset.
+- **Generation status at this point.** Every 03 run is complete:
+  - main: Qwen, Phi via its continuation, OLMo;
+  - E1: EXT3 Qwen and Phi;
+  - E2: Qwen2.5-14B, COMPLETED with all gates passing, 1.7 h.
+- **Action.** 05-classical (CPU session) is released.
 

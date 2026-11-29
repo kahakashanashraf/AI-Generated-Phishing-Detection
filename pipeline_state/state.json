@@ -35,8 +35,8 @@
     "note": "GPU-heavy (05-transformers about 8-9 h in two shards): starts after the weekly reset so no run is cut off by the quota"
   },
   "05-classical": {
-    "state": "hold",
-    "note": "waits for the owner's Zenodo release v0.3-prescoring (timestamp of deviations 16-18) before any detector is trained (D031)"
+    "state": "pending",
+    "note": "released after Zenodo v0.3-prescoring 10.5281/zenodo.24653349 (D033)"
   },
   "07": {
     "state": "pending"

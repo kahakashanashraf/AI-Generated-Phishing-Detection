@@ -505,7 +505,7 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - *Re-run:* the lost EXT3 Qwen run produced no data and is re-run from the start.
 - *Checked:* a dry run injected a CUDA fault at batch 2. The run ended `PARTIAL_CUDA_ERROR` with every task kept or excluded with a reason, and an `ext3-cont` run redid exactly the 11 tasks not run and completed.
 
-**Deviation 18 (2026-11-29, before any detector is trained or scored): an exploratory dose analysis based on measured change.**
+**Deviation 18 (2026-11-29, before any detector is trained or scored): an exploratory dose analysis based on measured change.** Deviations 16–18 are timestamped by Zenodo 10.5281/zenodo.24653349 (`v0.3-prescoring`, D033).
 - *Finding:* the manipulation check (deviation 5) expected the similarity order L1 > L2 > L3 > L4. It found L1 > L3 > L2 > L4 for both test generators. Median cosine to the parent on EXT legitimate mail:
   - Qwen: L1 0.99, L2 0.95, L3 0.98, L4 0.54.
   - Phi: L1 0.98, L2 0.89, L3 0.95, L4 0.48.
