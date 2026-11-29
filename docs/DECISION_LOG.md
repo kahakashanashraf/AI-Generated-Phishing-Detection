@@ -345,4 +345,18 @@ None of these may be scored before N20.
   - E1: EXT3 Qwen and Phi;
   - E2: Qwen2.5-14B, COMPLETED with all gates passing, 1.7 h.
 - **Action.** 05-classical (CPU session) is released.
+## D034 — 2026-11-29 — External pre-results review answered (deviation 19)
+- **Input.** A methodological review of the study plan, done without access to scores (overall 77/100, "major revision before final evaluation").
+- **Owner decision.** Implement all adoptable recommendations. For the optional extra human work, the owner left the choice to us: an external rater only if someone outside the author team is found; the rejected-output audit is impossible because the rejected texts were never stored.
+- **Already in place.** The reviewer could not see these in the plan document:
+  - §3.3 decontamination across R1 and R2, with cross-cell link reports;
+  - complete-case parents for PE0 and PE1;
+  - cluster bootstrap by parent;
+  - the exact criterion (a);
+  - per-row ID-only predictions;
+  - human-validation rates by generator, source and label, with pre-adjudication κ;
+  - the attrition model in 08.
+- **Adopted.** Deviation 19 (a)–(i): the clustered McNemar correction (a real flaw found by the review), more conservative claim wording, the categorical GEE, the margin rationale and ±1/±2 pp sensitivity, the mitigation floor rule, generator-specific results, sensitivity analyses S1–S6, DN rates by source, and the licence table (Greco24 licence corrected).
+- **Not adopted.** A closed model, a new generator family and a new contemporary corpus: these are limitations.
+- **Next.** The owner makes the Zenodo release `v0.4-prescoring` before 07 runs. 06 and the 05 transformer shards run after the 5 Dec quota reset, with no change to their code.
 

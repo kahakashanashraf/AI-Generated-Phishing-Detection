@@ -29,6 +29,11 @@ PARAMS = {
     "DECISIONS_PATH": "results/04_human_validation/score/decisions.json",   # §3.5 rule input (deviation 13)
     # deviation 18: the embedder of the 03 cosine filter, at the revision recorded in the 03 run manifests
     "CHANGE_EMBEDDER": {"repo": "sentence-transformers/all-MiniLM-L6-v2", "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"},
+    # deviation 19 (fixed before 07 ever ran, after an external pre-results review)
+    "MCNEMAR_METHOD": "parent-clustered McNemar (Durkalski et al. 2003); pairs pooled over generators share parents",
+    "TOST_SENSITIVITY_MARGINS": [0.01, 0.02],
+    "TRAIN_CELLS": ["train_r1", "val_r1", "train_r1_rw", "val_r1_rw", "train_r2_extra", "val_r2_extra", "train_r2_sens_nigerian"],
+    "CONTAINMENT_THRESHOLD": 0.80, "CONTAINMENT_MAX_POSTING": 500, "CONTAINMENT_MIN_SHINGLES": 10,
 }
 
 cells = [
@@ -128,11 +133,15 @@ for analysis, gens in ANALYSES:
             long = t.melt(id_vars=["parent", "generator"], value_vars=list(LEVEL_SCORE), var_name="level", value_name="dec")
             g = stats.gee_trend(long["dec"], long["level"].map(LEVEL_SCORE), long["generator"], long["parent"])
             fpr = {L: float(t[L].mean()) if len(t) else None for L in LEVEL_SCORE}
-            mc = {L: stats.mcnemar_exact(*stats.paired_discordance(t["L0"], t[L])) for L in ("L1", "L2", "L3", "L4")}
+            # deviation 19: pooled generators repeat each parent, so the level contrasts use the parent-clustered McNemar
+            mc = {L: stats.mcnemar_clustered(t["parent"], t["L0"], t[L])["p"] for L in ("L1", "L2", "L3", "L4")}
+            gc = stats.gee_categorical(long["dec"], long["level"], long["generator"], long["parent"])   # deviation 19, secondary
             PE0.append({"analysis": analysis, "generators": "+".join(gens), "regime": tag, "detector": det, "model": model,
                         "complete_parents": int(t["parent"].nunique()) if len(t) else 0,
                         **{f"fpr_{L}": v for L, v in fpr.items()}, **{f"gee_{k}": v for k, v in g.items()},
-                        **{f"mcnemar_p_{L}": v for L, v in mc.items()}, **{f"holm_p_{L}": v for L, v in stats.holm(mc).items()}})
+                        **{f"mcnemar_p_{L}": v for L, v in mc.items()}, **{f"holm_p_{L}": v for L, v in stats.holm(mc).items()},
+                        "mcnemar_method": MCNEMAR_METHOD, "gee_categorical_status": gc["status"],
+                        "gee_categorical_joint_p": gc.get("joint_wald_p"), "gee_categorical_per_level": json.dumps(gc.get("per_level"))})
             todo = [("L3", PE1, t, analysis, gens)]
             if analysis == "primary":
                 todo.append(("L4", PE2, level_table(model, "EXT", TEST_GENERATORS), "primary", TEST_GENERATORS))
@@ -144,16 +153,35 @@ for analysis, gens in ANALYSES:
                                   "ci95": None, "mcnemar_p": None, "n01": 0, "n10": 0, "tost_p": None, "tost_equivalent": False})
                     continue
                 boot = stats.cluster_bootstrap_delta(par, a, b, iterations=BOOTSTRAP_B, seed=SEED, return_draws=True)
-                n01, n10 = stats.paired_discordance(a, b)
+                mcc = stats.mcnemar_clustered(par, a, b)   # deviation 19: parent-clustered (pooled generators repeat parents)
                 store.append({**row, "status": "ok", "fpr_L0": float(np.mean(a)), f"fpr_{L}": float(np.mean(b)), "delta": boot["delta"],
-                              "ci90": boot["ci90"], "ci95": boot["ci95"], "mcnemar_p": stats.mcnemar_exact(n01, n10), "n01": n01, "n10": n10,
-                              "tost_p": stats.bootstrap_tost_p(boot["draws"], TOST_MARGIN), "tost_equivalent": stats.tost_equivalent(boot, TOST_MARGIN)})
+                              "ci90": boot["ci90"], "ci95": boot["ci95"], "mcnemar_p": mcc["p"], "mcnemar_method": MCNEMAR_METHOD,
+                              "n01": mcc["n01"], "n10": mcc["n10"],
+                              "tost_p": stats.bootstrap_tost_p(boot["draws"], TOST_MARGIN), "tost_equivalent": stats.tost_equivalent(boot, TOST_MARGIN),
+                              **{f"tost_equivalent_{int(round(m * 100))}pp": stats.tost_equivalent(boot, m) for m in TOST_SENSITIVITY_MARGINS},
+                              "extra_alerts_per_10k_legit": boot["delta"] * 10000})
 for store, key in ((PE1, "tost_p"), (PE2, "mcnemar_p")):
     for an, tag in sorted({(r["analysis"], r["regime"]) for r in store}):
         grp = [r for r in store if r["analysis"] == an and r["regime"] == tag]
         adj = stats.holm({r["detector"]: r[key] for r in grp if r[key] is not None}) if any(r[key] is not None for r in grp) else {}
         for r in grp:
             r[f"holm_{key}"] = adj.get(r["detector"])
+# deviation 19: generator-specific PE1/PE2 (secondary, not Holm-adjusted). One generator = one pair per parent,
+# so the exact McNemar test is valid here.
+PEG = []
+for det, model in PRIMARY.items():
+    for g in TEST_GENERATORS:
+        tg = level_table(model, "EXT", [g])
+        for L, ep in (("L3", "PE1_by_generator"), ("L4", "PE2_by_generator")):
+            row = {"endpoint": ep, "generator": g, "detector": det, "model": model, "n_pairs": int(len(tg)),
+                   "rw_results_role": HV["decisions"].get(g, {}).get("rw_results_role") if L == "L3" else "not_applicable"}
+            if not len(tg):
+                PEG.append({**row, "status": "not_estimable_no_pairs"}); continue
+            bg = stats.cluster_bootstrap_delta(tg["parent"].values, tg["L0"].values, tg[L].values, iterations=BOOTSTRAP_B, seed=SEED)
+            PEG.append({**row, "status": "ok", "fpr_L0": float(tg["L0"].mean()), "fpr_level": float(tg[L].mean()), "delta": bg["delta"],
+                        "ci90": bg["ci90"], "ci95": bg["ci95"], "mcnemar_exact_p": stats.mcnemar_exact(*stats.paired_discordance(tg["L0"], tg[L])),
+                        "tost_equivalent_3pp": stats.tost_equivalent(bg, TOST_MARGIN)})
+pd.DataFrame(PEG).to_csv(SAFE / "pe_per_generator.csv", index=False, lineterminator="\\n")
 pd.DataFrame(PE0).to_csv(SAFE / "pe0_dose_response.csv", index=False, lineterminator="\\n")
 pd.DataFrame(PE1).to_csv(SAFE / "pe1_rewrite_equivalence.csv", index=False, lineterminator="\\n")
 pd.DataFrame(PE2).to_csv(SAFE / "pe2_compose_effect.csv", index=False, lineterminator="\\n")
@@ -181,7 +209,8 @@ def compare(base, alt, cells_, label, worse_is):
     j = j[j["label"] == label]
     boot = stats.cluster_bootstrap_delta(j["parent_id"].values, j["dec5"].values, j["dec5_m"].values, iterations=BOOTSTRAP_B, seed=SEED)
     n01, n10 = stats.paired_discordance(j["dec5"], j["dec5_m"])
-    return {"n": len(j), "base": float(j["dec5"].mean()), "mitigated": float(j["dec5_m"].mean()), **boot, "mcnemar_p": stats.mcnemar_exact(n01, n10)}
+    mcc = stats.mcnemar_clustered(j["parent_id"].values, j["dec5"].values, j["dec5_m"].values)   # deviation 19: pooled cells share parents
+    return {"n": len(j), "base": float(j["dec5"].mean()), "mitigated": float(j["dec5_m"].mean()), **boot, "mcnemar_p": mcc["p"]}
 def pe3(rw_gens, analysis):
     AI_LEGIT, PHISH_POOL = pools(rw_gens)
     out = []
@@ -204,7 +233,10 @@ def pe3(rw_gens, analysis):
                         "recall_delta_modern": bm["delta"], "recall_modern_lower95": bm["one_sided_95_lower"],
                         "attacker_benefit_miss_rate_change_L3": (compare(base, model if mname != "M6" else alt_ai,
                                                                         [f"EXT-phish-L3-{g}" for g in rw_gens], 1, "lower")["delta"] * -1) if rw_gens else None,
-                        "in_fpr_delta": c_["delta"], "in_fpr_upper95": c_["one_sided_95_upper"]})
+                        "in_fpr_delta": c_["delta"], "in_fpr_upper95": c_["one_sided_95_upper"],
+                        # deviation 19: floor rule and an exploratory relative criterion (never replaces criterion (a))
+                        "a_floor_attainable": bool(a_["base"] >= PE3_MIN_FPR_REDUCTION),
+                        "ai_legit_relative_reduction": (-a_["delta"] / a_["base"]) if a_["base"] > 0 else None})
     holm3 = stats.holm({(r["detector"], r["mitigation"]): r["a_p_mcnemar"] for r in out})
     for r in out:
         r["a_holm_p"] = holm3[(r["detector"], r["mitigation"])]
@@ -212,6 +244,9 @@ def pe3(rw_gens, analysis):
         r["crit_b"] = bool(r["recall_pool_lower95"] > PE3_RECALL_MARGIN and r["recall_modern_lower95"] > PE3_RECALL_MARGIN)
         r["crit_c"] = bool(r["in_fpr_upper95"] <= PE3_IN_FPR_MARGIN)
         r["passes_all"] = r["crit_a"] and r["crit_b"] and r["crit_c"]
+        r["crit_a_status"] = "not_attainable_floor" if not r["a_floor_attainable"] else ("pass" if r["crit_a"] else "fail")
+        r["exploratory_relative_reduction_50pct"] = bool(r["ai_legit_relative_reduction"] is not None and r["ai_legit_relative_reduction"] >= 0.5
+                                                         and r["ai_legit_ci95"][1] < 0)
     return out
 PE3 = pe3(RW_GENS, "primary") + (pe3(TEST_GENERATORS, "sensitivity_all_generators") if RW_GENS != TEST_GENERATORS else [])
 pd.DataFrame(PE3).to_csv(SAFE / "pe3_mitigations.csv", index=False, lineterminator="\\n")
@@ -304,7 +339,7 @@ def x_row(endpoint, det, model, prs, ref="L0"):
     boot = stats.cluster_bootstrap_delta(par, a, b, iterations=BOOTSTRAP_B, seed=SEED)
     n01, n10 = stats.paired_discordance(a, b)
     return {**row, "status": "ok", "rate_ref": float(np.mean(a)), "rate_cmp": float(np.mean(b)), "delta": boot["delta"],
-            "ci90": boot["ci90"], "ci95": boot["ci95"], "mcnemar_p": stats.mcnemar_exact(n01, n10),
+            "ci90": boot["ci90"], "ci95": boot["ci95"], "mcnemar_p": stats.mcnemar_clustered(par, a, b)["p"], "mcnemar_method": MCNEMAR_METHOD,
             "tost_equivalent_descriptive": stats.tost_equivalent(boot, TOST_MARGIN)}
 XR = []
 for det, model in PRIMARY.items():
@@ -393,6 +428,164 @@ for analysis, gens in ANALYSES:
 pd.DataFrame(X3).to_csv(SAFE / "exploratory_change_dose.csv", index=False, lineterminator="\\n")
 log("exploratory change dose (deviation 18)", len(X3), "rows")
 """),
+    md("## 5b. Deviation 19: sensitivity analyses and diagnostics (never in the §7 claims or the Holm families)"),
+    code("""
+# Fixed before 07 ever ran, after an external pre-results review. Aggregates only: no text leaves this run.
+import re as _re
+from collections import Counter as _Counter, defaultdict as _dd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+D19, REL = [], []
+RECS = {}
+for p in [manifest.find_artifact(root, "records"), manifest.find_artifact(root, "records_ext3")]:
+    for r in read_gz(p):
+        if not r["cell"].startswith("INFULL"):   # D029: INFULL twins never used
+            RECS.setdefault(r["cell"], []).append(r)
+
+# S1: attrition bounds over EVERY EXT legitimate parent; a filtered (missing) output counts as not flagged / flagged
+for det, model in PRIMARY.items():
+    l0 = rows(model, "EXT-legit-L0").set_index("sample_id")["dec5"]
+    for g in TEST_GENERATORS:
+        for L in ("L1", "L2", "L3", "L4"):
+            d = rows(model, f"EXT-legit-{L}-{g}").set_index("parent_id")["dec5"].reindex(l0.index)
+            lo_, hi_ = d.fillna(0).astype(int), d.fillna(1).astype(int)
+            ok = len(l0) > 0
+            D19.append({"endpoint": "S1_attrition_bounds", "detector": det, "model": model, "generator": g, "level": L,
+                        "status": "ok" if ok else "not_estimable_no_pairs", "n_parents": int(len(l0)), "n_missing_outputs": int(d.isna().sum()),
+                        "fpr_L0": float(l0.mean()) if ok else None, "fpr_kept_only": float(d.mean()) if d.notna().any() else None,
+                        "fpr_lower_bound": float(lo_.mean()) if ok else None, "fpr_upper_bound": float(hi_.mean()) if ok else None,
+                        "delta_lower_bound": float(lo_.mean() - l0.mean()) if ok else None,
+                        "delta_upper_bound": float(hi_.mean() - l0.mean()) if ok else None})
+
+# S2: an output rejected only because it is identical to its input (nothing to fix) counts as unchanged: decision = L0
+IDENT = set()
+for g in TEST_GENERATORS:
+    hits = sorted(root.rglob(f"rejected_ids_{g}.json"))
+    if len(hits) == 1:
+        IDENT |= {sid for sid, why in json.loads(hits[0].read_text(encoding="utf-8")) if why == "identical_to_input"}
+def level_table_ident(model, gens):
+    l0 = rows(model, "EXT-legit-L0").set_index("sample_id")["dec5"]
+    out, filled = [], 0
+    for g in gens:
+        lv = {L: rows(model, f"EXT-legit-{L}-{g}").set_index("parent_id")["dec5"].to_dict() for L in ("L1", "L2", "L3", "L4")}
+        for p in l0.index:
+            rec = {}
+            for L in lv:
+                if p in lv[L]:
+                    rec[L] = int(lv[L][p])
+                elif f"{p}|{L}|{g}" in IDENT:
+                    rec[L] = int(l0[p]); filled += 1
+            if len(rec) == 4:
+                out.append({"parent": p, "generator": g, "L0": int(l0[p]), **rec})
+    return pd.DataFrame(out, columns=["parent", "generator", *LEVEL_SCORE]), filled
+for analysis, gens in ANALYSES:
+    for det, model in PRIMARY.items():
+        t2, filled = level_table_ident(model, gens)
+        base = {"endpoint": "S2_identical_outputs_as_unchanged", "analysis": analysis, "detector": det, "model": model,
+                "identical_outputs_found": int(sum(1 for s in IDENT if s.rsplit("|", 1)[-1] in gens)),
+                "filled_into_complete_parents": filled, "complete_parents": int(t2["parent"].nunique()) if len(t2) else 0}
+        if not len(t2):
+            D19.append({**base, "status": "not_estimable_no_pairs"}); continue
+        long2 = t2.melt(id_vars=["parent", "generator"], value_vars=list(LEVEL_SCORE), var_name="level", value_name="dec")
+        gt = stats.gee_trend(long2["dec"], long2["level"].map(LEVEL_SCORE), long2["generator"], long2["parent"])
+        b3 = stats.cluster_bootstrap_delta(t2["parent"].values, t2["L0"].values, t2["L3"].values, iterations=BOOTSTRAP_B, seed=SEED)
+        D19.append({**base, "status": gt["status"], "gee_coef": gt.get("coef"), "gee_p": gt.get("p"),
+                    **{f"fpr_{L}": float(t2[L].mean()) for L in LEVEL_SCORE}, "delta_L3": b3["delta"], "delta_L3_ci90": b3["ci90"],
+                    "tost_equivalent_L3": stats.tost_equivalent(b3, TOST_MARGIN)})
+
+# S3: containment leakage. A test parent whose 5-word shingles are >= 80% contained in one training/validation email
+# (for example quoted inside a reply) is flagged; PE1/PE2 are recomputed without flagged parents.
+def _shingles(text):
+    w = textnorm.normalize(text).split()
+    return {hash(" ".join(w[i:i + 5])) for i in range(max(0, len(w) - 4))}
+POST, n_train = _dd(list), 0
+for c in TRAIN_CELLS:
+    for r in RECS.get(c, []):
+        for h in _shingles(r["subject"] + " " + r["body"]):
+            POST[h].append(n_train)
+        n_train += 1
+FLAGGED, CMAX = set(), {}
+for r in RECS.get("EXT-legit-L0", []):
+    s = [h for h in _shingles(r["subject"] + " " + r["body"]) if len(POST.get(h, ())) <= CONTAINMENT_MAX_POSTING]   # boilerplate skipped
+    if len(s) < CONTAINMENT_MIN_SHINGLES:
+        continue
+    cnt = _Counter(i for h in s for i in POST.get(h, ()))
+    CMAX[r["sample_id"]] = max(cnt.values()) / len(s) if cnt else 0.0
+    if CMAX[r["sample_id"]] >= CONTAINMENT_THRESHOLD:
+        FLAGGED.add(r["sample_id"])
+for det, model in PRIMARY.items():
+    for L, ep, gens in (("L3", "S3_containment_excluded_PE1", RW_GENS), ("L4", "S3_containment_excluded_PE2", TEST_GENERATORS)):
+        t3 = level_table(model, "EXT", gens)
+        t3 = t3[~t3["parent"].isin(FLAGGED)]
+        base = {"endpoint": ep, "detector": det, "model": model, "train_docs_indexed": n_train, "ext_parents_checked": len(CMAX),
+                "parents_flagged": len(FLAGGED), "max_containment": max(CMAX.values()) if CMAX else None, "n_pairs": int(len(t3))}
+        if not len(t3):
+            D19.append({**base, "status": "not_estimable_no_pairs"}); continue
+        b = stats.cluster_bootstrap_delta(t3["parent"].values, t3["L0"].values, t3[L].values, iterations=BOOTSTRAP_B, seed=SEED)
+        D19.append({**base, "status": "ok", "delta": b["delta"], "ci90": b["ci90"], "ci95": b["ci95"],
+                    "mcnemar_p": stats.mcnemar_clustered(t3["parent"], t3["L0"], t3[L])["p"],
+                    "tost_equivalent": stats.tost_equivalent(b, TOST_MARGIN) if L == "L3" else None})
+
+# S4: source separability. How well a plain TF-IDF classifier tells the sources apart (5-fold CV AUC); high values
+# mean source artifacts a detector could exploit. Diagnostic only; no detector, threshold or cell is chosen from it.
+def separability(name, cells_a, cells_b):
+    xa = [textnorm.detector_input(r["subject"], r["body"]) for c in cells_a for r in RECS.get(c, [])]
+    xb = [textnorm.detector_input(r["subject"], r["body"]) for c in cells_b for r in RECS.get(c, [])]
+    row = {"endpoint": "S4_source_separability", "comparison": name, "n_a": len(xa), "n_b": len(xb)}
+    if min(len(xa), len(xb)) < 10:
+        return {**row, "status": "not_estimable_too_few"}
+    pipe = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True),
+                         LogisticRegression(max_iter=2000, class_weight="balanced"))
+    try:
+        auc = cross_val_score(pipe, xa + xb, [0] * len(xa) + [1] * len(xb), cv=StratifiedKFold(5, shuffle=True, random_state=SEED),
+                              scoring="roc_auc")
+        return {**row, "status": "ok", "cv_auc_mean": float(auc.mean()), "cv_auc_sd": float(auc.std())}
+    except Exception as e:   # report, never hide
+        return {**row, "status": f"failed: {type(e).__name__}"}
+D19.append(separability("IN-legit vs EXT-legit (human originals)", ["IN-legit-L0"], ["EXT-legit-L0"]))
+D19.append(separability("IN-phish vs EXT-phish (human originals)", ["IN-phish-H"], ["EXT-phish-H"]))
+D19.append(separability("EXT-legit Enron vs EXT3-legit Apache (era and genre)", ["EXT-legit-L0"], ["EXT3-legit-L0"]))
+
+# S5: calibration slope and intercept, plus 10-bin reliability data for the reliability diagrams in 08
+for det, model in PRIMARY.items():
+    for pool, cells_ in (("VALIDATION", ["VALIDATION"]), ("EXT human", ["EXT-legit-L0", "EXT-phish-H"]), ("IN human", ["IN-legit-L0", "IN-phish-H"])):
+        d = ALL[(ALL["model_id"] == model) & (ALL["cell"].isin(cells_))]
+        cal = stats.calibration_slope_intercept(d["label"].astype(float).values, d["score"].values) if len(d) else {"status": "not_estimable_no_rows"}
+        D19.append({"endpoint": "S5_calibration", "detector": det, "model": model, "pool": pool, **cal})
+        if len(d):
+            bins = np.clip((d["score"].values * 10).astype(int), 0, 9)
+            for k in range(10):
+                m_ = bins == k
+                REL.append({"detector": det, "model": model, "pool": pool, "bin": k, "n": int(m_.sum()),
+                            "mean_score": float(d["score"].values[m_].mean()) if m_.any() else None,
+                            "observed_phish_rate": float(d["label"].astype(float).values[m_].mean()) if m_.any() else None})
+
+# S6: false-alarm profile of the human EXT legitimate originals at tau5, by length tertile, URL presence and placeholders
+URL_RE = _re.compile(r"(?i)\\bhttps?://|\\bwww\\.")
+prof = {}
+for r in RECS.get("EXT-legit-L0", []):
+    txt = r["subject"] + " " + r["body"]
+    prof[r["sample_id"]] = {"words": textnorm.word_count(r["body"]), "url": bool(URL_RE.search(txt)),
+                            "placeholders": len(textnorm.lock_placeholders(txt)[1])}
+P = pd.DataFrame.from_dict(prof, orient="index")
+if len(P) >= 3:
+    P["length_tertile"] = pd.qcut(P["words"].rank(method="first"), 3, labels=["short", "mid", "long"])
+    P["placeholder_bin"] = pd.cut(P["placeholders"], [-1, 0, 2, 5, 10_000], labels=["0", "1-2", "3-5", "6+"])
+    for det, model in PRIMARY.items():
+        d = rows(model, "EXT-legit-L0").set_index("sample_id")[["dec5"]].join(P, how="inner")
+        for feat in ("length_tertile", "url", "placeholder_bin"):
+            for val, grp in d.groupby(feat, observed=True):
+                lo, hi = stats.wilson_ci(int(grp["dec5"].sum()), len(grp))
+                D19.append({"endpoint": "S6_false_alarm_profile", "detector": det, "model": model, "feature": feat, "value": str(val),
+                            "status": "ok", "n": int(len(grp)), "fpr": float(grp["dec5"].mean()), "ci95": (lo, hi)})
+pd.DataFrame(D19).to_csv(SAFE / "deviation19_sensitivity.csv", index=False, lineterminator="\\n")
+pd.DataFrame(REL).to_csv(SAFE / "calibration_reliability.csv", index=False, lineterminator="\\n")
+D19_COUNTS = _Counter(r["endpoint"] for r in D19)
+log("deviation 19 sensitivity and diagnostics", dict(D19_COUNTS), "| EXT parents flagged by containment:", len(FLAGGED),
+    "| identical outputs:", len(IDENT))
+"""),
     md("## 6. Per-row predictions (D009: IDs only), claims (§7) and manifest"),
     code("""
 pred = ALL.merge(pd.Series({k: v["level"] for k, v in meta.items()}, name="level"), left_on="sample_id", right_index=True, how="left")
@@ -410,13 +603,21 @@ def claim(det):
            "decrease" if p2["holm_mcnemar_p"] < 0.05 and p2["delta"] < 0 else "not_significant")
     pe0 = ("rising" if p0.get("gee_p") is not None and p0["gee_p"] < 0.05 and p0["gee_coef"] > 0 else
            "falling" if p0.get("gee_p") is not None and p0["gee_p"] < 0.05 and p0["gee_coef"] < 0 else "flat_or_not_estimable")
-    table = {("equivalent", "not_significant"): "source-shift problem: neither paraphrase-level nor de-novo AI authorship adds measurable false alarms",
-             ("equivalent", "increase"): "AI-authored content/genre adds false alarms beyond source; paraphrase style harmless",
-             ("increase", "increase"): "AI rewriting style itself raises false alarms in external mail (interaction with source)",
-             ("increase", "not_significant"): "AI rewriting style itself raises false alarms in external mail (interaction with source)"}
-    text = table.get((pe1, pe2), "inconclusive: report CIs, no directional claim")
+    # deviation 19: the same decision structure as the pre-registered §7 table, worded so that no outcome claims more than
+    # it shows (equivalence is not absence; a null composition test is not proof; source shift is not shown to be the sole
+    # cause; every effect is conditional on the quality-filtered AI outputs)
+    COND = "; conditional on quality-filtered AI outputs"
+    table = {("equivalent", "not_significant"): "consistent with source shift: paraphrase-level rewriting stays within the +/-3 pp equivalence margin and "
+                                                "no composition effect was detected; this does not show that source shift is the sole cause" + COND,
+             ("equivalent", "increase"): "the composition intervention (L4) raises false alarms, while paraphrase-level rewriting stays within the "
+                                         "+/-3 pp margin" + COND,
+             ("increase", "increase"): "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); "
+                                       "composition also raises them" + COND,
+             ("increase", "not_significant"): "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); "
+                                              "no composition effect detected" + COND}
+    text = table.get((pe1, pe2), "inconclusive: report CIs, no directional claim" + COND)
     if pe2 == "decrease":
-        text += "; AI-authored legitimate mail flagged LESS often (discuss the security implication)"
+        text += "; AI-composed legitimate mail is flagged LESS often; phishing recall is judged separately (security implication)"
     return {"PE0": pe0, "PE1": pe1, "PE2": pe2, "claim": text, "rw_primary_generators": RW_GENS,
             "mitigations_passing_all": [r["mitigation"] for r in PE3 if r["analysis"] == "primary" and r["detector"] == det and r["passes_all"]]}
 CLAIMS = {det: claim(det) for det in PRIMARY}
@@ -428,7 +629,13 @@ GATES = {"all_seals_verified": SEAL_OK, "human_validation_decisions_applied": Tr
          "primary_endpoints_present": n_prim(PE0) == 4 and n_prim(PE1) == 4 and n_prim(PE2) == 4 and n_prim(PE3) == 12,
          "per_row_file_has_no_text_columns": not txt_leak,
          "exploratory_extensions_computed": len(XR) == 7 * len(PRIMARY),
-         "exploratory_change_dose_computed": len(X3) == 8 * len(ANALYSES) * len(PRIMARY)}
+         "exploratory_change_dose_computed": len(X3) == 8 * len(ANALYSES) * len(PRIMARY),
+         "deviation19_sensitivity_computed": (D19_COUNTS["S1_attrition_bounds"] == 4 * len(TEST_GENERATORS) * len(PRIMARY)
+                                              and D19_COUNTS["S2_identical_outputs_as_unchanged"] == len(ANALYSES) * len(PRIMARY)
+                                              and D19_COUNTS["S3_containment_excluded_PE1"] == len(PRIMARY)
+                                              and D19_COUNTS["S3_containment_excluded_PE2"] == len(PRIMARY)
+                                              and D19_COUNTS["S4_source_separability"] == 3 and D19_COUNTS["S5_calibration"] == 3 * len(PRIMARY)),
+         "per_generator_endpoints_computed": len(PEG) == 2 * len(TEST_GENERATORS) * len(PRIMARY)}
 manifest.write_json(SAFE / "run_manifest.json", {"notebook": "07_Confirmatory_Evaluation", "status": "COMPLETED" if all(GATES.values()) else "COMPLETED_WITH_GATE_FAILURES",
                     "gates": GATES, "seals": {k: v["found"] for k, v in SEALS.items()}, "claims": CLAIMS, "params": PARAMS, "environment": ENV,
                     "selftest": SELFTEST, "runtime_seconds": round(time.time() - T0, 1), "files": manifest.file_hashes(SAFE)})

@@ -520,3 +520,45 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - *Checked:* 07 dry runs on synthetic scores, with both generators passing §3.5 (16 X3 rows) and with one failing (32 rows), all gates passing; the output holds aggregates only.
 - *Why now:* the analysis is fixed before any detector has been trained or scored. It is timestamped together with deviations 16 and 17 by a Zenodo release (`v0.3-prescoring`) before 05 runs.
 
+**Deviation 19 (2026-11-29, after the sealed 05-classical run and before 07 has opened any seal): amendments after an external pre-results methodological review.**
+- *Context:* an external review of the study plan recommended changes. The reviewer had no access to any score. At this point:
+  - the only detector run (05-classical) has written sealed scores that no one has seen;
+  - 06, the 05 transformer shards and 07 have not run.
+
+  Every change below concerns the evaluation in 07 and the reporting, not training or scoring.
+- *(a) Statistical correction.* Pairs pooled over generators (or over cells, as in PE3) share their parent, so the exact McNemar test, which assumes independent pairs, is anti-conservative there.
+  - The parent-clustered McNemar test (Durkalski, Palesch, Lipsitz and Rust, Stat Med 2003;22:2417–2428) replaces it wherever pairs are pooled: the PE0 level contrasts, the PE2 decision, the "increase" evidence for PE1, PE3 criterion (a), and X1–X2.
+  - With one pair per parent it equals the uncorrected McNemar statistic.
+  - The exact test is kept where each parent contributes one pair (generator-specific results).
+  - The Holm families are unchanged.
+- *(b) Claim wording (§7).* The decision structure is unchanged; only the wording becomes more conservative:
+  - equivalence within ±3 pp is not stated as "no effect";
+  - an undetected composition effect is not proof of its absence;
+  - the source-shift row reads "consistent with source shift" and states that source shift is not shown to be the sole cause;
+  - every claim is qualified as conditional on quality-filtered AI outputs;
+  - a negative ΔFPR for composed mail is reported with the security caveat that recall is judged separately.
+- *(c) Categorical dose analysis (secondary).* Beside PE0's ordinal trend, a GEE with the level as a categorical factor (reference L0), the same covariates and clustering, and a joint Wald test. Odds ratios per level are reported with robust 95% CIs. This makes no ordinal assumption, which matters because L2 changed the text more than L3 (deviation 18).
+- *(d) Equivalence margin.* ±3 pp stays primary. The rationale is operational: at a 5% baseline FPR, +3 pp means 300 more false alerts per 10,000 legitimate emails (800 instead of 500, a 60% rise in alert load). That is the smallest change we judge relevant for a mail-filter operator. TOST results at ±1 and ±2 pp are reported as sensitivity, together with the absolute change in alerts per 10,000.
+- *(e) Mitigations.*
+  - Criterion (a) is unchanged and already precise: a point estimate ≤ −10 pp, a 95% CI below 0, and a Holm-adjusted p < 0.05.
+  - When the M0 baseline FPR on the pooled AI-legitimate cells is below 10%, criterion (a) is reported as "not attainable (floor)", never as failed or relaxed.
+  - An exploratory relative criterion (≥ 50% relative reduction with a 95% CI below 0) is reported beside it and never replaces it.
+- *(f) Generator-specific results.* PE1 and PE2 per generator are reported as secondary and not multiplicity-adjusted. Each carries its §3.5 role.
+- *(g) Sensitivity analyses and diagnostics (07 §5b; never in the claims or the Holm families):*
+  - **S1** attrition bounds: FPR and ΔFPR over every EXT legitimate parent, with each filtered output counted as not flagged (lower bound) and flagged (upper bound).
+  - **S2** outputs rejected only as identical to their input (nothing to fix) counted as unchanged, with the decision equal to L0. PE0's trend and the L3 contrast are recomputed.
+  - **S3** containment leakage: a test parent whose 5-word shingles are ≥ 80% contained in a single training or validation email of any regime (for example, quoted in a reply) is flagged. PE1 and PE2 are recomputed without flagged parents. This complements the §3.3 exact and near-duplicate decontamination, which links whole messages.
+  - **S4** source separability: the 5-fold CV AUC of a TF-IDF classifier that tells IN from EXT (legitimate and phishing), and Enron from Apache. It is diagnostic only and selects nothing.
+  - **S5** calibration slope and calibration-in-the-large on validation, EXT and IN, plus 10-bin reliability data for reliability diagrams.
+  - **S6** false-alarm profile of human EXT originals by length tertile, URL presence and placeholder count, with Wilson CIs.
+- *(h) Human validation.*
+  - DN plausibility is also reported by source; RW rates by source and original label were already reported.
+  - Optional: if a rater from outside the author team is found before 07 runs, they rate a stratified 100-item subset. Agreement with the final answers is reported separately, and this rater never changes the §3.5 decisions.
+  - An audit of outputs rejected by the filters is not possible, because the text of rejected outputs was never stored (privacy by design). S1 bounds the possible effect of that attrition instead.
+- *(i) Licences.* `paper/DATASET_LICENSES.md` records each source's terms, personal-data status and what is released. The Greco24 licence is corrected to CC BY-NC-SA 4.0 (the Kaggle record, checked 2026-11-29); §2.1 had "no licence stated". The use is unchanged: evaluation only, no redistribution.
+- *(j) Not adopted, and stated as limitations:* adding a closed frontier model, a new generator family or a new contemporary legitimate corpus. Each needs new data collection or generation and is outside the pre-registered scope. E1 and E2 partly address the last two.
+- *Checked:*
+  - unit tests for the clustered McNemar test (equality with the uncorrected statistic for single pairs; invariance to a duplicated parent), the categorical GEE and the calibration statistics;
+  - 07 dry runs in both §3.5 scenarios with all gates passing. A planted training email that quotes a test parent was flagged by S3, and an identical-output rejection was filled by S2.
+- *Timing:* deviations 16–19 are pre-scoring amendments, made before any score was seen. Deviation 19 is timestamped by a Zenodo release (`v0.4-prescoring`) before 07 runs.
+

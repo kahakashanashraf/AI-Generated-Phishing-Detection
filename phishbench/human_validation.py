@@ -426,8 +426,10 @@ def summarize(key: list[dict], ratings_a: list[dict], ratings_b: list[dict], adj
             rates.append({"generator": g, "measure": "security_element_changed", "subset": subset,
                           **_rate(sum(final[i]["security_element_changed"] != "no" for i in ids), len(ids)), "unsure": None})
         dn = [i for i in sorted(meta) if meta[i]["task"] == "DN" and meta[i]["generator"] == g]
-        rates.append({"generator": g, "measure": "dn_plausible_legitimate", "subset": "all",
-                      **_rate(sum(final[i]["plausible_legitimate"] == "yes" for i in dn), len(dn)), "unsure": None})
+        for subset, ids in [("all", dn)] + [(f"source_{s}", [i for i in dn if meta[i]["source"] == s])   # deviation 19: by source
+                                            for s in sorted({meta[i]["source"] for i in dn})]:
+            rates.append({"generator": g, "measure": "dn_plausible_legitimate", "subset": subset,
+                          **_rate(sum(final[i]["plausible_legitimate"] == "yes" for i in ids), len(ids)), "unsure": None})
         lp = next(r for r in rates if r["generator"] == g and r["measure"] == "label_preserved" and r["subset"] == "all")
         decisions[g] = {"label_preservation": lp["rate"], "ci95": [lp["ci95_low"], lp["ci95_high"]],
                         "rw_results_role": "primary" if lp["rate"] is not None and lp["rate"] >= preservation_min else "sensitivity_only"}

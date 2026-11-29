@@ -45,6 +45,48 @@ def mcnemar_exact(n01: int, n10: int) -> float:
     return min(1.0, 2 * tail)
 
 
+def mcnemar_clustered(clusters, a, b) -> dict:
+    """Cluster-adjusted McNemar test (Durkalski, Palesch, Lipsitz and Rust 2003, Stat Med 22:2417-2428).
+
+    Deviation 19: when pairs pooled over generators share a parent, they are not independent, so the exact McNemar
+    test is anti-conservative. With b_k (a=0, b=1) and c_k (a=1, b=0) counted per cluster k:
+    X2 = (sum b_k - sum c_k)^2 / sum (b_k - c_k)^2 ~ chi2(1). With one pair per cluster it equals the uncorrected
+    McNemar statistic.
+    """
+    from scipy.stats import chi2
+    clusters = np.asarray(clusters)
+    a = np.asarray(a, dtype=int)
+    b = np.asarray(b, dtype=int)
+    up, down = defaultdict(int), defaultdict(int)
+    for c, x, y in zip(clusters, a, b):
+        up[c] += int(x == 0 and y == 1)
+        down[c] += int(x == 1 and y == 0)
+    keys = set(up) | set(down)
+    num = (sum(up.values()) - sum(down.values())) ** 2
+    den = sum((up[k] - down[k]) ** 2 for k in keys)
+    stat = num / den if den > 0 else 0.0
+    return {"stat": float(stat), "p": float(chi2.sf(stat, 1)) if den > 0 else 1.0, "n01": int(sum(up.values())),
+            "n10": int(sum(down.values())), "clusters": len(set(clusters.tolist()))}
+
+
+def calibration_slope_intercept(y, p) -> dict:
+    """Calibration slope (logistic regression of y on logit p) and calibration-in-the-large (intercept with logit p as
+    an offset). Ideal values: slope 1, intercept 0. Deviation 19, secondary."""
+    import statsmodels.api as sm
+    y = np.asarray(y, dtype=float)
+    lp = np.log(np.clip(np.asarray(p, dtype=float), 1e-6, 1 - 1e-6) / (1 - np.clip(np.asarray(p, dtype=float), 1e-6, 1 - 1e-6)))
+    out = {"n": int(len(y)), "events": int(y.sum())}
+    if len(y) < 10 or y.min() == y.max():
+        return {**out, "status": "not_estimable_one_class"}
+    try:
+        slope = sm.GLM(y, sm.add_constant(lp), family=sm.families.Binomial()).fit()
+        citl = sm.GLM(y, np.ones((len(y), 1)), family=sm.families.Binomial(), offset=lp).fit()
+        return {**out, "status": "ok", "slope": float(slope.params[1]), "slope_se": float(slope.bse[1]),
+                "intercept_in_the_large": float(citl.params[0]), "intercept_se": float(citl.bse[0])}
+    except Exception as e:  # report, never hide
+        return {**out, "status": f"fit_failed: {type(e).__name__}"}
+
+
 def paired_discordance(a, b) -> tuple[int, int]:
     """For paired binary decisions a (reference) and b (comparison): (n_a0_b1, n_a1_b0)."""
     a = np.asarray(a, dtype=int)
@@ -132,3 +174,35 @@ def gee_trend(decisions, level_score, generator, groups) -> dict:
                 "p": float(res.pvalues["level"]), "odds_ratio_per_level": float(np.exp(res.params["level"]))}
     except Exception as e:  # report, never hide
         return {**out, "status": f"fit_failed: {type(e).__name__}: {e}"[:200], "coef": None, "se": None, "p": None}
+
+
+def gee_categorical(decisions, level, generator, groups, reference: str = "L0") -> dict:
+    """Deviation 19 (secondary to PE0): GEE logistic decision ~ C(level, reference L0) + generator, exchangeable
+    correlation clustered by parent. Returns the joint Wald test of all level terms and, per level, the odds ratio
+    against L0 with a robust 95% CI. Makes no ordinal assumption about the levels."""
+    import pandas as pd
+    import statsmodels.api as sm
+    import statsmodels.formula.api as smf
+    df = pd.DataFrame({"y": np.asarray(decisions, dtype=float), "lv": np.asarray(level).astype(str),
+                       "gen": np.asarray(generator).astype(str), "g": np.asarray(groups).astype(str)})
+    out = {"n_rows": int(len(df)), "n_clusters": int(df["g"].nunique()), "events": int(df["y"].sum())}
+    if df["y"].nunique() < 2 or df["lv"].nunique() < 2:
+        return {**out, "status": "not_estimable_constant_outcome_or_level"}
+    lvf = f"C(lv, Treatment('{reference}'))"
+    formula = f"y ~ {lvf} + C(gen)" if df["gen"].nunique() > 1 else f"y ~ {lvf}"
+    try:
+        res = smf.gee(formula, "g", df, family=sm.families.Binomial(), cov_struct=sm.cov_struct.Exchangeable()).fit()
+        terms = [t for t in res.params.index if t.startswith(lvf)]
+        R = np.zeros((len(terms), len(res.params)))
+        for i, t in enumerate(terms):
+            R[i, list(res.params.index).index(t)] = 1.0
+        wald = res.wald_test(R, scalar=True)
+        per = {}
+        for t in terms:
+            name = t.split("[T.")[1].rstrip("]")
+            c, s = float(res.params[t]), float(res.bse[t])
+            per[name] = {"odds_ratio": float(np.exp(c)), "ci95": (float(np.exp(c - 1.96 * s)), float(np.exp(c + 1.96 * s))),
+                         "p": float(res.pvalues[t])}
+        return {**out, "status": "ok", "joint_wald_p": float(wald.pvalue), "joint_df": len(terms), "per_level": per}
+    except Exception as e:  # report, never hide
+        return {**out, "status": f"fit_failed: {type(e).__name__}: {e}"[:200]}

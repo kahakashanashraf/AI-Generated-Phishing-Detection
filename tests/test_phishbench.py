@@ -636,3 +636,42 @@ class TestApacheLoader(unittest.TestCase):
         self.assertNotIn("unsubscribe", r["body"].lower())
         for k in ("reply", "automated_sender", "automated_or_vote_subject", "patch_or_diff", "outside_window", "code_or_trace"):
             self.assertEqual(why.get(k), 1, k)
+
+
+class TestDeviation19Stats(unittest.TestCase):
+    def test_clustered_mcnemar_single_pairs_equals_uncorrected(self):
+        from phishbench import stats
+        rng = np.random.default_rng(3)
+        a, b = rng.integers(0, 2, 300), rng.integers(0, 2, 300)
+        r = stats.mcnemar_clustered(np.arange(300), a, b)
+        n01, n10 = stats.paired_discordance(a, b)
+        self.assertAlmostEqual(r["stat"], (n01 - n10) ** 2 / (n01 + n10))
+        self.assertEqual((r["n01"], r["n10"]), (n01, n10))
+
+    def test_clustered_mcnemar_does_not_count_a_duplicated_parent_twice(self):
+        from phishbench import stats
+        a = np.zeros(60, dtype=int)
+        b = np.r_[np.ones(12, dtype=int), np.zeros(48, dtype=int)]
+        single = stats.mcnemar_clustered(np.arange(60), a, b)
+        dup = stats.mcnemar_clustered(np.r_[np.arange(60), np.arange(60)], np.r_[a, a], np.r_[b, b])
+        self.assertAlmostEqual(single["stat"], dup["stat"])          # duplication adds no information
+        naive_dup = stats.mcnemar_exact(*stats.paired_discordance(np.r_[a, a], np.r_[b, b]))
+        self.assertLess(naive_dup, stats.mcnemar_exact(*stats.paired_discordance(a, b)))   # the naive test is anti-conservative
+        self.assertEqual(stats.mcnemar_clustered([1, 2], [0, 1], [0, 1])["p"], 1.0)        # no discordance
+
+    def test_categorical_gee_and_calibration(self):
+        from phishbench import stats
+        rng = np.random.default_rng(5)
+        lv = np.repeat(["L0", "L1", "L2", "L3", "L4"], 200)
+        par = np.tile(np.arange(200), 5)
+        y = (rng.random(1000) < np.where(lv == "L4", 0.6, 0.2)).astype(int)
+        g = stats.gee_categorical(y, lv, np.repeat("q", 1000), par)
+        self.assertEqual(g["status"], "ok")
+        self.assertEqual(sorted(g["per_level"]), ["L1", "L2", "L3", "L4"])
+        self.assertGreater(g["per_level"]["L4"]["odds_ratio"], 2)
+        self.assertLess(g["joint_wald_p"], 0.001)
+        p = rng.random(800)
+        c = stats.calibration_slope_intercept((rng.random(800) < p).astype(int), p)
+        self.assertEqual(c["status"], "ok")
+        self.assertLess(abs(c["slope"] - 1), 0.35)
+        self.assertEqual(stats.calibration_slope_intercept([0] * 20, [0.1] * 20)["status"], "not_estimable_one_class")

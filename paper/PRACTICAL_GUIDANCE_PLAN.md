@@ -29,7 +29,7 @@ These are the rows of the §7 claim table (PE1, PE2), read together with PE0, H2
 
 | Observed pattern | What it means | Recommendation for filter operators and detector developers | Message to people using AI to write email |
 |---|---|---|---|
-| PE1 equivalent, PE2 not significant, H2 large | False alarms come from **source shift**, not AI authorship | Re-validate or re-set thresholds on local legitimate mail before deployment. Recommend M6 (label-free alert budget) and/or M3 (multi-source training) only if they pass. Do not treat "AI-written" as a phishing signal | AI assistance does not by itself raise the chance of being flagged |
+| PE1 equivalent, PE2 not significant, H2 large | **Consistent with source shift**: no practically relevant rewriting effect (within ±3 pp) and no detected composition effect. Source shift is not shown to be the sole cause, and results are conditional on quality-filtered outputs (deviation 19) | Re-validate or re-set thresholds on local legitimate mail before deployment. Recommend M6 (label-free alert budget) and/or M3 (multi-source training) only if they pass. Do not treat "AI-written" as a phishing signal | AI assistance does not by itself raise the chance of being flagged |
 | PE1 equivalent, PE2 significantly > 0 | Paraphrase style is harmless, but **AI-composed content or genre** adds false alarms | Include AI-composed legitimate mail in training and testing. M5 (balanced AI exposure) if it passes | AI editing of your own text is safe. Fully AI-composed messages may be flagged more often, by a measured amount (report Δ with CI) |
 | PE1 not equivalent, Δ > 0 significant | **AI rewriting style itself** raises false alarms (a style shortcut) | Use the paired consistency and augmentation methods (M2, M1) and/or M5 if they pass. Require the §2.1 paired test before deployment | Heavier rewriting raises the chance of a false alarm. Report the size; it is not a reason to avoid AI tools |
 | PE1 inconclusive (CI crosses ±3 pp) | No directional conclusion | No change in practice can be recommended from this study. Recommend the §2.1 test as evaluation practice and larger paired samples | No claim |
@@ -50,6 +50,7 @@ These are the rows of the §7 claim table (PE1, PE2), read together with PE0, H2
 ## 4. Wording rules for the Implications section
 
 - Tie each recommendation to its endpoint and table (PE0–PE3, H2, X1–X3).
+- Say "within the ±3 pp equivalence margin", never "no effect"; an undetected effect is not proof of absence; every effect is conditional on quality-filtered AI outputs (deviation 19).
 - Do not generalise beyond the tested generators (Qwen2.5-7B, Phi-3.5-mini; Qwen2.5-14B in 4-bit as exploratory E2), detectors (D1–D6), sources (IN, EXT, EXT3) and the τ5 operating point.
 - Exploratory results (X1–X3, extensions E1 and E2) are labelled exploratory wherever they are mentioned.
 - Never state or imply that AI-assisted writing is suspicious, or that AI-text detection is a substitute for phishing detection.

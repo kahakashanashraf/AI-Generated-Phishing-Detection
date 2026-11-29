@@ -77,7 +77,8 @@ def rcsv(rel):
 C07 = {k: rcsv(f"07_confirmatory/{k}.csv") for k in ("pe0_dose_response", "pe1_rewrite_equivalence", "pe2_compose_effect",
                                                     "pe3_mitigations", "secondary_cell_metrics", "h2_source_effect",
                                                     "h4_interventions", "h4b_failure_decomposition", "h1_in_replication",
-                                                    "exploratory_extensions", "exploratory_change_dose")}
+                                                    "exploratory_extensions", "exploratory_change_dose",
+                                                    "pe_per_generator", "deviation19_sensitivity", "calibration_reliability")}
 CLAIMS = json.loads((RES / "07_confirmatory/claims.json").read_text(encoding="utf-8")) if (RES / "07_confirmatory/claims.json").exists() else {}
 HV = json.loads((RES / "04_human_validation/score/decisions.json").read_text(encoding="utf-8")) if (RES / "04_human_validation/score/decisions.json").exists() else {}
 GEN_SUM = {g: rcsv(f"03_generation/{g}/generation_summary.csv") for g in TEST_GENERATORS + [TRAIN_GENERATOR]}
@@ -169,7 +170,14 @@ for key, name, cap in (("h2_source_effect", "S_T_h2_source", "H2: external minus
                        ("exploratory_extensions", "S_T_exploratory_extensions",
                         "Exploratory extensions (deviation 15): E1 newer human email (EXT3) and E2 generator scale (Qwen2.5-14B)"),
                        ("exploratory_change_dose", "S_T_exploratory_change_dose",
-                        "Exploratory (deviation 18): false alarms by measured textual change (1 - cosine to the parent) instead of the instructed level")):
+                        "Exploratory (deviation 18): false alarms by measured textual change (1 - cosine to the parent) instead of the instructed level"),
+                       ("pe_per_generator", "S_T_pe_per_generator",
+                        "PE1 and PE2 by generator (deviation 19, secondary, not multiplicity-adjusted; exact McNemar is valid within one generator)"),
+                       ("deviation19_sensitivity", "S_T_sensitivity_deviation19",
+                        "Sensitivity analyses and diagnostics (deviation 19): attrition bounds, identical outputs as unchanged, containment leakage, "
+                        "source separability, calibration and the false-alarm profile"),
+                       ("calibration_reliability", "S_T_calibration_reliability",
+                        "Reliability data (10 equal-width score bins) for the primary detectors (deviation 19)")):
     if len(C07[key]):
         TABLES[name] = save_table(C07[key], name, cap)
 if len(REG):
