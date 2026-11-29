@@ -373,4 +373,13 @@ None of these may be scored before N20.
 - **Change.** The primary basis is now every kept output paired with its parent. The complete case is a labelled sensitivity analysis. 08 shows both in the PE0 and PE1/PE2 tables, and only the primary rows in the forest figure.
 - **Why it is legitimate now.** No score has been seen, and the change uses more data and less selection without changing any question, margin or decision rule.
 - **Next.** The owner makes the Zenodo release `v0.5-prescoring` before 07 runs.
+## D038 — 2026-11-29 — Deviation 20 timestamped on Zenodo
+- **Record.** GitHub release `v0.5-prescoring` (tag at commit b79242b, which contains deviation 20, D037 and the restored pipeline record) was archived by Zenodo as **10.5281/zenodo.24654993**. It was created on 2026-11-29 at 15:18:51 UTC.
+- **Timing.** No seal has been opened. 05-classical is sealed, and 05-transformers-a is queued on Kaggle.
+- **The five pre-scoring snapshots:**
+  - v0.1-protocol: 10.5281/zenodo.24627573
+  - v0.2-extensions: 10.5281/zenodo.24629702
+  - v0.3-prescoring: 10.5281/zenodo.24653349
+  - v0.4-prescoring: 10.5281/zenodo.24654756
+  - v0.5-prescoring: 10.5281/zenodo.24654993
 

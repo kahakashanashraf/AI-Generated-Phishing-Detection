@@ -562,7 +562,7 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
   - 07 dry runs in both §3.5 scenarios with all gates passing. A planted training email that quotes a test parent was flagged by S3, and an identical-output rejection was filled by S2.
 - *Timing:* deviations 16–19 are pre-scoring amendments, made before any score was seen. Deviation 19 is timestamped by a Zenodo release (`v0.4-prescoring`) before 07 runs.
 
-**Deviation 20 (2026-11-29, before 07 has opened any seal): every available pair is the primary basis; the complete case becomes a sensitivity analysis.**
+**Deviation 20 (2026-11-29, before 07 has opened any seal): every available pair is the primary basis; the complete case becomes a sensitivity analysis.** Timestamped by Zenodo 10.5281/zenodo.24654993 (`v0.5-prescoring`, D038).
 - *Finding (design-stage precision, `docs/PRECISION_PLAN.md`, generation outputs only, no score):* the 07 code had analysed PE0–PE2 only on parents whose L1, L2, L3 and L4 outputs all passed §3.4. The protocol does not require this; §6 defines the endpoints as paired within parent. That complete case keeps 819 of 1,000 EXT legitimate parents for Qwen2.5-7B but only 397 for Phi-3.5-mini, against 866 and 586 with a kept L3 output. It discards data and selects most strongly, keeping only parents that passed the filters at every level. The external review asked for the complete case as a sensitivity analysis, not as the primary basis.
 - *Change:*
   - **PE1** pairs every parent with a kept L3 output with its own L0 decision: 1,452 pairs on 932 parents, against 1,216 on 871 in the complete case.

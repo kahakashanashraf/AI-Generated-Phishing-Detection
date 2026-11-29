@@ -25,6 +25,9 @@ identifiers:
     value: 10.5281/zenodo.24627573
     description: v0.1-protocol, the protocol snapshot taken before the confirmatory analysis
   - type: doi
+    value: 10.5281/zenodo.24654993
+    description: v0.5-prescoring, deviation 20 (available pairs as the primary basis), taken before any sealed score was opened
+  - type: doi
     value: 10.5281/zenodo.24654756
     description: v0.4-prescoring, deviation 19 (answers to an external pre-results review), taken before any sealed score was opened
   - type: doi
