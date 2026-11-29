@@ -44,3 +44,5 @@
 2026-11-29 08:19:31Z 04-kit: kernel COMPLETE -> done
 2026-11-29 08:19:35Z nothing runnable: waiting for builders or dependencies
 2026-11-29 08:19:35Z pipeline stop: {"04-kit": "done"}
+2026-11-29 08:22:32Z 03-ext3-qwen2.5-7b: pushed (Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/cod)
+2026-11-29 08:22:42Z 03-ext3-phi-3.5-mini: pushed (Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/cod)
