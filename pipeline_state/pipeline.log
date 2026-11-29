@@ -29,3 +29,8 @@
 2026-11-28 15:42:22Z 03-ext3-qwen2.5-7b: kernel ERROR -> failed
 2026-11-28 15:42:32Z 03-phi-3.5-mini-cont: pushed (Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/cod)
 2026-11-28 15:42:32Z 05-classical: blocked by a failed dependency
+2026-11-29 08:05:21Z 03-phi-3.5-mini-cont: COMPLETED -> results/03_generation/phi-3.5-mini committed at 9b39170f
+2026-11-29 08:05:21Z 03-phi-3.5-mini-cont: kernel COMPLETE -> done
+2026-11-29 08:05:36Z 03-olmo-2-7b: COMPLETED -> results/03_generation/olmo-2-7b committed at 4726dfe5
+2026-11-29 08:05:36Z 03-olmo-2-7b: kernel COMPLETE -> done
+2026-11-29 08:05:48Z 04-kit: pushed (Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/cod)

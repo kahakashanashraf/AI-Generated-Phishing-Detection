@@ -15,7 +15,7 @@
     "note": "run 1 (v2 kernel): PARTIAL_TIME_LIMIT; continued by 03-phi-3.5-mini-cont (deviation 14)"
   },
   "03-olmo-2-7b": {
-    "state": "running",
+    "state": "done",
     "note": "v3 was cancelled by the owner after ~3 h in the queue (never ran); an interactive editor session the owner opened was stopped; v4 pushed 15:12:15Z by the pipeline",
     "previous": {
       "state": "failed",
@@ -26,7 +26,8 @@
       "finished": "2026-11-28T15:03:08.338515+00:00"
     },
     "pushed": "2026-11-28T15:12:15.875372+00:00",
-    "commit": "48e6831dd6c8742b7585b315da9c46042bf7e36b"
+    "commit": "48e6831dd6c8742b7585b315da9c46042bf7e36b",
+    "finished": "2026-11-29T08:05:36.927628+00:00"
   },
   "06": {
     "state": "pending"
@@ -38,7 +39,9 @@
     "state": "pending"
   },
   "04-kit": {
-    "state": "pending"
+    "state": "running",
+    "pushed": "2026-11-29T08:05:48.750764+00:00",
+    "commit": "a2b85653440d61779ec77690800cf7a3c7f756de"
   },
   "04-score": {
     "state": "pending"
@@ -53,7 +56,7 @@
     "state": "pending"
   },
   "03-phi-3.5-mini-cont": {
-    "state": "running",
+    "state": "done",
     "note": "v1 (queued ~3 h) and v2 (queued) were cancelled by the owner in the Kaggle UI on 2026-11-28 without running; re-pushed unchanged when a GPU slot frees",
     "previous": {
       "state": "failed",
@@ -68,7 +71,8 @@
       "finished": "2026-11-28T15:12:02.196141+00:00"
     },
     "pushed": "2026-11-28T15:42:32.772361+00:00",
-    "commit": "57631b21180e1b30c53edafb2042eb7c4ca29633"
+    "commit": "57631b21180e1b30c53edafb2042eb7c4ca29633",
+    "finished": "2026-11-29T08:05:21.037786+00:00"
   },
   "01b-ext3": {
     "state": "done",
