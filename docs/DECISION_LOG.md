@@ -327,4 +327,5 @@ None of these may be scored before N20.
   - Key SHA-256 `288655606e6e…`, practice key `2e5355c1d34a…`, rating guide `d8a51d3d8dca…`.
   - The practice workbooks go to the raters first (docs/HUMAN_VALIDATION_PROTOCOL.md).
 - **Quota.** About 6.5 GPU hours remain this week. EXT3 Qwen (re-run, deviation 17) and EXT3 Phi run now. E2 (Qwen2.5-14B) waits for the weekly reset (not before 2026-12-05 00:10 UTC), so it cannot be cut off mid-run.
+- **Cloud runner fixed (2026-11-29 08:32Z).** Runs 1–4 failed because kaggle 2.2.5 imports `six` without declaring it, so the CLI could not start in a clean environment. The token was correct (the run-4 annotation showed length 37 and the `KGAT_` prefix). The workflow now installs `six==1.17.0`, and run 5 passed the Kaggle check and is ticking. A failed check now writes a public annotation that gives the token's shape, never the token itself, and the CLI's redacted message, because job logs need a sign-in. The laptop runner is stopped, so the cloud is the only runner.
 
