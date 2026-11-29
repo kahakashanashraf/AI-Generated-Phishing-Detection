@@ -11,6 +11,7 @@
 - **Exploratory extensions pre-specified** (deviation 15) **before any extension data were collected**: Zenodo [10.5281/zenodo.24629702](https://doi.org/10.5281/zenodo.24629702) (`v0.2-extensions`, 2026-11-28).
 - **Pipeline runner:** the scheduled GitHub Actions workflow `kaggle-pipeline` runs one tick of `scripts/pipeline.py --once` every 15 minutes and commits the text-free results and `pipeline_state/` (D027).
 - **Pre-scoring deviations 16–18 and the practical-guidance mapping**, archived **before any detector was trained**: Zenodo [10.5281/zenodo.24653349](https://doi.org/10.5281/zenodo.24653349) (`v0.3-prescoring`, 2026-11-29).
+- **Deviation 19** (answers to an external pre-results review), archived **before any sealed score was opened**: Zenodo [10.5281/zenodo.24654756](https://doi.org/10.5281/zenodo.24654756) (`v0.4-prescoring`, 2026-11-29).
 - **All versions:** concept DOI [10.5281/zenodo.24627572](https://doi.org/10.5281/zenodo.24627572).
 
 ## START HERE (v2 plan, 2026-11-26)

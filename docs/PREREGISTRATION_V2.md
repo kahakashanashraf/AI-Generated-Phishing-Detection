@@ -520,7 +520,7 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - *Checked:* 07 dry runs on synthetic scores, with both generators passing §3.5 (16 X3 rows) and with one failing (32 rows), all gates passing; the output holds aggregates only.
 - *Why now:* the analysis is fixed before any detector has been trained or scored. It is timestamped together with deviations 16 and 17 by a Zenodo release (`v0.3-prescoring`) before 05 runs.
 
-**Deviation 19 (2026-11-29, after the sealed 05-classical run and before 07 has opened any seal): amendments after an external pre-results methodological review.**
+**Deviation 19 (2026-11-29, after the sealed 05-classical run and before 07 has opened any seal): amendments after an external pre-results methodological review.** Timestamped by Zenodo 10.5281/zenodo.24654756 (`v0.4-prescoring`, D035).
 - *Context:* an external review of the study plan recommended changes. The reviewer had no access to any score. At this point:
   - the only detector run (05-classical) has written sealed scores that no one has seen;
   - 06, the 05 transformer shards and 07 have not run.

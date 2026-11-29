@@ -359,4 +359,8 @@ None of these may be scored before N20.
 - **Adopted.** Deviation 19 (a)–(i): the clustered McNemar correction (a real flaw found by the review), more conservative claim wording, the categorical GEE, the margin rationale and ±1/±2 pp sensitivity, the mitigation floor rule, generator-specific results, sensitivity analyses S1–S6, DN rates by source, and the licence table (Greco24 licence corrected).
 - **Not adopted.** A closed model, a new generator family and a new contemporary corpus: these are limitations.
 - **Next.** The owner makes the Zenodo release `v0.4-prescoring` before 07 runs. 06 and the 05 transformer shards run after the 5 Dec quota reset, with no change to their code.
+## D035 — 2026-11-29 — Deviation 19 timestamped on Zenodo
+- **Record.** GitHub release `v0.4-prescoring` (tag at commit 8378765, which contains deviation 19, D034 and their code) was archived by Zenodo as **10.5281/zenodo.24654756** (same concept DOI 10.5281/zenodo.24627572). It was created on 2026-11-29 at 15:04:21 UTC.
+- **Timing.** Only 05-classical had run, and its scores are sealed and unseen. No seal has been opened, because 07 has not run.
+- **Next.** 06 and the 05 transformer shards start after the quota reset (not before 2026-12-05 00:10 UTC), with no change to their code. 04-score follows the ratings, then 07 and 08.
 
