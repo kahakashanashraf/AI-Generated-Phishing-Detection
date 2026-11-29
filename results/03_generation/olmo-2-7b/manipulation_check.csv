@@ -1,0 +1,4 @@
+cell,n,jaccard_mean,jaccard_median,jaccard_p10,jaccard_p90,cosine_mean,cosine_median,cosine_p10,cosine_p90,word_ratio_mean,word_ratio_median,word_ratio_p10,word_ratio_p90,unchanged_share
+train_r1-legit-L3-olmo-2-7b,172,0.1011,0.0312,0.0,0.257,0.8824,0.892,0.7849,0.9579,1.3335,1.2973,0.9178,1.8227,0.0
+train_r1-legit-L4-olmo-2-7b,660,0.0066,0.0,0.0,0.0234,0.5624,0.582,0.3434,0.7567,1.4287,1.0409,0.2408,3.1195,0.0
+train_r1-phish-L3-olmo-2-7b,148,0.0519,0.0195,0.0,0.1328,0.8613,0.8702,0.7764,0.9349,1.1674,1.0768,0.6902,1.7679,0.0

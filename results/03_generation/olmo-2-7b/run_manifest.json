@@ -1,0 +1,134 @@
+{
+  "notebook": "03_Graded_AI_Assistance_Generation[olmo-2-7b]",
+  "task_set": "main",
+  "status": "COMPLETED",
+  "attrition_flags_kept_rate_below_0.80": {
+    "train_r1-legit-L3-olmo-2-7b": 0.2586,
+    "train_r1-phish-L3-olmo-2-7b": 0.1965
+  },
+  "private_files_sha256": {
+    "file_sha256": {
+      "generated_olmo-2-7b.jsonl.gz": "131ff225489e669e95e7b06b100fcb1c8c2b40653c1fea6eb1e6e33482ac57bb",
+      "rejected_ids_olmo-2-7b.json": "ffaa6ccc88009ade8b72ef5e8c99f391241c06ce5f97f35623ad3cffba6b1ec9"
+    },
+    "content_sha256": {
+      "generated_olmo-2-7b": "faec1da48b525529941a59c7a420355b6c87612e62d8c5de84f13cfc3f41f7ae"
+    }
+  },
+  "gates": {
+    "privacy_no_text_in_safe_outputs": true,
+    "every_task_attempted": true
+  },
+  "generator": "olmo-2-7b",
+  "model_repo": "allenai/OLMo-2-1124-7B-Instruct",
+  "model_revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+  "role": "train",
+  "dtype": "float16",
+  "decoding": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 2048,
+    "do_sample": true
+  },
+  "seeding": "per batch (deviation 2)",
+  "embedder": {
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "cosine_threshold": 0.7
+  },
+  "records_01_sha256": "bbf544db7cc0145a31c4ab558ad8cb275e30165de9e440a67212c8c495c69616",
+  "phishbench_commit": "8ff7170830e5b1ffdcbc16267e18ba08433a142d",
+  "requests": 2083,
+  "requests_this_run": 2083,
+  "kept": 980,
+  "batches": 233,
+  "new_tokens": 682071,
+  "continuation_of": null,
+  "runtime_seconds": 18015.4,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "params": {
+    "REPO_URL": "https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git",
+    "CODE_COMMIT": "8ff7170830e5b1ffdcbc16267e18ba08433a142d",
+    "SEED": 2026,
+    "GENERATOR": "olmo-2-7b",
+    "GENERATORS": {
+      "qwen2.5-7b": {
+        "repo": "Qwen/Qwen2.5-7B-Instruct",
+        "role": "test",
+        "kv_budget_gb": 6.0,
+        "dtype": "float16"
+      },
+      "phi-3.5-mini": {
+        "repo": "microsoft/Phi-3.5-mini-instruct",
+        "role": "test",
+        "kv_budget_gb": 9.0,
+        "dtype": "float16"
+      },
+      "olmo-2-7b": {
+        "repo": "allenai/OLMo-2-1124-7B-Instruct",
+        "role": "train",
+        "kv_budget_gb": 7.0,
+        "dtype": "float16"
+      },
+      "qwen2.5-14b": {
+        "repo": "Qwen/Qwen2.5-14B-Instruct",
+        "role": "scale",
+        "kv_budget_gb": 6.0,
+        "dtype": "float16",
+        "quantization": "nf4",
+        "pip": "bitsandbytes==0.50.2"
+      }
+    },
+    "EMBED_REPO": "sentence-transformers/all-MiniLM-L6-v2",
+    "COSINE_THRESHOLD": 0.7,
+    "MAX_BATCH": 32,
+    "FIRST_BATCH_MIN_PASS": 0.5,
+    "MAX_GEN_SECONDS": 37800,
+    "ATTRITION_FLAG_BELOW": 0.8,
+    "CONTINUATION": false,
+    "TASK_SET": "main",
+    "OUTPUT_STEM": "olmo-2-7b",
+    "EXTENSION_LEVELS": [
+      "L3",
+      "L4"
+    ],
+    "E2_N_PARENTS": 400,
+    "RETRY_REASONS": [
+      "not_run_time_limit",
+      "oom"
+    ],
+    "EXPECTED_VERSIONS": {
+      "sklearn": "1.6.1",
+      "transformers": "5.20.2",
+      "sentence_transformers": "5.7.0"
+    }
+  },
+  "environment": {
+    "utc": "2026-11-28T15:12:41.582711+00:00",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "pkg_numpy": "2.1.3",
+    "pkg_pandas": "2.3.3",
+    "pkg_sklearn": "1.6.1",
+    "pkg_torch": "2.11.0+cu130",
+    "pkg_transformers": "5.20.2",
+    "pkg_vllm": null,
+    "pkg_langdetect": "present",
+    "git_commit": "8ff7170830e5b1ffdcbc16267e18ba08433a142d",
+    "kaggle_docker_image": "gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "phishbench": "2.1.0",
+    "cuda_devices": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  },
+  "selftest": "Ran 44 tests in 5.710s",
+  "files": {
+    "generation_summary.csv": "d87920f452720902364068c62a05340bb52f4e98664c206f81ac5888402b200f",
+    "manipulation_check.csv": "af98adab9993175b04292c86a26327d1c2d9233012136bb512d1fd71d45f952d",
+    "private_files_sha256.json": "ac6d86ca9a998fb281e848dd19a5c1439ef4eb07b5201849b8403e1fedcfacba"
+  }
+}

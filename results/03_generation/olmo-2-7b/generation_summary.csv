@@ -1,0 +1,17 @@
+cell,level,requested,kept,kept_rate,reason,count
+train_r1-legit-L3-olmo-2-7b,L3,665,172,0.2586,,
+train_r1-legit-L3-olmo-2-7b,L3,,,,length_ratio,39
+train_r1-legit-L3-olmo-2-7b,L3,,,,low_similarity,13
+train_r1-legit-L3-olmo-2-7b,L3,,,,not_english,2
+train_r1-legit-L3-olmo-2-7b,L3,,,,placeholders_changed,429
+train_r1-legit-L3-olmo-2-7b,L3,,,,refusal,1
+train_r1-legit-L3-olmo-2-7b,L3,,,,unparseable,9
+train_r1-legit-L4-olmo-2-7b,L4,665,660,0.9925,,
+train_r1-legit-L4-olmo-2-7b,L4,,,,not_english,4
+train_r1-legit-L4-olmo-2-7b,L4,,,,refusal,1
+train_r1-phish-L3-olmo-2-7b,L3,753,148,0.1965,,
+train_r1-phish-L3-olmo-2-7b,L3,,,,length_ratio,30
+train_r1-phish-L3-olmo-2-7b,L3,,,,low_similarity,14
+train_r1-phish-L3-olmo-2-7b,L3,,,,not_english,3
+train_r1-phish-L3-olmo-2-7b,L3,,,,placeholders_changed,557
+train_r1-phish-L3-olmo-2-7b,L3,,,,unparseable,1

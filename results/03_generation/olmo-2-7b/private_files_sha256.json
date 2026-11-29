@@ -1,0 +1,9 @@
+{
+  "file_sha256": {
+    "generated_olmo-2-7b.jsonl.gz": "131ff225489e669e95e7b06b100fcb1c8c2b40653c1fea6eb1e6e33482ac57bb",
+    "rejected_ids_olmo-2-7b.json": "ffaa6ccc88009ade8b72ef5e8c99f391241c06ce5f97f35623ad3cffba6b1ec9"
+  },
+  "content_sha256": {
+    "generated_olmo-2-7b": "faec1da48b525529941a59c7a420355b6c87612e62d8c5de84f13cfc3f41f7ae"
+  }
+}
