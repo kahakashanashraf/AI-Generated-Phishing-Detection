@@ -1,4 +1,6 @@
-# Data Availability Statement — working PLOS ONE template (NOT FOR SUBMISSION UNFILLED)
+# Data Availability Statement — working PLOS ONE template (SUPERSEDED)
+
+**Superseded on 2026-11-29 by `DATA_AVAILABILITY_STATEMENT.md`, which is built on the verified licence table `DATASET_LICENSES.md`. Kept only as history; do not use.**
 
 **Never represent this template as the actual availability status of the study.** All datasets D1–D5 are still candidates awaiting rights/provenance audit. This document records a compliant *design*, not a confirmed release.
 
