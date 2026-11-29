@@ -275,7 +275,9 @@ log("figures", FIGS)
 root = Path(INPUT_ROOT)
 ATTR_ROWS, ATTR_MISSING = [], []
 try:
-    rec01 = {r["sample_id"]: r for r in manifest.read_jsonl(manifest.find_artifact(root, "records"))}
+    _r01 = [r for r in manifest.read_jsonl(manifest.find_artifact(root, "records")) if not r["cell"].startswith("INFULL")]
+    rec01 = {r["sample_id"]: r for r in _r01}   # D029: without INFULL, each IN parent keeps its IN cell
+    assert len(rec01) == len(_r01), "sample_id must be unique outside the INFULL cells"
 except FileNotFoundError:
     rec01 = {}
     ATTR_MISSING.append("01 records")

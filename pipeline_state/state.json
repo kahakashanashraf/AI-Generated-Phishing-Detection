@@ -39,17 +39,21 @@
     "state": "pending"
   },
   "04-kit": {
-    "state": "failed",
-    "note": "run 1 stopped at IllegalCharacterError while writing workbooks (D028); re-run after the fix",
+    "state": "pending",
+    "note": "run 2 stopped at gates: practice draw empty (D029) and short IN-phish strata (deviation 16); re-run after the fixes",
     "previous": {
       "state": "failed",
-      "pushed": "2026-11-29T08:05:48.750764+00:00",
-      "commit": "a2b85653440d61779ec77690800cf7a3c7f756de",
-      "finished": "2026-11-29T08:07:59.209491+00:00"
-    },
-    "pushed": "2026-11-29T08:10:24.907269+00:00",
-    "commit": "eba2247f3b6afbab1bb106100f87371f9f8969e4",
-    "finished": "2026-11-29T08:12:01.354052+00:00"
+      "note": "run 1 stopped at IllegalCharacterError while writing workbooks (D028); re-run after the fix",
+      "previous": {
+        "state": "failed",
+        "pushed": "2026-11-29T08:05:48.750764+00:00",
+        "commit": "a2b85653440d61779ec77690800cf7a3c7f756de",
+        "finished": "2026-11-29T08:07:59.209491+00:00"
+      },
+      "pushed": "2026-11-29T08:10:24.907269+00:00",
+      "commit": "eba2247f3b6afbab1bb106100f87371f9f8969e4",
+      "finished": "2026-11-29T08:12:01.354052+00:00"
+    }
   },
   "04-score": {
     "state": "pending"

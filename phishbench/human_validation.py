@@ -143,6 +143,8 @@ def draw_practice(records: list[dict], rw: list[dict], dn: list[dict], rw_per_la
     Returns (items with text, practice key, report).
     """
     by_id = {r["sample_id"]: r for r in records}
+    if len(by_id) != len(records):   # a duplicated sample_id would silently drop records (D029): fail loudly instead
+        raise ValueError("draw_practice needs records with unique sample_id (drop the INFULL cells first)")
     rw_par = {r["native_id"] for r in rw}
     dn_par = {r["native_id"] for r in dn}
     items, key, report = [], [], []

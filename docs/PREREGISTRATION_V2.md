@@ -486,3 +486,11 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - No human validation, which is a stated limitation.
 - 05 and 06 score the extension cells in the same sealed runs as everything else.
 - 07 computes the extension endpoints once, in a separate exploratory section.
+
+**Deviation 16 (2026-11-29, before any item is rated and before any detector is trained or scored): a short human-validation stratum is taken whole.**
+- *Finding:* after §3.4 filtering, the IN-phish-L3 cell holds fewer kept rewrites than the 50 per stratum set in deviation 9: Qwen2.5-7B has 48 and Phi-3.5-mini has 47. Every other RW stratum has 80 or more.
+- *Rule:* a stratum with fewer kept outputs than its target is sampled as a census (all kept outputs). No other stratum is enlarged to compensate, so no stratum is over-weighted.
+- *Sample:* 395 RW items (Qwen 198, Phi 197) and 100 DN items. Within IN-phish, Phi reuses 15 parents that Qwen also uses, because disjoint parents are not possible there; this is counted and reported, as deviation 9 requires.
+- *Effect on §3.5:* the label-preservation rate per generator rests on 197–198 instead of 200 items, so the rule and its threshold are unchanged.
+- *Why:* deviation 9 fixed the stratum size but not the case of a stratum that is smaller than its target.
+

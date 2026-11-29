@@ -87,7 +87,11 @@ if PART == "kit":
         code("""
 root = Path(INPUT_ROOT)
 src01 = manifest.find_artifact(root, "records")
-parents = {r["sample_id"]: r for r in manifest.read_jsonl(src01)}
+# D029: 01 lists each IN email twice (IN-* test cells and INFULL-* audit cells, same sample_id). INFULL is never used
+# from 03 on; dropping it makes sample_id unique, so no IN record is silently replaced by its INFULL twin.
+RECORDS = [r for r in manifest.read_jsonl(src01) if not r["cell"].startswith("INFULL")]
+parents = {r["sample_id"]: r for r in RECORDS}
+assert len(parents) == len(RECORDS), "sample_id must be unique outside the INFULL cells"
 INPUT_HASHES = {"records_01": manifest.content_sha256(src01)}
 generated, GEN_MANIFESTS = [], {}
 for g in TEST_GENERATORS:
@@ -117,7 +121,7 @@ for rater in RATERS:
     assert sorted(hv.workbook_item_ids(p)) == sorted(x["item_id"] for x in items), f"workbook {p.name} is incomplete"
 
 # practice round (docs/RATING_GUIDE.md section 6): items outside the real sample, same file for both raters
-practice, practice_key, practice_report = hv.draw_practice(list(parents.values()), rw, dn, PRACTICE_RW_PER_LABEL,
+practice, practice_key, practice_report = hv.draw_practice(RECORDS, rw, dn, PRACTICE_RW_PER_LABEL,
                                                            PRACTICE_DN_PER_CELL, SEED)
 with (PRIVATE / "practice_key.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(practice_key[0]), lineterminator="\\n"); w.writeheader(); w.writerows(practice_key)
@@ -142,7 +146,8 @@ safe_blob = textnorm.normalize("\\n".join(p.read_text(encoding="utf-8") for p in
 probe = [x for x in items + practice if len(textnorm.normalize(x["body"])) >= 40]
 leaks = sum(1 for x in probe if textnorm.normalize(x["body"])[:40] in safe_blob)
 gates = {"03_outputs_match_committed_sha256": all(m["matches_committed_sha256"] for m in GEN_MANIFESTS.values()),
-         "every_stratum_at_target": all(r["drawn"] == r["target"] for r in report),
+         # deviation 16: a stratum with fewer kept outputs than its target is taken whole (census)
+         "every_stratum_at_target_or_census": all(r["drawn"] == min(r["target"], r["available"]) for r in report),
          "practice_at_target": all(r["drawn"] == r["target"] for r in practice_report),
          "privacy_no_text_in_safe_outputs": leaks == 0}
 manifest.write_json(SAFE / "run_manifest.json", {

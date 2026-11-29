@@ -304,4 +304,16 @@ None of these may be scored before N20.
 - **Fix.** `human_validation.excel_safe` removes exactly the characters openpyxl forbids (U+0000–U+0008, U+000B–U+000C, U+000E–U+001F) from each cell as it is written. Tab and line breaks are kept. These characters are invisible, so the text raters read is unchanged.
 - **Scope.** The fix touches only the display copy. Sampling, item IDs, the key, and every analysis input stay as they were. A unit test writes a workbook containing these characters.
 - **Status.** 04-kit is re-run unchanged otherwise.
+## D029 — 2026-11-29 — 04-kit: practice draw lost every IN record to its INFULL twin
+- **What happened.** 04-kit run 2 wrote the workbooks but stopped at its gates:
+  - `practice_at_target`: the practice round had 0 RW items.
+  - `every_stratum_at_target`: the IN-phish-L3 strata are short (deviation 16).
+  - No workbook was handed out.
+- **Cause.** 01 lists each IN email twice, once in an IN-* test cell and once in an INFULL-* audit cell, with the same `sample_id` (1,144 records, all from the 4 IN cell pairs). The kit built a dictionary keyed by `sample_id` and then drew the practice items from its values. Each IN record was therefore replaced by its INFULL twin, and the IN-*-gpt4o practice pool was empty. The dry run used synthetic data without such twins.
+- **Fix.**
+  - 04 and 08 drop the INFULL cells, which are never used from 03 on, and assert that `sample_id` is unique.
+  - `draw_practice` raises an error on duplicated IDs instead of silently dropping records.
+  - A unit test covers this.
+- **Checked on the real inputs.** 395 RW and 100 DN items; practice 12 RW (from 43 and 67 available) and 8 DN; both gates pass; no practice item or parent is in the real sample.
+- **Other code checked.** 03 (continuation parent lookup), 05 (M1/M2 positions over training rows only) and 07 (per-cell indexes) use `sample_id` only for lookups within one cell or where the twins hold identical text, so they are not affected. In 08, the attrition analysis would have assigned IN tasks to INFULL-* cells; it is fixed before 08 has ever run.
 

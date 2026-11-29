@@ -544,6 +544,15 @@ class TestHumanValidation(unittest.TestCase):
             self.assertTrue(all("body" not in r for r in back))
             self.assertEqual(back[0]["intent_preserved" if back[0]["task"] == "RW" else "plausible_legitimate"], "yes")
 
+    def test_practice_rejects_duplicate_sample_ids(self):
+        # D029: 01 lists IN emails twice (IN-* and INFULL-*); a dict keyed by sample_id once dropped every IN rewrite
+        from phishbench import human_validation as hv
+        gens, recs, parents = _hv_records()
+        rw, dn, _ = hv.draw_sample(recs, gens, rw_per_stratum=2, dn_per_stratum=1, seed=1)
+        base = list(parents.values())
+        with self.assertRaises(ValueError):
+            hv.draw_practice(base + [dict(base[0], cell="INFULL-legit-L0")], rw, dn, 3, 2, 1)
+
     @unittest.skipUnless(__import__("importlib").util.find_spec("openpyxl"), "openpyxl not installed")
     def test_workbook_accepts_control_characters(self):
         from openpyxl import load_workbook
