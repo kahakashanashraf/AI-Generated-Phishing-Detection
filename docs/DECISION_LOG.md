@@ -382,4 +382,14 @@ None of these may be scored before N20.
   - v0.3-prescoring: 10.5281/zenodo.24653349
   - v0.4-prescoring: 10.5281/zenodo.24654756
   - v0.5-prescoring: 10.5281/zenodo.24654993
+## D039 — 2026-11-29 — Author affiliations and corresponding author
+- **Given by the owner:**
+  - Md Kishor Morol: 4ELITE Research Lab, LLC, Queens, NY, United States.
+  - Tze Hui Liew: Faculty of Information Science and Technology, Multimedia University, Bukit Beruang, Melaka, Malaysia.
+  - The corresponding author is **Tze Hui Liew** (thliew@mmu.edu.my).
+- **Recorded in:** the manuscript, `CITATION.cff` and `.zenodo.json`; the next Zenodo version carries them.
+- **To confirm:** whether the "EliteLab" affiliation of the other four authors (D015) is 4ELITE Research Lab, LLC.
+- **Consequence for ethics:**
+  - The ethics draft's sentence that no university was involved is withdrawn pending the actual roles.
+  - Because the corresponding author is at Multimedia University, its research ethics committee is the natural route for a written exemption or determination. That replaces the D015 plan of asking PLOS about a team without an institution.
 

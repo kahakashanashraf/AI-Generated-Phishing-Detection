@@ -13,8 +13,11 @@ authors:
     given-names: "Amit"
   - family-names: "Morol"
     given-names: "Md Kishor"
+    affiliation: "4ELITE Research Lab, LLC, Queens, NY, United States"
   - family-names: "Liew"
     given-names: "Tze Hui"
+    affiliation: "Faculty of Information Science and Technology, Multimedia University, Melaka, Malaysia"
+    email: "thliew@mmu.edu.my"
 license: MIT
 doi: 10.5281/zenodo.24627572
 identifiers:
