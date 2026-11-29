@@ -123,9 +123,10 @@
     "finished": "2026-11-29T10:28:23.685618+00:00"
   },
   "03-e2-qwen2.5-14b": {
-    "state": "running",
+    "state": "done",
     "note": "released 2026-11-29: the owner's quota page shows 12 GPU h left this week (D030 estimate was 6.5)",
     "pushed": "2026-11-29T12:08:35.341942+00:00",
-    "commit": "7f924078a9945726de79b2dac14a0b2e29b6913d"
+    "commit": "7f924078a9945726de79b2dac14a0b2e29b6913d",
+    "finished": "2026-11-29T13:54:00.292513+00:00"
   }
 }
