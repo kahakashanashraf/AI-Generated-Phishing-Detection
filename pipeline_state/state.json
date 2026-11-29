@@ -39,7 +39,7 @@
     "state": "pending"
   },
   "04-kit": {
-    "state": "pending",
+    "state": "running",
     "note": "run 2 stopped at gates: practice draw empty (D029) and short IN-phish strata (deviation 16); re-run after the fixes",
     "previous": {
       "state": "failed",
@@ -53,7 +53,9 @@
       "pushed": "2026-11-29T08:10:24.907269+00:00",
       "commit": "eba2247f3b6afbab1bb106100f87371f9f8969e4",
       "finished": "2026-11-29T08:12:01.354052+00:00"
-    }
+    },
+    "pushed": "2026-11-29T08:17:36.959565+00:00",
+    "commit": "efa35ecc026feb9c25c718d642e0d6257ba67c6b"
   },
   "04-score": {
     "state": "pending"
