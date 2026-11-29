@@ -1,0 +1,10 @@
+cell,level,requested,kept,kept_rate,reason,count
+EXT3-legit-L3-qwen2.5-7b,L3,500,461,0.922,,
+EXT3-legit-L3-qwen2.5-7b,L3,,,,identical_to_input,9
+EXT3-legit-L3-qwen2.5-7b,L3,,,,length_ratio,4
+EXT3-legit-L3-qwen2.5-7b,L3,,,,low_similarity,1
+EXT3-legit-L3-qwen2.5-7b,L3,,,,placeholders_changed,24
+EXT3-legit-L3-qwen2.5-7b,L3,,,,refusal,1
+EXT3-legit-L4-qwen2.5-7b,L4,500,495,0.99,,
+EXT3-legit-L4-qwen2.5-7b,L4,,,,length_out_of_bounds,4
+EXT3-legit-L4-qwen2.5-7b,L4,,,,not_english,1
