@@ -659,6 +659,7 @@ class TestDeviation19Stats(unittest.TestCase):
         self.assertLess(naive_dup, stats.mcnemar_exact(*stats.paired_discordance(a, b)))   # the naive test is anti-conservative
         self.assertEqual(stats.mcnemar_clustered([1, 2], [0, 1], [0, 1])["p"], 1.0)        # no discordance
 
+    @unittest.skipUnless(__import__("importlib").util.find_spec("statsmodels"), "statsmodels not installed")
     def test_categorical_gee_and_calibration(self):
         from phishbench import stats
         rng = np.random.default_rng(5)
