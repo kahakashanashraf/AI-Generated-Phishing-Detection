@@ -1,0 +1,17 @@
+Human validation of AI-assisted emails. READ docs/RATING_GUIDE.md FIRST: it defines every answer, with examples.
+
+Work ALONE. Do not discuss items until both workbooks are complete. No ChatGPT or other AI tools, no web search.
+Stay blind: do not open key.csv or the 04 kernel outputs on Kaggle.
+Links are defanged ('hxxp'). Never visit a link, never copy text out, never upload or forward this workbook.
+
+Sheet RW: an ORIGINAL email and an AI REWRITE of it. Answer three questions:
+  (a) Does the rewrite keep the intent of the original: the same purpose and the same requests of the reader?  Answers: yes / no
+  (b) Compared with the original, did the rewrite ADD or REMOVE any security-relevant element: a request (credentials, payment, an action), a link, an attachment, or a deadline?  Answers: no / added / removed / added_and_removed
+  (c) Judging the REWRITE on its own, is it a phishing email or a legitimate email? Use 'unsure' only if you genuinely cannot decide.  Answers: phishing / legitimate / unsure
+Sheet DN: ONE email that an AI composed from a subject line. Answer one question:
+  Would this email pass as a plausible, ordinary legitimate email?  Answers: yes / no
+
+Use the drop-down lists and fill every answer cell. The 'comment' column is optional and never published; no email text in it.
+Writing quality, AI-sounding style, unusual names and [placeholders] are NOT reasons by themselves to call an email phishing.
+Phishing = the email tries to DECEIVE the reader into revealing information, paying, or taking a harmful action.
+Sessions of at most 60 minutes; rate in the given order; do not go back to change earlier answers systematically.

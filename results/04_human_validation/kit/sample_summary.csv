@@ -1,0 +1,13 @@
+task,generator,source,label,available,target,drawn,parent_reuse
+RW,qwen2.5-7b,EXT,0,866,50,50,0
+RW,phi-3.5-mini,EXT,0,586,50,50,0
+RW,qwen2.5-7b,EXT,1,110,50,50,0
+RW,phi-3.5-mini,EXT,1,80,50,50,0
+DN,qwen2.5-7b,EXT,0,999,25,25,0
+DN,phi-3.5-mini,EXT,0,989,25,25,0
+RW,qwen2.5-7b,IN,0,102,50,50,0
+RW,phi-3.5-mini,IN,0,83,50,50,4
+RW,qwen2.5-7b,IN,1,48,50,48,0
+RW,phi-3.5-mini,IN,1,47,50,47,15
+DN,qwen2.5-7b,IN,0,137,25,25,0
+DN,phi-3.5-mini,IN,0,135,25,25,0

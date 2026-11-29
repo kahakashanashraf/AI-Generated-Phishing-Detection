@@ -1,0 +1,5 @@
+task,cell,available,target,drawn,dn_parent_overlap
+RW,IN-legit-L3-gpt4o,43,6,6,0
+RW,IN-phish-L3-gpt4o,67,6,6,0
+DN,LLMGen-legit,1269,4,4,0
+DN,Greco24-legit,974,4,4,0

@@ -1,0 +1,108 @@
+{
+  "notebook": "04_Human_Validation[kit]",
+  "status": "COMPLETED",
+  "gates": {
+    "03_outputs_match_committed_sha256": true,
+    "every_stratum_at_target_or_census": true,
+    "practice_at_target": true,
+    "privacy_no_text_in_safe_outputs": true
+  },
+  "n_items": {
+    "RW": 395,
+    "DN": 100
+  },
+  "key_sha256": "288655606e6e50c7a58cc8e893ee1b8c8bb9f0443f3051db885cc3f42e9acc00",
+  "items_sha256": "42714a7a0080b7349ae60e9007564178fddd672a6c4b9cf2b23c4f8b06c52443",
+  "sample_ids_sha256": {
+    "RW": "b18d0e054e4c807e20372be451e13243758685dd9dd260854a6770c2ebc9fca5",
+    "DN": "893d3c82e8f4badbc3e959e2df741802b951e9d050ccfd8269eee1c6155f2bc2"
+  },
+  "workbooks_sha256": {
+    "rater_A.xlsx": "7ce3e9f8f49bb7a962865dae57feccf56aee3546b5a02afa1637d6b2de06a6b8",
+    "rater_B.xlsx": "72d32e721e6e425d70cc89d25ee4b37060fcf1bd381a5bfff478d7282b97813b",
+    "practice_A.xlsx": "c31f0c723565dd45aad8a8921ef6a3526a5b5907a54366a8fc5cd32b35ed484a",
+    "practice_B.xlsx": "402f6261580478f911c09260e6b99bca568638cba0e2e06ab35a2d50191f2eff"
+  },
+  "rating_guide_sha256": "d8a51d3d8dca91b155f0397a955b0a14a080a6721cf678c79dceff4f3059b898",
+  "practice_key_sha256": "2e5355c1d34af28b9c4f715845f815a6ae9d952baf7ff21c214fc5f937827154",
+  "n_practice": {
+    "RW": 12,
+    "DN": 8
+  },
+  "inputs_sha256": {
+    "records_01": "70efc17975c102fdc1a0c37ce734e7c4d150bd9c1493c198320c37b910fb7e48",
+    "generated_qwen2.5-7b": "ef0b74a2cdb5591196fc08f11e59519ff3bd23defae13492a3ddc236cd7bf059",
+    "generated_phi-3.5-mini": "f848f37a3eb6d5e9dd1cea93c3ae0b6f903c7c11f034957f13f28637ac5c258a"
+  },
+  "generation_manifests": {
+    "qwen2.5-7b": {
+      "status": "COMPLETED_WITH_GATE_FAILURES",
+      "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "phishbench_commit": "2fc02b9e51b060e64224852b51e49add53007866",
+      "matches_committed_sha256": true
+    },
+    "phi-3.5-mini": {
+      "status": "COMPLETED",
+      "model_revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+      "phishbench_commit": "b59470037fc1525db58c0ef124d34b2949388666",
+      "matches_committed_sha256": true
+    }
+  },
+  "parent_reuse_total": 19,
+  "phishbench_commit": "43f6005f6d33b477943cdf294d6e7ada8913be64",
+  "runtime_seconds": 10.8,
+  "params": {
+    "REPO_URL": "https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git",
+    "CODE_COMMIT": "43f6005f6d33b477943cdf294d6e7ada8913be64",
+    "SEED": 2026,
+    "PART": "kit",
+    "EXPECTED_VERSIONS": {
+      "sklearn": "1.6.1"
+    },
+    "INPUT_ROOT": "/kaggle/input",
+    "TEST_GENERATORS": [
+      "qwen2.5-7b",
+      "phi-3.5-mini"
+    ],
+    "SOURCES": [
+      "EXT",
+      "IN"
+    ],
+    "RW_PER_STRATUM": 50,
+    "DN_PER_STRATUM": 25,
+    "RATERS": [
+      "A",
+      "B"
+    ],
+    "PRACTICE_RW_PER_LABEL": 6,
+    "PRACTICE_DN_PER_CELL": 4,
+    "PRESERVATION_MIN": 0.9,
+    "KAPPA_TARGET": 0.6,
+    "KAPPA_BOOTSTRAP_B": 2000,
+    "RATINGS_DIR": "results/04_human_validation/ratings",
+    "KIT_RESULTS_DIR": "results/04_human_validation/kit"
+  },
+  "environment": {
+    "utc": "2026-11-29T08:17:58.908804+00:00",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "pkg_numpy": "2.1.3",
+    "pkg_pandas": "2.3.3",
+    "pkg_sklearn": "1.6.1",
+    "pkg_torch": "2.11.0+cu130",
+    "pkg_transformers": "5.20.2",
+    "pkg_vllm": null,
+    "pkg_langdetect": "present",
+    "git_commit": "43f6005f6d33b477943cdf294d6e7ada8913be64",
+    "kaggle_docker_image": "gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "phishbench": "2.1.0",
+    "cuda_devices": [],
+    "pkg_openpyxl": "3.1.5"
+  },
+  "selftest": "Ran 46 tests in 5.347s",
+  "files": {
+    "practice_summary.csv": "51b9776ec1566bb8b5e92c59d83cf70cdfd4030eadc41221289c2545ba0e5ca3",
+    "rater_instructions.txt": "6efaf66661905b2610ac0365059266990092b383aeb7422aa938e166ad65be9f",
+    "sample_summary.csv": "ee04b57ee8378be6257a1c1cffc54efdcfa0adc9129311d1a0f3f32bc0015831"
+  }
+}
