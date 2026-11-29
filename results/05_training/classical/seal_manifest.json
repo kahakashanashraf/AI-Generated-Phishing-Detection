@@ -1,0 +1,21 @@
+{
+  "part": "classical",
+  "rule": "deviation 7: per-model score files are opened only by 07",
+  "files": {
+    "D1__R1__M0__s2026.csv.gz": "2b67f5fb49d2b3c1fb0e420fad3d418a4a1bc6a243cae38baedb9819c9aacffe",
+    "D2__R1__M0__s2026.csv.gz": "ad19903851c080a9c83e076b0ef6420b5d27ff91e0558776a79960746fa50283",
+    "D3__R1__M0__s2026.csv.gz": "148e14ce448d955899f5173ab67bfd8a09d9dd34a7d4d707b81d3878c80cc1ed",
+    "D1__R2__M0__s2026.csv.gz": "ffdcb14a3d557243c13639998a7116c1b31acdd5e7ed44acadce844cb5b1efb2",
+    "D2__R2__M0__s2026.csv.gz": "2546cf6f8a724bacb083ab8ea9a3fead8af65792911a61f808ca07939eb1e725",
+    "D3__R2__M0__s2026.csv.gz": "20f44786f4781dd2a51889a46071ea35ff9beacdec6e1651a8a5087b3b97a08c",
+    "D1__R2S__M0__s2026.csv.gz": "97341dbf8b42ea696944d794395469b15a1447b776a6862b4ccd1b842e88b1c4",
+    "D2__R2S__M0__s2026.csv.gz": "bca24fd74b32ff3c01ce6435cd760002f21c5ecbac69d3373ffc581f6d195d98",
+    "D3__R2S__M0__s2026.csv.gz": "66734d10312f337c57aa64ce9998d4e374bc34aa9b1d6edc59a85b34b001b0d3",
+    "D2__R1__M4__s2026.csv.gz": "bf6be564435ccb961c64732ea77b98ca77371c1466537063fc7eade8c1899d35",
+    "D2__R1__M5__s2026.csv.gz": "d7ba7bb2e20ef0efae5b95b0bdcfcee7ac006c15293b30d39b431934f922c6b2",
+    "D2__R1__M1__s2026.csv.gz": "329ffd953e03edbdfb201225e8c1f5ffff45df902aa9e2fd4026bb45a5265f2b",
+    "D2__R1__M2__s2026.csv.gz": "fb9d2f99c294ac8206244fad120ef82581fdc53b4b9de542b26df96a10254116",
+    "D2__R1__M2ctrl__s2026.csv.gz": "c0f1ebc1321fd12f954e495d15bef05c653fa494f9c8ec4ea0c7700387a0b0c0"
+  },
+  "combined_sha256": "a94599bb47597ec813e6c5f6b1045cb19b60f490c75aa99ce44061a17ceb28d5"
+}
