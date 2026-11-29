@@ -27,6 +27,8 @@ PARAMS = {
     "H4_MODELS": ["D1|R1|M0|s2026", "D2|R1|M0|s2026", "D3|R1|M0|s2026", "D5|R1|M0|ens"],
     "LEVEL_SCORE": {"L0": 0, "L1": 1, "L2": 2, "L3": 3, "L4": 4},
     "DECISIONS_PATH": "results/04_human_validation/score/decisions.json",   # §3.5 rule input (deviation 13)
+    # deviation 18: the embedder of the 03 cosine filter, at the revision recorded in the 03 run manifests
+    "CHANGE_EMBEDDER": {"repo": "sentence-transformers/all-MiniLM-L6-v2", "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"},
 }
 
 cells = [
@@ -325,6 +327,71 @@ for r in XR:
     r["qwen_rw_role"] = HV["decisions"].get("qwen2.5-7b", {}).get("rw_results_role")
 pd.DataFrame(XR).to_csv(SAFE / "exploratory_extensions.csv", index=False, lineterminator="\\n")
 log("exploratory extensions", len(XR), "rows")
+
+# ---- Deviation 18: EXPLORATORY dose by MEASURED change (fixed 2026-11-29, before any detector was trained or scored) ----
+# The manipulation check (deviation 5) found L2 changing the text more than L3, so the instructed level is not an ordinal
+# measure of change. X3 replaces the level score of PE0 by the measured change d = 1 - cosine(parent, output), computed with
+# the 03 embedder on the PE0 parents (EXT legitimate, complete L0-L4). Never in the §7 claims or the Holm families.
+from phishbench import textnorm
+from sentence_transformers import SentenceTransformer
+TXT = {}
+for p in [manifest.find_artifact(root, "records")] + [manifest.find_artifact(root, f"generated_{g}") for g in TEST_GENERATORS]:
+    for r in read_gz(p):
+        if r["cell"] == "EXT-legit-L0" or (r["cell"].startswith("EXT-legit-L") and r.get("generator") in TEST_GENERATORS):
+            TXT[r["sample_id"]] = textnorm.detector_input(r["subject"], r["body"])
+_emb = SentenceTransformer(CHANGE_EMBEDDER["repo"], revision=CHANGE_EMBEDDER["revision"], device="cpu")
+_ids = sorted(TXT)
+_E = _emb.encode([TXT[i] for i in _ids], batch_size=128, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
+_POS = {i: k for k, i in enumerate(_ids)}
+def change(child, parent): return float(1.0 - float(_E[_POS[child]] @ _E[_POS[parent]]))
+def change_table(model, gens):
+    l0 = rows(model, "EXT-legit-L0").set_index("sample_id")["dec5"]
+    lv = {(g, L): rows(model, f"EXT-legit-{L}-{g}").set_index("parent_id") for g in gens for L in ("L1", "L2", "L3", "L4")}
+    assert all(v.index.is_unique for v in lv.values()), "one output per parent, level and generator"
+    out = []
+    for g in gens:
+        complete = set(l0.index).intersection(*[set(lv[(g, L)].index) for L in ("L1", "L2", "L3", "L4")])   # as in PE0
+        for p in sorted(complete):
+            out.append({"parent": p, "generator": g, "level": "L0", "dec": int(l0[p]), "parent_dec": int(l0[p]), "change": 0.0})
+            for L in ("L1", "L2", "L3", "L4"):
+                v = lv[(g, L)].loc[p]
+                out.append({"parent": p, "generator": g, "level": L, "dec": int(v["dec5"]), "parent_dec": int(l0[p]),
+                            "change": change(v["sample_id"], p)})
+    return pd.DataFrame(out, columns=["parent", "generator", "level", "dec", "parent_dec", "change"])
+def change_gee(endpoint, t, base):
+    kids = t[t["level"] != "L0"]
+    sd = float(kids["change"].std()) if len(kids) > 1 else 0.0
+    if not sd > 0:
+        return {**base, "endpoint": endpoint, "status": "not_estimable_no_variation_in_change"}
+    g = stats.gee_trend(t["dec"], t["change"] / sd, t["generator"], t["parent"])   # PE0's model, change in SD units
+    ci = (float(np.exp(g["coef"] - 1.96 * g["se"])), float(np.exp(g["coef"] + 1.96 * g["se"]))) if g.get("coef") is not None else None
+    return {**base, "endpoint": endpoint, "status": g["status"], "change_sd": sd, "odds_ratio_per_sd_change": g.get("odds_ratio_per_level"),
+            "or_ci95": ci, "gee_coef": g.get("coef"), "gee_se": g.get("se"), "gee_p": g.get("p"),
+            "n_rows": g["n_rows"], "n_clusters": g["n_clusters"]}
+X3 = []
+for analysis, gens in ANALYSES:
+    for det, model in PRIMARY.items():
+        base = {"analysis": analysis, "generators": "+".join(gens), "detector": det, "model": model}
+        t = change_table(model, gens)
+        X3.append(change_gee("X3a_change_L0_to_L4", t, base))
+        X3.append(change_gee("X3b_change_L0_to_L3_rewriting_only", t[t["level"] != "L4"], base))
+        X3.append({**base, "endpoint": "X3c_median_change_by_level", "status": "ok" if len(t) else "not_estimable_no_pairs",
+                   **{f"median_change_{L}": (float(t.loc[t["level"] == L, "change"].median()) if len(t) else None)
+                      for L in ("L1", "L2", "L3", "L4")}})
+        kids = t[t["level"] != "L0"].copy()
+        kids["bin"] = pd.qcut(kids["change"].rank(method="first"), 5, labels=False) if len(kids) >= 5 else -1
+        for b in range(5):   # X3d: paired false-alarm change (output minus its parent) by quintile of measured change
+            k = kids[kids["bin"] == b]
+            row = {**base, "endpoint": f"X3d_change_quintile_{b + 1}", "n_pairs": int(len(k))}
+            if not len(k):
+                X3.append({**row, "status": "not_estimable_no_pairs"}); continue
+            boot = stats.cluster_bootstrap_delta(list(k["parent"]), list(k["parent_dec"]), list(k["dec"]), iterations=BOOTSTRAP_B, seed=SEED)
+            X3.append({**row, "status": "ok", "change_min": float(k["change"].min()), "change_mean": float(k["change"].mean()),
+                       "change_max": float(k["change"].max()), "level_mix": json.dumps(k["level"].value_counts().sort_index().to_dict()),
+                       "fpr_parent": float(k["parent_dec"].mean()), "fpr_output": float(k["dec"].mean()),
+                       "delta": boot["delta"], "ci95": boot["ci95"]})
+pd.DataFrame(X3).to_csv(SAFE / "exploratory_change_dose.csv", index=False, lineterminator="\\n")
+log("exploratory change dose (deviation 18)", len(X3), "rows")
 """),
     md("## 6. Per-row predictions (D009: IDs only), claims (§7) and manifest"),
     code("""
@@ -360,7 +427,8 @@ n_prim = lambda store: sum(r["analysis"] == "primary" for r in store)
 GATES = {"all_seals_verified": SEAL_OK, "human_validation_decisions_applied": True,
          "primary_endpoints_present": n_prim(PE0) == 4 and n_prim(PE1) == 4 and n_prim(PE2) == 4 and n_prim(PE3) == 12,
          "per_row_file_has_no_text_columns": not txt_leak,
-         "exploratory_extensions_computed": len(XR) == 7 * len(PRIMARY)}
+         "exploratory_extensions_computed": len(XR) == 7 * len(PRIMARY),
+         "exploratory_change_dose_computed": len(X3) == 8 * len(ANALYSES) * len(PRIMARY)}
 manifest.write_json(SAFE / "run_manifest.json", {"notebook": "07_Confirmatory_Evaluation", "status": "COMPLETED" if all(GATES.values()) else "COMPLETED_WITH_GATE_FAILURES",
                     "gates": GATES, "seals": {k: v["found"] for k, v in SEALS.items()}, "claims": CLAIMS, "params": PARAMS, "environment": ENV,
                     "selftest": SELFTEST, "runtime_seconds": round(time.time() - T0, 1), "files": manifest.file_hashes(SAFE)})

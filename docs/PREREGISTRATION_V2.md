@@ -505,3 +505,18 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - *Re-run:* the lost EXT3 Qwen run produced no data and is re-run from the start.
 - *Checked:* a dry run injected a CUDA fault at batch 2. The run ended `PARTIAL_CUDA_ERROR` with every task kept or excluded with a reason, and an `ext3-cont` run redid exactly the 11 tasks not run and completed.
 
+**Deviation 18 (2026-11-29, before any detector is trained or scored): an exploratory dose analysis based on measured change.**
+- *Finding:* the manipulation check (deviation 5) expected the similarity order L1 > L2 > L3 > L4. It found L1 > L3 > L2 > L4 for both test generators. Median cosine to the parent on EXT legitimate mail:
+  - Qwen: L1 0.99, L2 0.95, L3 0.98, L4 0.54.
+  - Phi: L1 0.98, L2 0.89, L3 0.95, L4 0.48.
+  The instructed level is therefore not an ordinal measure of how much the text changed between L2 and L3. One likely reason is that the §3.4 cosine filter removes the most-changed L3 outputs.
+- *What is added (EXPLORATORY, never in the §7 claims or the Holm families):* X3, computed in 07 at τ5 for D2 and D5 under R1, on the PE0 parents (EXT legitimate, complete L0–L4), for the primary generator pool and, where §3.5 makes it differ, for all test generators.
+  - The measured change is d = 1 − cosine(parent, output), from the embedder of the §3.4 filter (`all-MiniLM-L6-v2`, the revision recorded in the 03 manifests) on the detector input text. d = 0 for L0.
+  - **X3a:** PE0's GEE logistic model with the level score replaced by d in SD units, with generator as a covariate, clustered by parent. Reported as the odds ratio per SD of change with a 95% CI, on L0–L4.
+  - **X3b:** the same on L0–L3. This excludes from-scratch writing and isolates the amount of rewriting from AI-authored content.
+  - **X3c:** the median d per level on the analysed parents.
+  - **X3d:** quintiles of d among the L1–L4 outputs. For each quintile, the paired false-alarm change (output minus its parent at L0) with a 95% cluster-bootstrap CI and the level mix.
+- *Reading:* a positive X3a/X3b slope means false alarms grow with the amount of change, whatever the instructed level. A flat slope with a high L4 means content or genre. Flat throughout means source shift. PE0 keeps its pre-registered form and is read alongside X3.
+- *Checked:* 07 dry runs on synthetic scores, with both generators passing §3.5 (16 X3 rows) and with one failing (32 rows), all gates passing; the output holds aggregates only.
+- *Why now:* the analysis is fixed before any detector has been trained or scored. It is timestamped together with deviations 16 and 17 by a Zenodo release (`v0.3-prescoring`) before 05 runs.
+
