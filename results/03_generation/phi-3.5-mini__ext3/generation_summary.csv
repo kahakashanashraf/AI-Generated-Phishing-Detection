@@ -1,0 +1,9 @@
+cell,level,requested,kept,kept_rate,reason,count
+EXT3-legit-L3-phi-3.5-mini,L3,500,256,0.512,,
+EXT3-legit-L3-phi-3.5-mini,L3,,,,identical_to_input,33
+EXT3-legit-L3-phi-3.5-mini,L3,,,,length_ratio,10
+EXT3-legit-L3-phi-3.5-mini,L3,,,,low_similarity,1
+EXT3-legit-L3-phi-3.5-mini,L3,,,,placeholders_changed,197
+EXT3-legit-L3-phi-3.5-mini,L3,,,,refusal,3
+EXT3-legit-L4-phi-3.5-mini,L4,500,479,0.958,,
+EXT3-legit-L4-phi-3.5-mini,L4,,,,length_out_of_bounds,21
