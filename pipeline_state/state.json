@@ -39,9 +39,10 @@
     "state": "pending"
   },
   "04-kit": {
-    "state": "running",
+    "state": "failed",
     "pushed": "2026-11-29T08:05:48.750764+00:00",
-    "commit": "a2b85653440d61779ec77690800cf7a3c7f756de"
+    "commit": "a2b85653440d61779ec77690800cf7a3c7f756de",
+    "finished": "2026-11-29T08:07:59.209491+00:00"
   },
   "04-score": {
     "state": "pending"
