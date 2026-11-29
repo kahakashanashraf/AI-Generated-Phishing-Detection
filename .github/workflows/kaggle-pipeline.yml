@@ -36,7 +36,10 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install the pinned Kaggle CLI
-        run: pip install --quiet kaggle==2.2.5 kagglesdk==0.1.38
+        # kaggle 2.2.5 imports six without declaring it (run 4: ModuleNotFoundError); pinned to the local version
+        run: |
+          pip install --quiet kaggle==2.2.5 kagglesdk==0.1.38 six==1.17.0
+          kaggle --version
       - name: Git identity for pipeline commits
         run: |
           git config user.name "github-actions[bot]"
