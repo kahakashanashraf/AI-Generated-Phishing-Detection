@@ -299,4 +299,9 @@ None of these may be scored before N20.
   - Phi-cont v2, which was still queued, was cancelled at the same time.
   - The pipeline then pushed OLMo v4 (15:12:15Z). Phi-cont is re-pushed unchanged when a GPU slot frees.
   - Every result comes from a version pushed by the pipeline on the pinned image.
+## D028 — 2026-11-29 — 04-kit: control characters removed from the workbook display copy
+- **What happened.** 04-kit run 1 drew the sample (395 RW items, 100 DN items), then stopped while writing the first workbook. Some email texts contain control characters (for example vertical tab or form feed), and an .xlsx cell cannot hold these, so openpyxl raised `IllegalCharacterError`. No workbook, key or practice file was written, and no rater saw anything.
+- **Fix.** `human_validation.excel_safe` removes exactly the characters openpyxl forbids (U+0000–U+0008, U+000B–U+000C, U+000E–U+001F) from each cell as it is written. Tab and line breaks are kept. These characters are invisible, so the text raters read is unchanged.
+- **Scope.** The fix touches only the display copy. Sampling, item IDs, the key, and every analysis input stay as they were. A unit test writes a workbook containing these characters.
+- **Status.** 04-kit is re-run unchanged otherwise.
 

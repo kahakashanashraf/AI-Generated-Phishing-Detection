@@ -39,10 +39,14 @@
     "state": "pending"
   },
   "04-kit": {
-    "state": "failed",
-    "pushed": "2026-11-29T08:05:48.750764+00:00",
-    "commit": "a2b85653440d61779ec77690800cf7a3c7f756de",
-    "finished": "2026-11-29T08:07:59.209491+00:00"
+    "state": "pending",
+    "note": "run 1 stopped at IllegalCharacterError while writing workbooks (D028); re-run after the fix",
+    "previous": {
+      "state": "failed",
+      "pushed": "2026-11-29T08:05:48.750764+00:00",
+      "commit": "a2b85653440d61779ec77690800cf7a3c7f756de",
+      "finished": "2026-11-29T08:07:59.209491+00:00"
+    }
   },
   "04-score": {
     "state": "pending"

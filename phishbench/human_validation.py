@@ -78,6 +78,15 @@ def defang(text: str) -> str:
     return _WWW.sub("www[.]", _HTTP.sub(lambda m: "hxxp" + m.group(1) + "://", text or ""))
 
 
+# Control characters an .xlsx cell cannot hold (openpyxl raises IllegalCharacterError on them; same set as
+# openpyxl.cell.cell.ILLEGAL_CHARACTERS_RE). They are invisible, so dropping them changes only the display copy.
+_XLSX_ILLEGAL = re.compile(r"[\000-\010]|[\013-\014]|[\016-\037]")
+
+
+def excel_safe(value):
+    return _XLSX_ILLEGAL.sub("", value) if isinstance(value, str) else value
+
+
 def source_of(rec: dict) -> str:
     return rec["cell"].split("-")[0]
 
@@ -231,7 +240,7 @@ def write_workbook(path, items: list[dict], rater: str) -> None:
             c.font = Font(bold=True)
         rows = [x for x in items if x["task"] == task]
         for x in rows:
-            sh.append(row_of(x) + [None] * (len(cols) - len(row_of(x))))
+            sh.append([excel_safe(v) for v in row_of(x)] + [None] * (len(cols) - len(row_of(x))))
         for i, w in enumerate(widths):
             sh.column_dimensions[chr(65 + i)].width = w
         for r in sh.iter_rows(min_row=2):

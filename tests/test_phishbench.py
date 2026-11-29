@@ -544,6 +544,25 @@ class TestHumanValidation(unittest.TestCase):
             self.assertTrue(all("body" not in r for r in back))
             self.assertEqual(back[0]["intent_preserved" if back[0]["task"] == "RW" else "plausible_legitimate"], "yes")
 
+    @unittest.skipUnless(__import__("importlib").util.find_spec("openpyxl"), "openpyxl not installed")
+    def test_workbook_accepts_control_characters(self):
+        from openpyxl import load_workbook
+        from phishbench import human_validation as hv
+        self.assertEqual(hv.excel_safe("a\x00b\x0bc\x0cd\x1fe\tf\ng\rh"), "abcde\tf\ng\rh")   # tab/newlines kept
+        self.assertEqual(hv.excel_safe(None), None)
+        gens, recs, parents = _hv_records()
+        rw, dn, _ = hv.draw_sample(recs, gens, rw_per_stratum=2, dn_per_stratum=1, seed=1)
+        items, _ = hv.make_items(rw, dn, parents, seed=1)
+        items[0]["body"] = "line one\x0bline two\x0c\x00end"        # as found in real email text (04-kit run 1)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "A.xlsx"
+            hv.write_workbook(p, items, "A")
+            ws = load_workbook(p)[items[0]["task"]]
+            hdr = [c.value for c in ws[1]]
+            row = next(r for r in ws.iter_rows(min_row=2) if r[0].value == items[0]["item_id"])
+            self.assertEqual(row[hdr.index("rewrite_body" if items[0]["task"] == "RW" else "body")].value, "line oneline twoend")
+            self.assertEqual(sorted(hv.workbook_item_ids(p)), sorted(x["item_id"] for x in items))
+
 
 class TestArtifacts(unittest.TestCase):
     def test_find_read_and_content_hash(self):
