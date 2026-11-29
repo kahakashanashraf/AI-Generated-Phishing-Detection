@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fig 1 draft: study design. 2250 x 990 px = 7.5 x 3.3 in at 300 dpi (PLOS: width 2.63-7.5 in, Arial/Times/Symbol 8-12 pt).
+     Body text 34 px = 8.2 pt at 300 dpi. Import into Figma (File > Import), polish, export PNG at 1x, then run
+     scripts/to_plos_tiff.py. Every number below comes from results/01_data/cell_counts.csv and the pre-registration. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2250" height="990" viewBox="0 0 2250 990" font-family="Arial, Helvetica, sans-serif">
+  <rect width="2250" height="990" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#4d4d4d"/>
+    </marker>
+  </defs>
+
+  <!-- column headers -->
+  <g font-size="38" font-weight="700" fill="#ffffff">
+    <rect x="10" y="20" width="520" height="80" rx="10" fill="#33415c"/>
+    <text x="34" y="73">1  Email sources</text>
+    <rect x="580" y="20" width="520" height="80" rx="10" fill="#33415c"/>
+    <text x="604" y="73">2  Graded AI assistance</text>
+    <rect x="1150" y="20" width="520" height="80" rx="10" fill="#33415c"/>
+    <text x="1174" y="73">3  Detection (sealed)</text>
+    <rect x="1720" y="20" width="520" height="80" rx="10" fill="#33415c"/>
+    <text x="1744" y="73">4  Endpoints</text>
+  </g>
+
+  <!-- column 1: sources -->
+  <g font-size="34" fill="#1a1a1a">
+    <rect x="10" y="130" width="520" height="116" rx="10" fill="#eef2f7" stroke="#8a99b0" stroke-width="2"/>
+    <text x="34" y="178" font-weight="700">IN: D2 held-out test</text>
+    <text x="34" y="224">139 legit, 147 phishing</text>
+    <rect x="10" y="264" width="520" height="116" rx="10" fill="#dce6f2" stroke="#33415c" stroke-width="3"/>
+    <text x="34" y="312" font-weight="700">EXT: Enron 2000–2002</text>
+    <text x="34" y="358">1,000 legitimate (primary)</text>
+    <rect x="10" y="398" width="520" height="116" rx="10" fill="#eef2f7" stroke="#8a99b0" stroke-width="2"/>
+    <text x="34" y="446" font-weight="700">EXT2: Clinton 2009–2013</text>
+    <text x="34" y="492">500 legitimate</text>
+    <rect x="10" y="532" width="520" height="116" rx="10" fill="#eef2f7" stroke="#8a99b0" stroke-width="2"/>
+    <text x="34" y="580" font-weight="700">Phishing: Nazario</text>
+    <text x="34" y="626">2022: 142 · 2023–2025: 970</text>
+    <rect x="10" y="666" width="520" height="116" rx="10" fill="#eef2f7" stroke="#8a99b0" stroke-width="2"/>
+    <text x="34" y="714" font-weight="700">AI-written (locked)</text>
+    <text x="34" y="760">LLMGen · Greco et al.</text>
+    <rect x="10" y="800" width="520" height="116" rx="10" fill="#ffffff" stroke="#8a99b0" stroke-width="2" stroke-dasharray="10 8"/>
+    <text x="34" y="848" font-weight="700">E1: Apache 2019–2022</text>
+    <text x="34" y="894">500 legitimate (exploratory)</text>
+  </g>
+
+  <!-- column 2: graded assistance chain -->
+  <g font-size="34" fill="#1a1a1a">
+    <rect x="580" y="130" width="520" height="82" rx="10" fill="#ffffff" stroke="#33415c" stroke-width="2"/>
+    <text x="604" y="183"><tspan font-weight="700">L0</tspan>  human original</text>
+    <rect x="580" y="236" width="520" height="82" rx="10" fill="#f3f6fa" stroke="#33415c" stroke-width="2"/>
+    <text x="604" y="289"><tspan font-weight="700">L1</tspan>  proofread</text>
+    <rect x="580" y="342" width="520" height="82" rx="10" fill="#e6edf5" stroke="#33415c" stroke-width="2"/>
+    <text x="604" y="395"><tspan font-weight="700">L2</tspan>  polish</text>
+    <rect x="580" y="448" width="520" height="82" rx="10" fill="#d4dfec" stroke="#33415c" stroke-width="2"/>
+    <text x="604" y="501"><tspan font-weight="700">L3</tspan>  full rewrite (RW)</text>
+    <rect x="580" y="554" width="520" height="82" rx="10" fill="#c0d0e3" stroke="#33415c" stroke-width="2"/>
+    <text x="604" y="607"><tspan font-weight="700">L4</tspan>  compose, same subject</text>
+    <g stroke="#4d4d4d" stroke-width="3" fill="none">
+      <path d="M840 212V234" marker-end="url(#arr)"/>
+      <path d="M840 318V340" marker-end="url(#arr)"/>
+      <path d="M840 424V446" marker-end="url(#arr)"/>
+      <path d="M840 530V552" marker-end="url(#arr)"/>
+    </g>
+    <rect x="580" y="660" width="520" height="256" rx="10" fill="#ffffff" stroke="#8a99b0" stroke-width="2"/>
+    <text x="604" y="706">Test: Qwen2.5-7B, Phi-3.5-mini</text>
+    <text x="604" y="750">Train only: OLMo-2-7B</text>
+    <text x="604" y="794">E2 (exploratory): Qwen2.5-14B</text>
+    <text x="604" y="838">Quality filters, change check</text>
+    <text x="604" y="882">Raters: 395 RW + 100 DN</text>
+  </g>
+
+  <!-- column 3: detection -->
+  <g font-size="34" fill="#1a1a1a">
+    <rect x="1150" y="130" width="520" height="206" rx="10" fill="#eef2f7" stroke="#8a99b0" stroke-width="2"/>
+    <text x="1174" y="178">D1 LR · <tspan font-weight="700">D2 SVM</tspan> · D3 NB</text>
+    <text x="1174" y="224">D4 DistilBERT</text>
+    <text x="1174" y="270"><tspan font-weight="700">D5 RoBERTa</tspan> (5 seeds)</text>
+    <text x="1174" y="316">D6 Granite-3.1-8B, zero-shot</text>
+    <rect x="1150" y="354" width="520" height="116" rx="10" fill="#eef2f7" stroke="#8a99b0" stroke-width="2"/>
+    <text x="1174" y="402" font-weight="700">Training regimes</text>
+    <text x="1174" y="448">R1: D2 split · R2: pooled</text>
+    <rect x="1150" y="488" width="520" height="116" rx="10" fill="#eef2f7" stroke="#8a99b0" stroke-width="2"/>
+    <text x="1174" y="536" font-weight="700">Threshold τ5</text>
+    <text x="1174" y="582">5% FPR on validation</text>
+    <rect x="1150" y="622" width="520" height="116" rx="10" fill="#eef2f7" stroke="#8a99b0" stroke-width="2"/>
+    <text x="1174" y="670" font-weight="700">Mitigations M1–M6</text>
+    <text x="1174" y="716">compared with M0</text>
+    <rect x="1150" y="756" width="520" height="116" rx="10" fill="#eef2f7" stroke="#8a99b0" stroke-width="2"/>
+    <text x="1174" y="804" font-weight="700">Sealed scores</text>
+    <text x="1174" y="850">opened once, in notebook 07</text>
+    <text x="1174" y="920" font-size="30" fill="#4d4d4d">Bold: primary detectors</text>
+  </g>
+
+  <!-- column 4: endpoints -->
+  <g font-size="34" fill="#1a1a1a">
+    <rect x="1720" y="130" width="520" height="116" rx="10" fill="#dce6f2" stroke="#33415c" stroke-width="3"/>
+    <text x="1744" y="178" font-weight="700">PE0 dose–response</text>
+    <text x="1744" y="224">FPR from L0 to L4 (GEE)</text>
+    <rect x="1720" y="264" width="520" height="116" rx="10" fill="#dce6f2" stroke="#33415c" stroke-width="3"/>
+    <text x="1744" y="312" font-weight="700">PE1 rewrite (L3 vs L0)</text>
+    <text x="1744" y="358">equivalence within ±3 pp</text>
+    <rect x="1720" y="398" width="520" height="116" rx="10" fill="#dce6f2" stroke="#33415c" stroke-width="3"/>
+    <text x="1744" y="446" font-weight="700">PE2 compose (L4 vs L0)</text>
+    <text x="1744" y="492">clustered McNemar</text>
+    <rect x="1720" y="532" width="520" height="116" rx="10" fill="#dce6f2" stroke="#33415c" stroke-width="3"/>
+    <text x="1744" y="580" font-weight="700">PE3 mitigations</text>
+    <text x="1744" y="626">FPR down, recall kept</text>
+    <rect x="1720" y="666" width="520" height="116" rx="10" fill="#eef2f7" stroke="#8a99b0" stroke-width="2"/>
+    <text x="1744" y="714" font-weight="700">H2 source shift</text>
+    <text x="1744" y="760">EXT minus IN</text>
+    <rect x="1720" y="800" width="520" height="116" rx="10" fill="#ffffff" stroke="#8a99b0" stroke-width="2" stroke-dasharray="10 8"/>
+    <text x="1744" y="848" font-weight="700">Exploratory X1–X3</text>
+    <text x="1744" y="894">newer email, scale, change</text>
+  </g>
+
+  <!-- flow between columns -->
+  <g stroke="#4d4d4d" stroke-width="4" fill="none">
+    <path d="M532 322H576" marker-end="url(#arr)"/>
+    <path d="M1102 383H1146" marker-end="url(#arr)"/>
+    <path d="M1672 383H1716" marker-end="url(#arr)"/>
+  </g>
+  <text x="10" y="972" font-size="30" fill="#4d4d4d">Dashed: exploratory. Pre-registered; five Zenodo snapshots before any score was seen.</text>
+</svg>

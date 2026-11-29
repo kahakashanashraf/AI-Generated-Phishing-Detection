@@ -28,6 +28,6 @@
 
 ## Open items (owners)
 
-1. Name a non-author data-access contact for the withheld phishing rewrites, for example an EliteLab address that is not an author's personal one.
+1. Name a non-author data-access contact for the withheld phishing rewrites. Good options are a departmental office (the CUET CSE department or the MMU Faculty of Information Science and Technology) or a 4ELITE general mailbox not tied to an author. PLOS requires a contact who is not an author, so that access does not depend on any author staying reachable or deciding who gets the data.
 2. Insert the version DOI of the final Zenodo package at submission.
 3. Re-check the PLOS data and code policies on the day of submission.

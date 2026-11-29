@@ -392,4 +392,8 @@ None of these may be scored before N20.
 - **Consequence for ethics:**
   - The ethics draft's sentence that no university was involved is withdrawn pending the actual roles.
   - Because the corresponding author is at Multimedia University, its research ethics committee is the natural route for a written exemption or determination. That replaces the D015 plan of asking PLOS about a team without an institution.
+## D040 — 2026-11-29 — Kahakashan Ashraf's affiliation and the supervision role
+- **Given by the owner:** Kahakashan Ashraf is affiliated with the Department of Computer Science and Engineering, Chittagong University of Engineering and Technology (CUET), Chattogram 4349, Bangladesh, and holds the CRediT role **Supervision**.
+- **Manuscript affiliations:** 1 = 4ELITE (to be confirmed for three authors), 2 = CUET, 3 = MMU (the corresponding author).
+- **Privacy.** The author's personal contact email is not stored in the repository. Only the corresponding author's email appears in the manuscript.
 
