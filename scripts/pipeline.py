@@ -271,14 +271,21 @@ def tick(st: dict, todo: list[str]) -> None:
 def kaggle_ready() -> int | None:
     """Cloud runs change nothing unless Kaggle answers for a known, finished kernel. None = ready, else the exit code."""
     tok = os.environ.get("KAGGLE_API_TOKEN", "")
-    if tok != tok.strip():   # a secret pasted with a trailing newline or space breaks the Authorization header
-        os.environ["KAGGLE_API_TOKEN"] = tok = tok.strip()
+    clean = tok.strip().strip("\"'").strip()   # a pasted newline, space or quotes break the Authorization header
+    if tok != clean:
+        os.environ["KAGGLE_API_TOKEN"] = tok = clean
     if not tok and not (Path.home() / ".kaggle").is_dir():
         print("no Kaggle credentials (repository secret KAGGLE_API_TOKEN is not set): runner inactive, nothing changed")
         return 0
     probe = sh(CLI, "kernels", "status", K01, check=False)
     if "COMPLETE" not in probe:
         print("Kaggle API not reachable or not authenticated: nothing changed\n" + redact(probe)[-800:])
+        if os.environ.get("GITHUB_ACTIONS"):   # annotations are public on the run page; logs need a sign-in
+            shape = (f"token length {len(tok)}, starts with KGAT_ {tok.startswith('KGAT_')}, "
+                     f"quotes {any(q in tok for q in chr(34) + chr(39))}, inner whitespace {any(c.isspace() for c in tok)}")
+            last = [ln.strip() for ln in redact(probe).splitlines() if ln.strip()]
+            msg = f"{shape} | CLI says: {' / '.join(last[-3:])[:300]}".replace("%", "%25").replace("\r", "").replace("\n", " ")
+            print(f"::error title=Kaggle check failed::{msg}", flush=True)
         return 1
     return None
 
