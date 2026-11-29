@@ -26,8 +26,8 @@ An 'available upon reasonable request from the authors' placeholder is NOT a sol
 ## Validation ledger
 - [x] 30 distinct citations + 30 BibTeX entries checked at source level (metadata completeness still needs final publisher verification).
 - [x] Historical generic two-column LaTeX/BibTeX smoke compile succeeded: https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection/actions/runs/40103390554
-- [ ] PLOS official class/style compilation: **NOT RUN**.
-- [ ] Bibliography output in Vancouver format from official `.bst`: **NOT RUN**.
+- [x] PLOS official template v3.8 (Apr 2026) compiles: `paper/plos/main.tex` built with latexmk (MiKTeX), 0 undefined references, 2026-11-29.
+- [x] Bibliography in Vancouver format from the official `plos2025.bst` (study references verified against Crossref, arXiv and Zenodo, 2026-11-29).
 - [ ] Correct table placement/figure naming/title page/data and code declarations: **PENDING**.
 - [ ] Final manuscript with source verified methods and results: **PENDING**.
 
@@ -39,3 +39,14 @@ The original draft was prepared under IEEE Access as a target, including the `pa
 - It distinguishes **prior established work**, **our prospective research question/protocol**, and **specific evidence required before claiming a contribution** for five strands: authorship, rewriting, corpus/generator shift, counterfactuals, and risk controls.
 - This is a research hypothesis and experiment plan, **not** a measured improvement or a claim of first invention.
 - `paper/validation_main.tex` now uses a generic **single-column** smoke layout and numbered `unsrt` bibliography so it better resembles PLOS formatting; it is **not** the PLOS official class or `.bst`.
+
+## Manuscript draft (2026-11-29)
+- `plos/main.tex` is a single file, as PLOS requires; the build needs `plos2025.bst`, and build files are ignored.
+- **Done:** title, authors, a draft Abstract (results pending) and a complete draft of Materials and methods (pre-registration, sources with Table 1, graded AI assistance, decontamination, detectors, mitigations, human validation, statistics, computing, ethics).
+- **Marked [PENDING]:** Introduction (from `related_work.tex` after the literature update), Results and Discussion (after 04-score, 07 and 08), affiliation city and country, corresponding author.
+- **Supporting files:**
+    - S1 Table: deviations, from §9 of the pre-registration.
+    - S2 File: `REFORMS_CHECKLIST.md`.
+    - S3 File: `docs/PRECISION_PLAN.md`.
+- **Before submission:** paste the `.bbl` contents into `main.tex`, since PLOS takes one file.
+

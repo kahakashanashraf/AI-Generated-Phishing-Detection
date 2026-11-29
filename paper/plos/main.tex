@@ -1,0 +1,289 @@
+% Template for PLoS
+% Version 3.8 Apr 2026
+%
+% % % % % % % % % % % % % % % % % % % % % %
+%
+% -- IMPORTANT NOTE
+%
+% This template contains comments intended 
+% to minimize problems and delays during our production 
+% process. Please follow the template instructions
+% whenever possible.
+%
+% % % % % % % % % % % % % % % % % % % % % % % 
+%
+% Once your paper is accepted for publication, 
+% PLEASE REMOVE ALL TRACKED CHANGES in this file 
+% and leave only the final text of your manuscript. 
+% PLOS recommends the use of latexdiff to track changes during review, as this will help to maintain a clean tex file.
+% Visit https://www.ctan.org/pkg/latexdiff?lang=en for info.
+%
+%
+% IMPORTANT
+% Below are a few tips to help format manuscript according to our specifications. For more tips to help reduce the possibility of formatting errors during conversion, please see our LaTeX guidelines at http://journals.plos.org/plosone/s/latex
+%
+% There are no restrictions on package use within the LaTeX files except that no packages listed in the template may be deleted.
+%
+% Please do not include colors or graphics in the text.
+%
+% The manuscript LaTeX source should be contained within a single file (do not use \input, \externaldocument, or similar commands).
+%
+% % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- FIGURES AND TABLES
+%
+% Please include tables/figure captions directly after the paragraph where they are first cited in the text.
+%
+% DO NOT INCLUDE GRAPHICS IN YOUR MANUSCRIPT
+% - Figures should be uploaded separately from your manuscript file. 
+% - Figures generated using LaTeX should be extracted and removed from the PDF before submission. 
+% - Figures containing multiple panels/subfigures must be combined into one image file before submission.
+% For figure citations, please use "Fig" instead of "Figure".
+% See http://journals.plos.org/plosone/s/figures for PLOS figure guidelines.
+%
+% Tables should be cell-based and may not contain:
+% - spacing/line breaks within cells to alter layout or alignment
+% - do not nest tabular environments (no tabular environments within tabular environments)
+% - no graphics or colored text (cell background color/shading OK)
+% See http://journals.plos.org/plosone/s/tables for table guidelines.
+%
+% For tables that exceed the width of the text column, use the adjustwidth environment as illustrated in the example table in text below.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- EQUATIONS, MATH SYMBOLS, OTHER SPECIAL FORMATTING
+%
+% - For bold symbols, use the \boldsymbol command and not \mathbf. 
+% - For inline equations, please be sure to include all portions of an equation in the math environment.  For example, x$^2$ is incorrect; this should be formatted as $x^2$ (or $\mathrm{x}^2$ if the romanized font is desired).
+% - Do not include text that is not math in the math environment. For example, CO2 should be written as CO\textsubscript{2} instead of CO$_2$.
+% - Avoid capturing simple text as equations, for example $<$.
+% - For inline equations, please do not include punctuation (commas, etc) within the math environment unless this is part of the equation.
+% - When adding superscript or subscripts outside of brackets/braces, please group using {}.  For example, change "[U(D,E,\gamma)]^2" to "{[U(D,E,\gamma)]}^2". 
+% - Do not use \cal for caligraphic font.  Instead, use \mathcal{}.
+% - Avoid splitting for fragmenting a single equation into multiple objects/environments, for example $f(x)$ = $g(x)$ + $h(x)$.
+% - Use math environment for all equations, do not mimic using text.
+% - Avoid using single letters in math mode where possible.
+% - Always use matching parentheses and delimiters, avoid mixing math and text brackets.
+% - Insert spaces around inline equations to ensure proper display after conversion.
+% - Do not use forced numbers for display equation labeling or suppress numbering with \nonumber. 
+%
+% % % % % % % % % % % % % % % % % % % % % % % % 
+%
+% Please contact customercare@plos.org with any questions.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
+
+% amsmath and amssymb packages, useful for mathematical formulas and symbols
+\usepackage{amsmath,amssymb}
+
+% Use adjustwidth environment to exceed column width (see example table in text)
+\usepackage{changepage}
+
+% textcomp package and marvosym package for additional characters
+\usepackage{textcomp,marvosym}
+
+% cite package, to clean up citations in the main text. Do not remove.
+\usepackage{cite}
+
+% Use nameref to cite supporting information files (see Supporting Information section for more info)
+\usepackage{nameref,hyperref}
+
+% line numbers
+\usepackage[right]{lineno}
+
+% ligatures disabled
+\usepackage[nopatch=eqnum]{microtype}
+\DisableLigatures[f]{encoding = *, family = * }
+
+% color can be used to apply background shading to table cells only
+\usepackage[table]{xcolor}
+
+% array package and thick rules for tables
+\usepackage{array}
+
+% create "+" rule type for thick vertical lines
+\newcolumntype{+}{!{\vrule width 2pt}}
+
+% create \thickcline for thick horizontal lines of variable length
+\newlength\savedwidth
+\newcommand\thickcline[1]{%
+  \noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+  \cline{#1}%
+  \noalign{\vskip\arrayrulewidth}%
+  \noalign{\global\arrayrulewidth\savedwidth}%
+}
+
+% \thickhline command for thick horizontal lines that span the table
+\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+\hline
+\noalign{\global\arrayrulewidth\savedwidth}}
+
+
+% Remove comment for double spacing
+%\usepackage{setspace} 
+%\doublespacing
+
+% Text layout
+\raggedright
+\setlength{\parindent}{0.5cm}
+\textwidth 5.25in
+\textheight 8.75in
+
+% Bold the 'Figure #' in the caption and separate it from the title/caption with a period
+% Captions will be left justified
+\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+\renewcommand{\figurename}{Fig}
+
+% Please use the included `plos2025.bst` as your BibTeX style
+\bibliographystyle{plos2025}
+
+% Remove brackets from numbering in List of References
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+
+
+
+% Header and Footer with logo
+\usepackage{lastpage,fancyhdr,graphicx}
+\usepackage{epstopdf}
+%\pagestyle{myheadings}
+\pagestyle{fancy}
+\fancyhf{}
+%\setlength{\headheight}{27.023pt}
+%\lhead{\includegraphics[width=2.0in]{PLOS-submission.eps}}
+\rfoot{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\hrule height 2pt \vspace{2mm}}
+\fancyheadoffset[L]{2.25in}
+\fancyfootoffset[L]{2.25in}
+\lfoot{\today}
+
+%% Include all user-defined macros below
+%% Study-specific macros
+\newcommand{\pending}[1]{\textbf{[PENDING: #1]}}
+
+%% END MACROS SECTION
+
+\begin{document}
+\vspace*{0.2in}
+
+\begin{flushleft}
+{\Large
+\textbf{When legitimate AI-assisted emails trigger phishing alerts: A pre-registered paired evaluation of rewriting, composition, and distribution shift}
+}
+\newline
+\\
+Dipra Das\textsuperscript{1},
+Johora Bibi Juhi\textsuperscript{1},
+Kahakashan Ashraf\textsuperscript{1*},
+Amit Dasgupta\textsuperscript{1},
+Md Kishor Morol\textsuperscript{1},
+Tze Hui Liew\textsuperscript{1}
+\\
+\bigskip
+\textbf{1} EliteLab, \pending{City}, \pending{Country}
+\\
+\bigskip
+* \pending{corresponding author email}
+\end{flushleft}
+
+\section*{Abstract}
+People now routinely write and polish legitimate email with large language models (LLMs), yet phishing detectors are trained largely on human-written mail. When such detectors raise false alarms on AI-assisted legitimate email, three causes compete: the amount of AI assistance, AI-authored content, and a shift in email source. We separated them in a pre-registered, paired experiment. Real legitimate emails from an external corporate corpus were rewritten at graded levels of assistance (proofreading, polishing, full rewriting) or composed anew from the same subject by two open LLMs. Every version was scored by six detectors trained on an in-distribution corpus or on pooled sources, and false-alarm rates were compared within each original email. We also tested six pre-specified mitigations against a three-part criterion requiring lower false alarms without loss of phishing recall. \pending{results and conclusion, after notebook 07; at most 300 words in total}
+
+\clearpage
+\newgeometry{top=0.85in,left=1in,right=1in,footskip=0.75in}
+\linenumbers
+
+\section*{Introduction}
+\pending{Adapted from the 30-study literature synthesis in paper/related\_work.tex; to be written after the literature search update. Novelty must not be claimed as ``first'' without a systematic search.}
+
+\section*{Materials and methods}
+
+\subsection*{Study design and pre-registration}
+The study (Study 2) is a pre-registered paired experiment. Hypotheses, endpoints, statistical tests and the claim to be made for each pattern of outcomes were fixed before any detector was trained; every later change to the protocol is dated and justified in a public deviation log (\nameref{S1_Table}). Five snapshots of the protocol were archived on Zenodo before any score was seen: the pre-registration (doi:10.5281/zenodo.24627573), the exploratory extensions (doi:10.5281/zenodo.24629702) and three sets of pre-scoring amendments (doi:10.5281/zenodo.24653349, doi:10.5281/zenodo.24654756, doi:10.5281/zenodo.24654993). Detector scores were written to sealed files whose SHA-256 hashes were recorded at training time; a single evaluation notebook verified the seals and computed every confirmatory endpoint once. An exploratory Study~1 on the same detector family motivated the design; its external development set was used repeatedly and is therefore excluded from all confirmatory evidence.
+
+\subsection*{Email sources and test cells}
+Table~\ref{table1} lists the sources. The in-source (IN) cells come from the frozen, parent-held-out test split of the D2 corpus~\cite{harmj0y_dataset}. The primary external (EXT) legitimate source is Enron mail from 2000--2002, distributed in a curated compilation~\cite{champa2023curated}; a secondary external source (EXT2) is the public record of Hillary Clinton's emails, 2009--2013~\cite{clinton_emails}. Human-written phishing comes from the Nazario corpus~\cite{nazario_corpus}: messages from 2022, before the release of ChatGPT, form the EXT phishing cell, and messages from 2023--2025, whose authorship is unknown, test detection of modern phishing. Two corpora of AI-written email are locked test cells~\cite{llmgen_dataset,greco2024dataset}. Spam is never mapped to either class.
+
+% Place the table after the paragraph that first cites it
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Test cells, sources and sizes.}}
+\begin{tabular}{|l|l|l|r|}
+\hline
+\textbf{Cell} & \textbf{Source} & \textbf{Role} & \textbf{n} \\ \thickhline
+IN-legit-L0 & D2 held-out test, legitimate & in-source legitimate & 139 \\ \hline
+IN-phish-H & D2 held-out test, phishing & in-source phishing & 147 \\ \hline
+EXT-legit-L0 & Enron, 2000--2002 & external legitimate (primary) & 1,000 \\ \hline
+EXT2-legit-L0 & Clinton emails, 2009--2013 & external legitimate (secondary) & 500 \\ \hline
+EXT-phish-H & Nazario 2022 & human phishing & 142 \\ \hline
+MODERN-phish & Nazario 2023--2025 & modern phishing & 970 \\ \hline
+LLMGen-legit / -phish & LLMGen-EN & AI-written email & 1,269 / 2,477 \\ \hline
+Greco24-legit / -phish & Greco et al. & AI-written email & 974 / 994 \\ \hline
+EXT3-legit-L0 & Apache lists, 2019--2022 & newer legitimate (exploratory) & 500 \\ \hline
+\end{tabular}
+\begin{flushleft} Sizes after the pre-registered filters and decontamination. Training and validation sets are described under \emph{Detectors}.
+\end{flushleft}
+\label{table1}
+\end{table}
+
+\subsection*{Graded AI assistance}
+Each external legitimate email (L0) was transformed at four levels: L1, proofreading (spelling and grammar only); L2, polishing (clarity and professional tone without changing content); L3, a full rewrite; and L4, a new email composed from scratch with the same subject. Phishing emails were transformed only at L3, so no new phishing content was written. Two openly licensed, test-only generators produced the variants: Qwen2.5-7B-Instruct~\cite{qwen2024qwen25} and Phi-3.5-mini-instruct~\cite{abdin2024phi3}. A third model, OLMo-2-7B-Instruct~\cite{olmo2024olmo2}, generated training material for mitigations only. Prompts were frozen in the pre-registration; decoding used temperature 0.7, top-$p$ 0.95 and at most 2,048 new tokens, with per-batch seeds and pinned model revisions.
+
+Outputs were kept only if they passed fixed quality filters: protected placeholders (links, addresses, numbers) unchanged; length and length ratio within bounds; for L1--L3, cosine similarity to the parent of at least 0.70 under a sentence embedder~\cite{reimers2019sbert,wang2020minilm}; English; not a refusal, not identical to the input and parseable. Exclusions were counted per cell and generator. A manipulation check measured, for every kept output, how far it moved from its parent (MinHash Jaccard of 5-word shingles, cosine similarity and word-count ratio).
+
+\subsection*{Decontamination}
+Texts were normalised and linked when their hashes matched or when their estimated Jaccard similarity on 5-word shingles was at least 0.80. Each test group (a parent with all its versions, plus D2 lineage) linked to any training or validation email in any training regime was removed from the test cells, and only one member of each near-duplicate group was kept within a cell. As a sensitivity analysis, test parents whose shingles were at least 80\% contained in a single training or validation email were flagged and excluded.
+
+\subsection*{Detectors, training regimes and thresholds}
+Six detectors were fixed in advance: D1, TF-IDF logistic regression; D2, TF-IDF linear support vector machine with sigmoid calibration; D3, TF-IDF complement naive Bayes; D4, DistilBERT~\cite{sanh2019distilbert}; D5, RoBERTa-base~\cite{liu2019roberta}; and D6, a zero-shot LLM judge (Granite-3.1-8B-Instruct~\cite{granite31}, a model family different from every generator). D2 and D5 are primary. D4 and D5 were trained with five seeds, and D5 is analysed as the mean probability across seeds. The input was always the subject followed by the body; no header, sender or URL-reputation feature was used. Under the primary regime (R1) detectors were trained on the frozen D2 split (1,418 training and 304 validation emails); under R2 they were trained on R1 plus additional legitimate and pre-2022 phishing sources, with Enron excluded. The decision threshold $\tau_5$ is the smallest threshold whose false-positive rate on the regime's own validation set is at most 5\%; $\tau_1$ (at most 1\%) is secondary. No threshold or model was tuned on test data.
+
+\subsection*{Mitigations}
+Six mitigations were compared with the unmodified detector (M0): benign rewrite augmentation (M1), paired logit consistency between an email and its rewrite (M2), multi-source training (M3), normalisation of URLs, addresses, numbers and dates (M4), balanced exposure to AI-written legitimate and phishing text (M5) and a label-free alert-budget threshold (M6). A mitigation counts as successful for a detector only if, at $\tau_5$, (a) the false-alarm rate on AI-written legitimate email falls by at least 10 percentage points with a 95\% confidence interval below zero; (b) recall on human, AI-rewritten and modern phishing is non-inferior within $-2$ points; and (c) the false-alarm rate on in-source legitimate email rises by at most 2 points. When the baseline false-alarm rate is below 10\%, criterion (a) is reported as not attainable.
+
+\subsection*{Human validation}
+Two authors rated, independently and blind to generator, level and source, a stratified sample of 395 rewrites (generator $\times$ source $\times$ label, 50 per stratum, or all kept rewrites where fewer existed) and 100 composed emails. For rewrites they judged whether the intent was preserved, whether a security-relevant element was added or removed, and which label the rewrite deserves; for composed emails, whether it is a plausible legitimate email. Disagreements were adjudicated by a third author. Agreement is reported as Cohen's $\kappa$~\cite{cohen1960kappa} with a bootstrap confidence interval, Gwet's AC1~\cite{gwet2008ac1} and raw agreement; rates carry Wilson intervals~\cite{wilson1927}. A generator's rewrite results are primary only if at least 90\% of its rated rewrites keep their label; otherwise they are reported as sensitivity analyses.
+
+\subsection*{Statistical analysis}
+The unit of analysis is the parent email, and every inference is paired within parent. The primary analysis uses every kept output paired with its own original; parents with outputs at all four levels form a complete-case sensitivity analysis. \emph{PE0} tests whether false alarms change monotonically with the level of assistance, using generalised estimating equations~\cite{liang1986gee} (logistic, exchangeable working correlation, clustered by parent) with the level as an ordinal score and the generator as a covariate; a categorical-level model is reported alongside. \emph{PE1} tests whether rewriting leaves false alarms unchanged within an equivalence margin of $\pm$3 percentage points (two one-sided tests~\cite{schuirmann1987tost}; equivalence if the 90\% cluster-bootstrap interval lies inside the margin). At a 5\% baseline, 3 points correspond to 300 additional false alerts per 10,000 legitimate emails. \emph{PE2} tests whether composed emails change false alarms, and \emph{PE3} applies the mitigation criterion. Paired binary outcomes were compared with McNemar's test~\cite{mcnemar1947}; because pooling generators repeats each parent, pooled comparisons use the parent-clustered version~\cite{durkalski2003clustered}. Confidence intervals come from 10,000 bootstrap resamples of parents (seed 2026). The Holm procedure controls multiplicity within each primary family. The claim attached to each outcome pattern was fixed in advance: for example, equivalence of rewrites with no detectable composition effect is reported as consistent with source shift, without asserting that source shift is the sole cause, and every effect is conditional on quality-filtered AI outputs.
+
+Secondary analyses report false-positive rate and recall at both thresholds, AUROC, AUPRC, Brier score, calibration error, risk--coverage, alerts per 10,000 emails and precision at 1\% and 5\% prevalence; the source effect (H2), cue interventions (H4) and the multi-source regime (H6). Exploratory analyses, never used for claims and not adjusted for multiplicity, cover newer legitimate email (Apache mailing lists, 2019--2022), a larger generator (Qwen2.5-14B in 4-bit) and false alarms as a function of the measured textual change. Sensitivity analyses bound the effect of filtered outputs (counting each missing output as flagged or not flagged), count outputs identical to their input as unchanged, exclude contained test parents, measure how separable the sources are and report calibration. Design-stage precision, computed from the retained sample sizes before any scoring, is given in \nameref{S3_File}.
+
+\subsection*{Computing environment and reproducibility}
+All notebooks ran on Kaggle in one pinned container image with two NVIDIA T4 GPUs (Python 3.13.16, PyTorch 2.11.0, Transformers 5.20.2, scikit-learn 1.6.1). A dependency-aware pipeline built each notebook from a pinned code commit, ran it, verified its gates and committed only text-free outputs. The final notebook rebuilds every notebook at its pinned commit and audits file hashes and the container digest. Reporting follows the REFORMS checklist~\cite{kapoor2024reforms} (\nameref{S2_File}).
+
+\subsection*{Ethics statement}
+The study did not involve human participants other than the authors, who rated generated text as part of the validation. All corpora were publicly released by their custodians and used under their stated terms, or, where no licence is stated, for research evaluation only without redistribution. No email text, rewritten text or generated phishing text is redistributed; released materials contain identifiers, hashes, decisions and aggregate statistics only. \pending{written ethics determination and the PLOS ONE editorial office's confirmation for an independent research group}
+
+\section*{Results}
+\pending{after notebooks 04-score, 07 and 08: human validation, PE0--PE3, secondary and exploratory results, with Tables and Figs from notebook 08}
+
+\section*{Discussion}
+\pending{interpretation following paper/PRACTICAL\_GUIDANCE\_PLAN.md, fixed before results; limitations}
+
+\section*{Supporting information}
+
+\paragraph*{S1 Table.}
+\label{S1_Table}
+\textbf{Protocol deviations.} All 20 dated deviations from the pre-registration, with their timing relative to data generation and scoring.
+
+\paragraph*{S2 File.}
+\label{S2_File}
+\textbf{REFORMS checklist.} Where each of the 32 items is reported.
+
+\paragraph*{S3 File.}
+\label{S3_File}
+\textbf{Design-stage precision.} Standard errors, minimum detectable effects and equivalence-test power from the retained sample sizes.
+
+\section*{Acknowledgments}
+\pending{acknowledgments}
+
+\nolinenumbers
+
+\bibliography{../references}
+
+\end{document}
