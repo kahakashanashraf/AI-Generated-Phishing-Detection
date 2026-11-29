@@ -68,10 +68,8 @@
     "state": "pending"
   },
   "05-transformers-a": {
-    "state": "running",
-    "note": "released 2026-11-29 15:10Z: the owner's quota page shows 10 GPU h left this week; shard a (20 models) fits with margin. Shard b and 06 wait for the reset (no time guard in 05/06, so no run may meet the quota limit)",
-    "pushed": "2026-11-29T15:09:46.723209+00:00",
-    "commit": "a10accab621053be91f071ebbec3fe8fa745f05d"
+    "state": "pending",
+    "note": "released 2026-11-29 15:10Z: the owner's quota page shows 10 GPU h left this week; shard a (20 models) fits with margin. Shard b and 06 wait for the reset (no time guard in 05/06, so no run may meet the quota limit)"
   },
   "05-transformers-b": {
     "state": "pending",

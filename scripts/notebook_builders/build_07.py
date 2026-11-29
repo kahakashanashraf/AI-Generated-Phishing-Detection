@@ -122,6 +122,25 @@ def level_table(model, src="EXT", gens=None):
         for p in sorted(complete):
             out.append({"parent": p, "generator": g, "L0": int(l0[p]), **{L: int(lv[L][p]) for L in lv}})
     return pd.DataFrame(out, columns=["parent", "generator", *LEVEL_SCORE])
+def pair_table(model, L, gens, src="EXT"):
+    # deviation 20 (primary basis): every parent with a kept output at level L, paired with its own L0 decision
+    l0 = rows(model, f"{src}-legit-L0").set_index("sample_id")["dec5"]
+    out = []
+    for g in gens:
+        d = rows(model, f"{src}-legit-{L}-{g}").set_index("parent_id")["dec5"]
+        for p in sorted(set(d.index) & set(l0.index)):
+            out.append({"parent": p, "generator": g, "L0": int(l0[p]), L: int(d[p])})
+    return pd.DataFrame(out, columns=["parent", "generator", "L0", L])
+def long_table(model, gens, src="EXT"):
+    # deviation 20: all available decisions in long form; per generator a parent gives L0 and every level it kept
+    l0 = rows(model, f"{src}-legit-L0").set_index("sample_id")["dec5"]
+    out = []
+    for g in gens:
+        lv = {L: rows(model, f"{src}-legit-{L}-{g}").set_index("parent_id")["dec5"] for L in ("L1", "L2", "L3", "L4")}
+        for p in sorted(set(l0.index).intersection(set().union(*[set(v.index) for v in lv.values()]))):
+            out.append({"parent": p, "generator": g, "level": "L0", "dec": int(l0[p])})
+            out += [{"parent": p, "generator": g, "level": L, "dec": int(v[p])} for L, v in lv.items() if p in v.index]
+    return pd.DataFrame(out, columns=["parent", "generator", "level", "dec"])
 
 # primary pools the generators that passed §3.5 for anything containing RW (L3); DN (L4, PE2) is not an RW result
 ANALYSES = [("primary", RW_GENS)] + ([("sensitivity_all_generators", TEST_GENERATORS)] if RW_GENS != TEST_GENERATORS else [])
@@ -129,25 +148,37 @@ PE0, PE1, PE2 = [], [], []
 for analysis, gens in ANALYSES:
     for tag, models_ in (("R1", PRIMARY), ("R2 (H6)", R2_MODELS)):
         for det, model in models_.items():
-            t = level_table(model, "EXT", gens)
-            long = t.melt(id_vars=["parent", "generator"], value_vars=list(LEVEL_SCORE), var_name="level", value_name="dec")
+          tc = level_table(model, "EXT", gens)   # complete case: parents kept at every level (deviation 20: sensitivity)
+          for basis in ("available_pairs", "complete_case"):
+            an_b = analysis if basis == "available_pairs" else f"{analysis}|complete_case"
+            if basis == "available_pairs":   # deviation 20: the primary basis uses every kept output, paired with its parent
+                long = long_table(model, gens)
+                prs = {L: pair_table(model, L, gens) for L in ("L1", "L2", "L3", "L4")}
+            else:
+                long = tc.melt(id_vars=["parent", "generator"], value_vars=list(LEVEL_SCORE), var_name="level", value_name="dec")
+                prs = {L: tc[["parent", "generator", "L0", L]] for L in ("L1", "L2", "L3", "L4")}
             g = stats.gee_trend(long["dec"], long["level"].map(LEVEL_SCORE), long["generator"], long["parent"])
-            fpr = {L: float(t[L].mean()) if len(t) else None for L in LEVEL_SCORE}
+            fpr = {L: (float(long.loc[long["level"] == L, "dec"].mean()) if (long["level"] == L).any() else None) for L in LEVEL_SCORE}
             # deviation 19: pooled generators repeat each parent, so the level contrasts use the parent-clustered McNemar
-            mc = {L: stats.mcnemar_clustered(t["parent"], t["L0"], t[L])["p"] for L in ("L1", "L2", "L3", "L4")}
+            mc = {L: stats.mcnemar_clustered(prs[L]["parent"], prs[L]["L0"], prs[L][L])["p"] for L in ("L1", "L2", "L3", "L4")}
             gc = stats.gee_categorical(long["dec"], long["level"], long["generator"], long["parent"])   # deviation 19, secondary
-            PE0.append({"analysis": analysis, "generators": "+".join(gens), "regime": tag, "detector": det, "model": model,
-                        "complete_parents": int(t["parent"].nunique()) if len(t) else 0,
+            PE0.append({"analysis": an_b, "basis": basis, "generators": "+".join(gens), "regime": tag, "detector": det, "model": model,
+                        "n_parents": int(long["parent"].nunique()) if len(long) else 0,
+                        "complete_parents": int(tc["parent"].nunique()) if len(tc) else 0,
+                        **{f"n_pairs_{L}": int(len(prs[L])) for L in prs},
                         **{f"fpr_{L}": v for L, v in fpr.items()}, **{f"gee_{k}": v for k, v in g.items()},
                         **{f"mcnemar_p_{L}": v for L, v in mc.items()}, **{f"holm_p_{L}": v for L, v in stats.holm(mc).items()},
                         "mcnemar_method": MCNEMAR_METHOD, "gee_categorical_status": gc["status"],
                         "gee_categorical_joint_p": gc.get("joint_wald_p"), "gee_categorical_per_level": json.dumps(gc.get("per_level"))})
-            todo = [("L3", PE1, t, analysis, gens)]
+            todo = [("L3", PE1, prs["L3"], an_b, gens)]
             if analysis == "primary":
-                todo.append(("L4", PE2, level_table(model, "EXT", TEST_GENERATORS), "primary", TEST_GENERATORS))
+                pe2_pairs = (pair_table(model, "L4", TEST_GENERATORS) if basis == "available_pairs"
+                             else level_table(model, "EXT", TEST_GENERATORS)[["parent", "generator", "L0", "L4"]])
+                todo.append(("L4", PE2, pe2_pairs, an_b, TEST_GENERATORS))
             for L, store, tt_, an, gs in todo:
                 par, a, b = tt_["parent"].values, tt_["L0"].values, tt_[L].values
-                row = {"analysis": an, "generators": "+".join(gs), "regime": tag, "detector": det, "model": model, "n_pairs": len(a)}
+                row = {"analysis": an, "basis": basis, "generators": "+".join(gs), "regime": tag, "detector": det, "model": model,
+                       "n_pairs": len(a), "n_parents": int(pd.Series(par).nunique())}
                 if len(a) == 0:
                     store.append({**row, "status": "not_estimable_no_pairs", "fpr_L0": None, f"fpr_{L}": None, "delta": None, "ci90": None,
                                   "ci95": None, "mcnemar_p": None, "n01": 0, "n10": 0, "tost_p": None, "tost_equivalent": False})
@@ -171,9 +202,9 @@ for store, key in ((PE1, "tost_p"), (PE2, "mcnemar_p")):
 PEG = []
 for det, model in PRIMARY.items():
     for g in TEST_GENERATORS:
-        tg = level_table(model, "EXT", [g])
         for L, ep in (("L3", "PE1_by_generator"), ("L4", "PE2_by_generator")):
-            row = {"endpoint": ep, "generator": g, "detector": det, "model": model, "n_pairs": int(len(tg)),
+            tg = pair_table(model, L, [g])   # deviation 20: the primary basis (every kept output paired with its parent)
+            row = {"endpoint": ep, "basis": "available_pairs", "generator": g, "detector": det, "model": model, "n_pairs": int(len(tg)),
                    "rw_results_role": HV["decisions"].get(g, {}).get("rw_results_role") if L == "L3" else "not_applicable"}
             if not len(tg):
                 PEG.append({**row, "status": "not_estimable_no_pairs"}); continue
@@ -185,7 +216,7 @@ pd.DataFrame(PEG).to_csv(SAFE / "pe_per_generator.csv", index=False, linetermina
 pd.DataFrame(PE0).to_csv(SAFE / "pe0_dose_response.csv", index=False, lineterminator="\\n")
 pd.DataFrame(PE1).to_csv(SAFE / "pe1_rewrite_equivalence.csv", index=False, lineterminator="\\n")
 pd.DataFrame(PE2).to_csv(SAFE / "pe2_compose_effect.csv", index=False, lineterminator="\\n")
-print(pd.DataFrame(PE0)[["analysis", "regime", "detector", "complete_parents", "fpr_L0", "fpr_L1", "fpr_L2", "fpr_L3", "fpr_L4", "gee_coef", "gee_p"]].to_string())
+print(pd.DataFrame(PE0)[["analysis", "regime", "detector", "n_parents", "complete_parents", "fpr_L0", "fpr_L1", "fpr_L2", "fpr_L3", "fpr_L4", "gee_coef", "gee_p"]].to_string())
 """),
     md("## 4. PE3: mitigations, criteria (a), (b) and (c), with Holm over the 12 tests"),
     code("""
@@ -385,10 +416,12 @@ def change_table(model, gens):
     assert all(v.index.is_unique for v in lv.values()), "one output per parent, level and generator"
     out = []
     for g in gens:
-        complete = set(l0.index).intersection(*[set(lv[(g, L)].index) for L in ("L1", "L2", "L3", "L4")])   # as in PE0
-        for p in sorted(complete):
+        avail = set(l0.index).intersection(set().union(*[set(lv[(g, L)].index) for L in ("L1", "L2", "L3", "L4")]))   # deviation 20
+        for p in sorted(avail):
             out.append({"parent": p, "generator": g, "level": "L0", "dec": int(l0[p]), "parent_dec": int(l0[p]), "change": 0.0})
             for L in ("L1", "L2", "L3", "L4"):
+                if p not in lv[(g, L)].index:
+                    continue
                 v = lv[(g, L)].loc[p]
                 out.append({"parent": p, "generator": g, "level": L, "dec": int(v["dec5"]), "parent_dec": int(l0[p]),
                             "change": change(v["sample_id"], p)})
@@ -465,35 +498,41 @@ for g in TEST_GENERATORS:
     hits = sorted(root.rglob(f"rejected_ids_{g}.json"))
     if len(hits) == 1:
         IDENT |= {sid for sid, why in json.loads(hits[0].read_text(encoding="utf-8")) if why == "identical_to_input"}
-def level_table_ident(model, gens):
+def long_table_ident(model, gens):
+    # deviation 20 basis (all available outputs) plus identical-to-input rejections counted as unchanged (decision = L0)
     l0 = rows(model, "EXT-legit-L0").set_index("sample_id")["dec5"]
     out, filled = [], 0
     for g in gens:
         lv = {L: rows(model, f"EXT-legit-{L}-{g}").set_index("parent_id")["dec5"].to_dict() for L in ("L1", "L2", "L3", "L4")}
         for p in l0.index:
-            rec = {}
+            recs = []
             for L in lv:
                 if p in lv[L]:
-                    rec[L] = int(lv[L][p])
+                    recs.append((L, int(lv[L][p])))
                 elif f"{p}|{L}|{g}" in IDENT:
-                    rec[L] = int(l0[p]); filled += 1
-            if len(rec) == 4:
-                out.append({"parent": p, "generator": g, "L0": int(l0[p]), **rec})
-    return pd.DataFrame(out, columns=["parent", "generator", *LEVEL_SCORE]), filled
+                    recs.append((L, int(l0[p]))); filled += 1
+            if recs:
+                out.append({"parent": p, "generator": g, "level": "L0", "dec": int(l0[p])})
+                out += [{"parent": p, "generator": g, "level": L, "dec": d} for L, d in recs]
+    return pd.DataFrame(out, columns=["parent", "generator", "level", "dec"]), filled
 for analysis, gens in ANALYSES:
     for det, model in PRIMARY.items():
-        t2, filled = level_table_ident(model, gens)
+        long2, filled = long_table_ident(model, gens)
         base = {"endpoint": "S2_identical_outputs_as_unchanged", "analysis": analysis, "detector": det, "model": model,
                 "identical_outputs_found": int(sum(1 for s in IDENT if s.rsplit("|", 1)[-1] in gens)),
-                "filled_into_complete_parents": filled, "complete_parents": int(t2["parent"].nunique()) if len(t2) else 0}
-        if not len(t2):
+                "filled_outputs": filled, "n_parents": int(long2["parent"].nunique()) if len(long2) else 0}
+        if not len(long2):
             D19.append({**base, "status": "not_estimable_no_pairs"}); continue
-        long2 = t2.melt(id_vars=["parent", "generator"], value_vars=list(LEVEL_SCORE), var_name="level", value_name="dec")
         gt = stats.gee_trend(long2["dec"], long2["level"].map(LEVEL_SCORE), long2["generator"], long2["parent"])
-        b3 = stats.cluster_bootstrap_delta(t2["parent"].values, t2["L0"].values, t2["L3"].values, iterations=BOOTSTRAP_B, seed=SEED)
+        wide = long2.pivot_table(index=["parent", "generator"], columns="level", values="dec", aggfunc="first").reset_index()
+        p3 = wide.dropna(subset=["L3"]) if "L3" in wide else wide.iloc[0:0]
+        b3 = (stats.cluster_bootstrap_delta(p3["parent"].values, p3["L0"].values, p3["L3"].values, iterations=BOOTSTRAP_B, seed=SEED)
+              if len(p3) else {"delta": None, "ci90": None})
         D19.append({**base, "status": gt["status"], "gee_coef": gt.get("coef"), "gee_p": gt.get("p"),
-                    **{f"fpr_{L}": float(t2[L].mean()) for L in LEVEL_SCORE}, "delta_L3": b3["delta"], "delta_L3_ci90": b3["ci90"],
-                    "tost_equivalent_L3": stats.tost_equivalent(b3, TOST_MARGIN)})
+                    **{f"fpr_{L}": (float(long2.loc[long2["level"] == L, "dec"].mean()) if (long2["level"] == L).any() else None)
+                       for L in LEVEL_SCORE},
+                    "delta_L3": b3["delta"], "delta_L3_ci90": b3["ci90"],
+                    "tost_equivalent_L3": stats.tost_equivalent(b3, TOST_MARGIN) if b3["ci90"] else None})
 
 # S3: containment leakage. A test parent whose 5-word shingles are >= 80% contained in one training/validation email
 # (for example quoted inside a reply) is flagged; PE1/PE2 are recomputed without flagged parents.
@@ -517,7 +556,7 @@ for r in RECS.get("EXT-legit-L0", []):
         FLAGGED.add(r["sample_id"])
 for det, model in PRIMARY.items():
     for L, ep, gens in (("L3", "S3_containment_excluded_PE1", RW_GENS), ("L4", "S3_containment_excluded_PE2", TEST_GENERATORS)):
-        t3 = level_table(model, "EXT", gens)
+        t3 = pair_table(model, L, gens)   # deviation 20: the primary basis
         t3 = t3[~t3["parent"].isin(FLAGGED)]
         base = {"endpoint": ep, "detector": det, "model": model, "train_docs_indexed": n_train, "ext_parents_checked": len(CMAX),
                 "parents_flagged": len(FLAGGED), "max_containment": max(CMAX.values()) if CMAX else None, "n_pairs": int(len(t3))}

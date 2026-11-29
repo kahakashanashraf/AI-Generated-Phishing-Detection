@@ -150,7 +150,8 @@ if len(pe1):
     TABLES["T4_primary_endpoints"] = save_table(pd.DataFrame(rows), "T4_primary_endpoints",
                                                 "Primary endpoints PE1 and PE2: paired false-positive rates (percent) and differences (percentage points)")
 if len(pe0):
-    t = pe0[["analysis", "regime", "detector", "complete_parents"] + [f"fpr_L{i}" for i in range(5)] + ["gee_odds_ratio_per_level", "gee_p"]].copy()
+    t = pe0[["analysis", "regime", "detector", "n_parents", "complete_parents"] + [f"fpr_L{i}" for i in range(5)]   # deviation 20: both bases
+            + ["gee_odds_ratio_per_level", "gee_p"]].copy()
     for i in range(5):
         t[f"fpr_L{i}"] = t[f"fpr_L{i}"].map(pct)
     t["gee_p"] = t["gee_p"].map(pval)
@@ -220,7 +221,8 @@ if len(sec):
     fig.tight_layout(); save_fig(fig, "Fig2_fpr_by_assistance_level")
 
 if len(pe1):
-    rows = [("PE1 L3", r) for r in pe1[pe1["analysis"] == "primary"].itertuples()] + [("PE2 L4", r) for r in pe2.itertuples()]
+    rows = ([("PE1 L3", r) for r in pe1[pe1["analysis"] == "primary"].itertuples()]
+            + [("PE2 L4", r) for r in pe2[pe2["analysis"] == "primary"].itertuples()])   # deviation 20: sensitivity rows stay in the tables
     fig, ax = plt.subplots(figsize=(FIG_WIDTH_IN["column"], 0.32 * len(rows) + 1.0))
     ax.axvspan(-100 * TOST_MARGIN, 100 * TOST_MARGIN, color="0.9", zorder=0, label=f"±{100 * TOST_MARGIN:.0f} pp equivalence margin")
     ax.axvline(0, color="0.4", lw=0.8)

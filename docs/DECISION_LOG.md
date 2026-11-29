@@ -368,4 +368,9 @@ None of these may be scored before N20.
 - **Released.** Shard a (D4 and D5 under R1 and R2, 20 models) runs now. It is the lighter shard, well inside the remaining quota.
 - **Held.** Shard b (D5 M1/M2/M4/M5) and 06 still wait for the 5 Dec reset. 05 and 06 have no time guard, so a run that met the quota limit would be lost.
 - **Nothing changes in the plan.** The models, seeds and sealing are the same; shard a writes its own sealed file, as designed in D019.
+## D037 — 2026-11-29 — Available pairs become the primary basis (deviation 20)
+- **How it surfaced.** Recomputing precision with the retained sample sizes (the review's request, `docs/PRECISION_PLAN.md`) showed that the complete-case basis keeps only 397 Phi parents, against 1,000 planned.
+- **Change.** The primary basis is now every kept output paired with its parent. The complete case is a labelled sensitivity analysis. 08 shows both in the PE0 and PE1/PE2 tables, and only the primary rows in the forest figure.
+- **Why it is legitimate now.** No score has been seen, and the change uses more data and less selection without changing any question, margin or decision rule.
+- **Next.** The owner makes the Zenodo release `v0.5-prescoring` before 07 runs.
 
