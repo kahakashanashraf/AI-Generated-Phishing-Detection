@@ -1,0 +1,28 @@
+{
+  "id": "ddipra/05-training-transformers-a",
+  "title": "05-training-transformers-a",
+  "code_file": "05_Detector_Training_and_Sealed_Scoring.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "ddipra/phishbench-03-qwen2-5-7b-outputs"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "ddipra/01-data-sources-audit-and-locked-cells",
+    "ddipra/03-generation-phi-3-5-mini-cont",
+    "ddipra/03-generation-olmo-2-7b",
+    "ddipra/01b-extension-newer-human-email",
+    "ddipra/03-ext3-generation-qwen2-5-7b",
+    "ddipra/03-ext3-generation-phi-3-5-mini",
+    "ddipra/03-e2-generation-qwen2-5-14b"
+  ],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4",
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "docker_image_pinning_type": "original"
+}
