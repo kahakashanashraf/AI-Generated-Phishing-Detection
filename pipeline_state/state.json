@@ -97,7 +97,7 @@
     "finished": "2026-11-28T15:01:32.702632+00:00"
   },
   "03-ext3-qwen2.5-7b": {
-    "state": "running",
+    "state": "done",
     "note": "run 1 lost to a CUDA fault after OOM (no outputs); re-run with deviation 17",
     "previous": {
       "state": "failed",
@@ -106,7 +106,8 @@
       "finished": "2026-11-28T15:42:22.145607+00:00"
     },
     "pushed": "2026-11-29T08:22:32.424621+00:00",
-    "commit": "aebf02665df63c32b2125941ad964f29fc9a7075"
+    "commit": "aebf02665df63c32b2125941ad964f29fc9a7075",
+    "finished": "2026-11-29T10:23:17.010784+00:00"
   },
   "03-ext3-phi-3.5-mini": {
     "state": "running",
