@@ -1,0 +1,27 @@
+{
+  "part": "transformers-a",
+  "rule": "deviation 7: per-model score files are opened only by 07",
+  "files": {
+    "D4__R1__M0__s2026.csv.gz": "2dc56b18da7c32c76a02973c3de41937b4ccdb44b96c6512ed8ce3f972ad2e5c",
+    "D4__R1__M0__s2027.csv.gz": "037bbb9f5544a1bf82a17d4de3386640d7acb062ffcea68d22fa32a7fb466050",
+    "D4__R1__M0__s2028.csv.gz": "f2aa2094586220eaa5ce61b94007353b886f323589ffb34c5d56709569c043ba",
+    "D4__R1__M0__s2029.csv.gz": "1df49dc79cba261f1acaf9b8b62fff2626c877253a51d9edaa67a2df6083079d",
+    "D4__R1__M0__s2030.csv.gz": "6b9a76224b14f7a06f8529a166b06a0845eba1d6cc3837cc4ba026f35f74091a",
+    "D4__R2__M0__s2026.csv.gz": "f7c5f330340ef9773a34a35d393cd564ba9a900aff00be1d9cf9ee89fc2cac45",
+    "D4__R2__M0__s2027.csv.gz": "a36724047514a0832ed59b377a7e63fc0e5d88c963eea8edb88903efa364f074",
+    "D4__R2__M0__s2028.csv.gz": "14b1095ab621ffc2db27ab7a7b67ce9254a0402977f96cbab2f4ff72712f466c",
+    "D4__R2__M0__s2029.csv.gz": "bb34784b4a588d5e41aea7ceb98da6f3d7748526b06ed2716c07658472ba79e9",
+    "D4__R2__M0__s2030.csv.gz": "de68d1ef8e835b52493fbc4e647f79251d025a2cfafe0cc4c3fa22d9453cf266",
+    "D5__R1__M0__s2026.csv.gz": "bbd9fd8bb451865f359065fe74b0cb5c0ff32631ab605deaa78dc2429a5e1641",
+    "D5__R1__M0__s2027.csv.gz": "b6b439908c2830b072d6e5dc2ec3ea52cafe793d6afba75bef8ad7ba40d73b78",
+    "D5__R1__M0__s2028.csv.gz": "5d183e3814e8191a25a5f7ff900939706d0b52aeb6ddeac0624ff3ebac9365d4",
+    "D5__R1__M0__s2029.csv.gz": "f6353f7bf1c952ec99a99cecb2e4033528159407b2db2cf75de23d4ab87457a7",
+    "D5__R1__M0__s2030.csv.gz": "d4da0332a842879095f7f41b44d7c03455652a7432827f256fe3eef0e449671b",
+    "D5__R2__M0__s2026.csv.gz": "b8b6f561c3c9b872b5a8165c80fa3364d568552fa1b4dad41db139be0f6a1222",
+    "D5__R2__M0__s2027.csv.gz": "3ec64d4263da0d63092ad4a36a8f08b6597cf41e22c6e0e02ab00e94d311afd0",
+    "D5__R2__M0__s2028.csv.gz": "42f8b0bb438a83aa844f80454fec162dbdc9809e42cf01c712e9d9063eae4e02",
+    "D5__R2__M0__s2029.csv.gz": "a6dac3924149b003041f2ae4add74a1bfbde4da438ab144e250058300445240c",
+    "D5__R2__M0__s2030.csv.gz": "605cd2db55a8bbed15cad6625fee26288e10418b2eb177479b09acd8e3220cdb"
+  },
+  "combined_sha256": "ca70579bd6e1fa9e79a024ea18eac629c86b29acf84f3c4597bab2133bed6781"
+}
