@@ -363,4 +363,9 @@ None of these may be scored before N20.
 - **Record.** GitHub release `v0.4-prescoring` (tag at commit 8378765, which contains deviation 19, D034 and their code) was archived by Zenodo as **10.5281/zenodo.24654756** (same concept DOI 10.5281/zenodo.24627572). It was created on 2026-11-29 at 15:04:21 UTC.
 - **Timing.** Only 05-classical had run, and its scores are sealed and unseen. No seal has been opened, because 07 has not run.
 - **Next.** 06 and the 05 transformer shards start after the quota reset (not before 2026-12-05 00:10 UTC), with no change to their code. 04-score follows the ratings, then 07 and 08.
+## D036 — 2026-11-29 — 05-transformers shard a released early
+- **Quota.** The owner's quota page shows 10 GPU hours left this week, after E2.
+- **Released.** Shard a (D4 and D5 under R1 and R2, 20 models) runs now. It is the lighter shard, well inside the remaining quota.
+- **Held.** Shard b (D5 M1/M2/M4/M5) and 06 still wait for the 5 Dec reset. 05 and 06 have no time guard, so a run that met the quota limit would be lost.
+- **Nothing changes in the plan.** The models, seeds and sealing are the same; shard a writes its own sealed file, as designed in D019.
 

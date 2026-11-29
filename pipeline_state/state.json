@@ -69,8 +69,7 @@
   },
   "05-transformers-a": {
     "state": "pending",
-    "not_before": "2026-12-05T00:10:00+00:00",
-    "note": "GPU-heavy (05-transformers about 8-9 h in two shards): starts after the weekly reset so no run is cut off by the quota"
+    "note": "released 2026-11-29 15:10Z: the owner's quota page shows 10 GPU h left this week; shard a (20 models) fits with margin. Shard b and 06 wait for the reset (no time guard in 05/06, so no run may meet the quota limit)"
   },
   "05-transformers-b": {
     "state": "pending",
