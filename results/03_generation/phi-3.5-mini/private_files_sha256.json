@@ -1,0 +1,9 @@
+{
+  "file_sha256": {
+    "generated_phi-3.5-mini.jsonl.gz": "b8379741432667353d018a07e4f2bedf61f9c8002a02382f759e5efae426dd92",
+    "rejected_ids_phi-3.5-mini.json": "d13802806e8eb8e10de8fd94d2d6b5cc39ddce9da38350550c91d6344027a7fd"
+  },
+  "content_sha256": {
+    "generated_phi-3.5-mini": "f848f37a3eb6d5e9dd1cea93c3ae0b6f903c7c11f034957f13f28637ac5c258a"
+  }
+}
