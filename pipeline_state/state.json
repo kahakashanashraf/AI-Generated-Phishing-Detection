@@ -30,7 +30,9 @@
     "finished": "2026-11-29T08:05:36.927628+00:00"
   },
   "06": {
-    "state": "pending"
+    "state": "pending",
+    "not_before": "2026-12-05T00:10:00+00:00",
+    "note": "GPU-heavy (05-transformers about 8-9 h in two shards): starts after the weekly reset so no run is cut off by the quota"
   },
   "05-classical": {
     "state": "pending"
@@ -62,10 +64,14 @@
     "state": "pending"
   },
   "05-transformers-a": {
-    "state": "pending"
+    "state": "pending",
+    "not_before": "2026-12-05T00:10:00+00:00",
+    "note": "GPU-heavy (05-transformers about 8-9 h in two shards): starts after the weekly reset so no run is cut off by the quota"
   },
   "05-transformers-b": {
-    "state": "pending"
+    "state": "pending",
+    "not_before": "2026-12-05T00:10:00+00:00",
+    "note": "GPU-heavy (05-transformers about 8-9 h in two shards): starts after the weekly reset so no run is cut off by the quota"
   },
   "08": {
     "state": "pending"
@@ -117,7 +123,6 @@
   },
   "03-e2-qwen2.5-14b": {
     "state": "pending",
-    "not_before": "2026-12-05T00:10:00+00:00",
-    "note": "waits for the weekly GPU quota reset (D030)"
+    "note": "released 2026-11-29: the owner's quota page shows 12 GPU h left this week (D030 estimate was 6.5)"
   }
 }
