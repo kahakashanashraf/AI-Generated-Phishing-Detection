@@ -30,8 +30,10 @@
     "finished": "2026-11-29T08:05:36.927628+00:00"
   },
   "06": {
-    "state": "pending",
-    "note": "released early 2026-11-30: owner reports 8 GPU hours left; 06 estimates its run time after validation and stops if above 6.5 h (D047)"
+    "state": "running",
+    "note": "released early 2026-11-30: owner reports 8 GPU hours left; 06 estimates its run time after validation and stops if above 6.5 h (D047)",
+    "pushed": "2026-11-30T12:55:39.881084+00:00",
+    "commit": "3d4db1d70d49034f0a74a490a56fa0590bba3036"
   },
   "05-classical": {
     "state": "done",
