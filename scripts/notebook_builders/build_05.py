@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import code, env_cell, header, md, params_cell, selftest_cell, write_notebook  # noqa: E402
 
 OUT, COMMIT, PART = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
-assert PART in ("classical", "transformers-a", "transformers-b")
+assert PART in ("classical", "transformers-a", "transformers-b", "format")
 
 PARAMS = {
     "REPO_URL": "https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git",
