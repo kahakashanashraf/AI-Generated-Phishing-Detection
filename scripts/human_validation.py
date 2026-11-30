@@ -12,6 +12,16 @@
   python scripts/human_validation.py practice path/to/practice_A.xlsx path/to/practice_B.xlsx
       Practice round (docs/RATING_GUIDE.md section 6). Prints agreement per question and every disagreement, for the
       team discussion. Writes results/04_human_validation/practice/practice_ratings.csv (answers only, no text).
+
+  python scripts/human_validation.py practice2-kit path/to/records.jsonl.gz path/to/practice_key.csv OUT_DIR
+      Second practice round (deviation 23): writes practice2_A.xlsx, practice2_B.xlsx and practice2_key.csv to OUT_DIR
+      (private: they contain email text). Items never overlap with the real sample or with round 1.
+
+  python scripts/human_validation.py practice2 path/to/practice2_A.xlsx path/to/practice2_B.xlsx
+      As "practice", for round 2. Writes results/04_human_validation/practice/practice2_ratings.csv.
+
+  python scripts/human_validation.py fix-workbook IN.xlsx OUT.xlsx
+      Deviation 23: stores text cells that start with "=" as text instead of formulas. No value changes.
 """
 
 from __future__ import annotations
@@ -59,7 +69,32 @@ def main(argv: list[str]) -> int:
         _write(out, rows, ["item_id", "question", "rater_A", "rater_B", "resolved", "note"])
         print(f"{len(rows)} disagreements -> {out} (fill the 'resolved' column after discussion)")
         return 0
-    if argv[:1] == ["practice"] and len(argv) == 3:
+    if argv[:1] == ["fix-workbook"] and len(argv) == 3:
+        from openpyxl import load_workbook
+        wb = load_workbook(argv[1])
+        fixed = []
+        for sh in ("RW", "DN"):
+            for row in wb[sh].iter_rows(min_row=2):
+                for c in row:
+                    if c.data_type == "f":
+                        c.data_type = "s"
+                        fixed.append((row[0].value, c.column_letter))
+        wb.save(argv[2])
+        print(f"text cells stored as text: {fixed} -> {argv[2]}")
+        return 0
+    if argv[:1] == ["practice2-kit"] and len(argv) == 4:
+        from phishbench import manifest
+        recs = [r for r in manifest.read_jsonl(Path(argv[1])) if not r["cell"].startswith("INFULL")]
+        used = {r["sample_id"] for r in _read(Path(argv[2]))}
+        items, key = hv.draw_practice_round2(recs, used)
+        out = Path(argv[3])
+        out.mkdir(parents=True, exist_ok=True)
+        for rater in "AB":
+            hv.write_workbook(out / f"practice2_{rater}.xlsx", items, f"{rater} (PRACTICE ROUND 2)")
+        _write(out / "practice2_key.csv", key, list(key[0]))
+        print({t: sum(x["task"] == t for x in items) for t in ("RW", "DN")}, "items digest", hv.items_digest(items)[:16], "->", out)
+        return 0
+    if argv[:1] in (["practice"], ["practice2"]) and len(argv) == 3:
         a = {r["item_id"]: r for r in hv.read_workbook(Path(argv[1]))}
         b = {r["item_id"]: r for r in hv.read_workbook(Path(argv[2]))}
         if set(a) != set(b):
@@ -79,7 +114,7 @@ def main(argv: list[str]) -> int:
             rows.append({"item_id": i, "task": a[i]["task"], **{f"A_{q}": a[i][q] for q in hv.QUESTIONS[a[i]["task"]]},
                          **{f"B_{q}": b[i][q] for q in hv.QUESTIONS[b[i]["task"]]}})
         fields = ["item_id", "task"] + [f"{r}_{q}" for r in "AB" for q in hv.ANSWER_COLUMNS]
-        out = RATINGS.parent / "practice" / "practice_ratings.csv"
+        out = RATINGS.parent / "practice" / ("practice_ratings.csv" if argv[0] == "practice" else "practice2_ratings.csv")
         _write(out, rows, fields)
         print(f"\n-> {out}")
         return 0

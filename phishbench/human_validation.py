@@ -19,6 +19,7 @@ import numpy as np
 
 from .freeze import seeded_order
 from .stats import wilson_ci
+from .textnorm import word_count
 
 LABEL_NAME = {0: "legitimate", 1: "phishing"}
 
@@ -177,6 +178,41 @@ def draw_practice(records: list[dict], rw: list[dict], dn: list[dict], rw_per_la
     return out, key, report
 
 
+PRACTICE2_RW_CELL, PRACTICE2_PROVIDER = "train_r1_rw", "d2_gpt4o"
+
+
+def draw_practice_round2(records: list[dict], exclude_ids: set, rw_per_label: int = 6, dn_per_cell: int = 4, seed: int = 2027,
+                         min_words: int = 20, max_words: int = 300) -> tuple[list[dict], list[dict]]:
+    """Second practice round (deviation 23). RW: GPT-4o rewrites of R1 TRAINING parents, which can never be in the real sample
+    (it uses test parents only), with a readable original and rewrite (both bodies min_words to max_words long, no raw MIME
+    subject). DN: LLMGen and Greco24 legitimate emails that were not in round 1. Returns (items with text, key)."""
+    by_id = {r["sample_id"]: r for r in records}
+    ok = lambda r: min_words <= word_count(r["body"]) <= max_words and not (r["subject"] or "").lstrip().startswith("=")
+    items, key = [], []
+    for label in (0, 1):
+        pool = [r for r in records if r["cell"] == PRACTICE2_RW_CELL and r["source"] == PRACTICE2_PROVIDER and int(r["label"]) == label
+                and r["parent_id"] in by_id and r["sample_id"] not in exclude_ids and ok(r) and ok(by_id[r["parent_id"]])]
+        for r in seeded_order(pool, _seed(seed, "practice2", label))[:rw_per_label]:
+            p = by_id[r["parent_id"]]
+            items.append({"task": "RW", "subject": defang(r["subject"]), "body": defang(r["body"]),
+                          "original_subject": defang(p["subject"]), "original_body": defang(p["body"]), "_r": r})
+    for cell in PRACTICE_DN_CELLS:
+        pool = [r for r in records if r["cell"] == cell and r["sample_id"] not in exclude_ids]
+        items += [{"task": "DN", "subject": defang(r["subject"]), "body": defang(r["body"]), "_r": r}
+                  for r in seeded_order(pool, _seed(seed, "practice2", cell))[:dn_per_cell]]
+    out = []
+    for task in ("RW", "DN"):
+        rows = [x for x in items if x["task"] == task]
+        for j, i in enumerate(np.random.default_rng(_seed(seed, "practice2-order", task)).permutation(len(rows)), 1):
+            x = dict(rows[i])
+            r = x.pop("_r")
+            x["item_id"] = f"P2-{task}-{j:02d}"
+            out.append(x)
+            key.append({"item_id": x["item_id"], "task": task, "sample_id": r["sample_id"], "cell": r["cell"],
+                        "original_label": LABEL_NAME[int(r["label"])]})
+    return out, key
+
+
 def make_items(rw: list[dict], dn: list[dict], parents: dict[str, dict], seed: int = 2026) -> tuple[list[dict], list[dict]]:
     """Blind the sample: opaque item IDs in a seeded order. Returns (items with text, key without text)."""
     items, key = [], []
@@ -248,6 +284,8 @@ def write_workbook(path, items: list[dict], rater: str) -> None:
         for r in sh.iter_rows(min_row=2):
             for c in r:
                 c.alignment = Alignment(wrap_text=True, vertical="top")
+                if c.data_type == "f":      # text that starts with "=" (a raw MIME subject) is text, not a formula (deviation 23)
+                    c.data_type = "s"
         sh.freeze_panes = "B2"
         for q, allowed in QUESTIONS[task].items():
             col = chr(65 + cols.index(q))

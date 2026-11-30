@@ -595,3 +595,12 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - *Not fixed by this deviation, and stated as limitations.* Links and addresses in the tokenised text do not match the placeholder patterns, so only telephone numbers were protected in EXT legitimate email. Cue intervention I2 (remove URLs) changes few EXT originals. The generators saw lower-case input.
 - *Checked.* Unit tests (the function is idempotent, keeps every non-space character, and leaves the features of the TF-IDF detectors unchanged); a dry run of `05-format`, where D1–D3 scores were identical on both formats; and 07 dry runs in both §3.5 scenarios, all gates passing.
 - *Timing.* Made before any score was seen. It is timestamped together with deviation 21 by the next Zenodo release, before 07 runs.
+
+**Deviation 23 (2026-11-30, before any item of the real sample is rated): rating workbook defect and a second practice round.**
+- *Finding.* Text cells that start with "=" (raw MIME-encoded subjects) were stored in the workbooks as spreadsheet formulas, which Excel drops or repairs. One practice item (P-RW-02, whose original also has no body) was unreadable, and one subject in the real sample is affected (RW-190, the subject of the original).
+- *Fix.* `write_workbook` stores such cells as text. The two real workbooks, which nobody has rated, were corrected with `scripts/human_validation.py fix-workbook`. Every cell value is unchanged, the drop-down lists are kept, and no item, order or key changes.
+- *Practice round 1 (20 items).* Agreement on the 19 readable items: (a) 11/11; (b) 8/11 (kappa 0.00); (c) 6/11 (kappa 0.20); DN 4/8 (kappa 0.00). The answers are in `results/04_human_validation/practice/practice_ratings.csv`. As fixed in deviation 11, they enter no statistic.
+- *Change.* A second practice round of 20 new items precedes the real rating. RW items are GPT-4o rewrites of R1 **training** parents with a readable original and rewrite (20–300 words), so they cannot be in the real sample, which uses test parents only. DN items are LLMGen and Greco24 legitimate emails not used in round 1 (seed 2027). The raters discuss the disagreements of round 1 first. The guide may be clarified once, as deviation 11 allows; its definitions and answer options do not change.
+- *Why.* The first round showed that the definitions were not yet applied in the same way, and it contained a broken item.
+- *Results affected.* None. Procedure only.
+

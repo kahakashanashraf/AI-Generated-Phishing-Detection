@@ -424,3 +424,9 @@ None of these may be scored before N20.
 - **Done:** `fig_design` in `phishbench/figures.py`. The counts come from `results/`; only the numbers of parents behind PE1 and PE2 (932 and 1,000, deviation 20) are constants, because they depend on private parent lists. An editable SVG copy is kept.
 - **Naming.** In the manuscript, D2 now means only the detector (linear SVM). The HarmJ0y corpus is called the in-source corpus. The repository documents keep their older name for it.
 
+## D046 — 2026-11-30 — Affiliations of three authors; practice round 1; deviation 23
+- **Affiliations given by the owner:** Dipra Das, Melbourne Institute of Technology, Sydney, New South Wales, Australia; Johora Bibi Juhi, East Delta University, Chattogram 4209, Bangladesh (Computer Science and Engineering); Amit Dasgupta, University of Technology Sydney, Sydney, New South Wales, Australia. They replace the "EliteLab" entry in D015. Recorded in the manuscript, `CITATION.cff` and `.zenodo.json`. Degree names are not part of an affiliation line. Personal contact emails are not stored in the repository.
+- **Runs finished:** `05-transformers-b` (20 models) and `05-format` (21 models), all gates PASS, scores sealed.
+- **Practice round 1:** returned by both raters; one item excluded as unreadable (a workbook defect). Agreement was low on (c) and DN. Deviation 23: workbook fix and a second practice round.
+- **Independence.** Before round 2 the coordinator asks both raters to confirm that their answers and comments are their own and that no AI tool or web search was used, as the guide requires. Round 1 counts nowhere, so nothing is lost if it was not followed there.
+

@@ -178,18 +178,24 @@
 \newline
 \\
 Dipra Das\textsuperscript{1},
-Johora Bibi Juhi\textsuperscript{1},
-Kahakashan Ashraf\textsuperscript{2},
-Amit Dasgupta\textsuperscript{1},
-Md Kishor Morol\textsuperscript{1},
-Tze Hui Liew\textsuperscript{3*}
+Johora Bibi Juhi\textsuperscript{2},
+Kahakashan Ashraf\textsuperscript{3},
+Amit Dasgupta\textsuperscript{4},
+Md Kishor Morol\textsuperscript{5},
+Tze Hui Liew\textsuperscript{6*}
 \\
 \bigskip
-\textbf{1} 4ELITE Research Lab, LLC, Queens, NY, United States \pending{confirm for Dipra Das, Johora Bibi Juhi and Amit Dasgupta}
+\textbf{1} Melbourne Institute of Technology, Sydney, New South Wales, Australia \pending{school or faculty; confirm campus}
 \\
-\textbf{2} Department of Computer Science and Engineering, Chittagong University of Engineering and Technology, Chattogram 4349, Bangladesh
+\textbf{2} Department of Computer Science and Engineering, East Delta University, Chattogram 4209, Bangladesh
 \\
-\textbf{3} Faculty of Information Science and Technology, Multimedia University, Bukit Beruang, Melaka, Malaysia
+\textbf{3} Department of Computer Science and Engineering, Chittagong University of Engineering and Technology, Chattogram 4349, Bangladesh
+\\
+\textbf{4} University of Technology Sydney, Sydney, New South Wales, Australia \pending{school or faculty}
+\\
+\textbf{5} 4ELITE Research Lab, LLC, Queens, NY, United States
+\\
+\textbf{6} Faculty of Information Science and Technology, Multimedia University, Bukit Beruang, Melaka, Malaysia
 \\
 \bigskip
 * thliew@mmu.edu.my
@@ -250,7 +256,7 @@ The paper contributes a paired, graded and pre-registered test of these hypothes
 \section*{Materials and methods}
 
 \subsection*{Study design and pre-registration}
-The study (Study 2) is a pre-registered paired experiment. Hypotheses, endpoints, statistical tests and the claim to be made for each pattern of outcomes were fixed before any detector was trained. Every later change is dated and justified in a public deviation log (\nameref{S1_Table}). Deviations 1--18 preceded all detector training. Deviations 19 and 20 were made after the first detector run had written its sealed scores, and before any score was viewed: they replaced the exact McNemar test for pooled pairs with its parent-clustered version, made every available pair the primary analysis basis with the complete case as a sensitivity analysis, and reworded the claims more conservatively. Deviation 21, also made before any score was viewed, corrected the description of the 2022 phishing archive (see \emph{Email sources and test cells}), and deviation 22 added the format-matched analysis described below. Five snapshots archived the protocol on Zenodo as it stood at each step: the pre-registration and its first fourteen deviations (doi:10.5281/zenodo.24627573), the exploratory extensions (doi:10.5281/zenodo.24629702), deviations 16--18 (doi:10.5281/zenodo.24653349), deviation 19 (doi:10.5281/zenodo.24654756) and deviation 20 (doi:10.5281/zenodo.24654993). Detector scores were written to sealed files whose SHA-256 hashes were recorded at training time; a single evaluation notebook verified the seals and computed every confirmatory endpoint once. Fig~\ref{fig1} shows the design.
+The study (Study 2) is a pre-registered paired experiment. Hypotheses, endpoints, statistical tests and the claim to be made for each pattern of outcomes were fixed before any detector was trained. Every later change is dated and justified in a public deviation log (\nameref{S1_Table}). Deviations 1--18 preceded all detector training. Deviations 19 and 20 were made after the first detector run had written its sealed scores, and before any score was viewed: they replaced the exact McNemar test for pooled pairs with its parent-clustered version, made every available pair the primary analysis basis with the complete case as a sensitivity analysis, and reworded the claims more conservatively. Deviation 21, also made before any score was viewed, corrected the description of the 2022 phishing archive (see \emph{Email sources and test cells}), deviation 22 added the format-matched analysis described below, and deviation 23 added a second practice round for the raters. Five snapshots archived the protocol on Zenodo as it stood at each step: the pre-registration and its first fourteen deviations (doi:10.5281/zenodo.24627573), the exploratory extensions (doi:10.5281/zenodo.24629702), deviations 16--18 (doi:10.5281/zenodo.24653349), deviation 19 (doi:10.5281/zenodo.24654756) and deviation 20 (doi:10.5281/zenodo.24654993). Detector scores were written to sealed files whose SHA-256 hashes were recorded at training time; a single evaluation notebook verified the seals and computed every confirmatory endpoint once. Fig~\ref{fig1} shows the design.
 
 \begin{figure}[!h]
 \caption{\textbf{Study design.} Legitimate emails from in-source and external corpora are transformed at graded levels of AI assistance (L1--L4) by two test-only generators and scored by six pre-specified detectors under two training regimes. Scores stay sealed until a single evaluation computes the pre-registered endpoints PE0--PE3. Asterisks mark the primary detectors; dashed outlines are exploratory. The diagram was drawn with code written with an AI assistant (see \emph{Use of AI tools}).}
@@ -518,7 +524,7 @@ Two further patterns matter for the interpretation. First, the shingle-based sim
 \end{figure}
 
 \subsection*{Detector training and validation}
-Every planned model of the two completed training runs was trained and sealed: 14 classical models and 20 transformer models. Validation performance is given here (Table J in \nameref{S4_File}); the test scores remain sealed. All detectors separate the two classes almost perfectly on held-out data from their own sources, with average precision between 0.994 and 1.000, and they miss at most 1.9\% of validation phishing at $\tau_5$. The false-positive rate at $\tau_5$ is 4.9\% under R1 (7 of 143 legitimate validation emails) and at most 5.0\% under R2 (37 of 743). The thresholds themselves are small and vary widely between models. For RoBERTa under R1 they range from 0.0006 to 0.125 over the five seeds, and under R2 they are below 0.001. When the classes are this well separated in source, the 5\% operating point lies in the extreme tail of the legitimate scores and is fixed by a handful of emails, so it need not hold on other sources. Near-perfect validation performance in source therefore cannot answer the questions of this study. \pending{add RoBERTa with M1, M2, M4 and M5 when run 05-transformers-b completes}
+All 54 planned models were trained and sealed (14 classical and 40 transformer models), and a further 21 models were trained for the format-matched analysis. Validation performance is given here (Table J in \nameref{S4_File}); the test scores remain sealed. All detectors separate the two classes almost perfectly on held-out data from their own sources, with average precision between 0.994 and 1.000, and they miss at most 1.9\% of validation phishing at $\tau_5$. The false-positive rate at $\tau_5$ is 4.9\% under R1 (7 of 143 legitimate validation emails) and at most 5.0\% under R2 (37 of 743). The thresholds themselves are small and vary widely between models. For RoBERTa under R1 they range from 0.0006 to 0.125 over the five seeds, and under R2 they are below 0.001. When the classes are this well separated in source, the 5\% operating point lies in the extreme tail of the legitimate scores and is fixed by a handful of emails, so it need not hold on other sources. Near-perfect validation performance in source therefore cannot answer the questions of this study. The models trained again for the format-matched analysis reproduce the validation average precision and thresholds of the sealed ones exactly for DistilBERT and, up to rounding, for the TF-IDF detectors under R1. Under R2, the thresholds of the TF-IDF detectors differ by at most 0.0007. RoBERTa training is not bit-reproducible on this hardware: its thresholds differ by at most 0.045 under R1 and 0.0002 under R2. The two text formats are therefore always compared within the same retrained models, and the agreement of their decisions with those of the sealed models is reported.
 
 \subsection*{Human validation}
 \pending{label preservation, intent and security-element rates by generator, source and label with Wilson intervals (table from notebook 08, S\_T\_agreement); agreement; the decision for each generator}
@@ -586,7 +592,7 @@ The generators are small, openly licensed models (3.8 to 14 billion parameters);
 
 \paragraph*{S1 Table.}
 \label{S1_Table}
-\textbf{Protocol deviations.} All 22 dated deviations from the pre-registration, with their timing relative to data generation and scoring.
+\textbf{Protocol deviations.} All 23 dated deviations from the pre-registration, with their timing relative to data generation and scoring.
 
 \paragraph*{S2 File.}
 \label{S2_File}

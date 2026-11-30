@@ -221,6 +221,49 @@ class TestLoaders(unittest.TestCase):
         self.assertEqual(clean_foia(body), "Let's meet at 3.")
 
 
+class TestPracticeRound2(unittest.TestCase):
+    def _records(self):
+        recs = []
+        for i in range(30):
+            body = " ".join(f"w{i}x{j}" for j in range(40))
+            recs.append({"sample_id": f"d2:{i}", "parent_id": f"d2:{i}", "source": "d2", "cell": "train_r1", "label": i % 2,
+                         "subject": f"s{i}", "body": body})
+            recs.append({"sample_id": f"d2_gpt4o:{i}", "parent_id": f"d2:{i}", "source": "d2_gpt4o", "cell": "train_r1_rw", "label": i % 2,
+                         "subject": "=?utf-8?B?x?=" if i == 0 else f"s{i}", "body": "short" if i == 2 else body + " more"})
+        for cell in ("LLMGen-legit", "Greco24-legit"):
+            recs += [{"sample_id": f"{cell}:{i}", "parent_id": f"{cell}:{i}", "source": cell, "cell": cell, "label": 0, "subject": "", "body": "hello there"}
+                     for i in range(10)]
+        return recs
+
+    def test_draw_is_deterministic_readable_and_excludes_round1(self):
+        from phishbench import human_validation as hv
+        recs = self._records()
+        used = {"LLMGen-legit:1", "Greco24-legit:2"}
+        items, key = hv.draw_practice_round2(recs, used)
+        items2, key2 = hv.draw_practice_round2(list(reversed(recs)), used)
+        self.assertEqual(key, key2)
+        self.assertEqual(sum(k["task"] == "RW" for k in key), 12)
+        self.assertEqual(sum(k["task"] == "DN" for k in key), 8)
+        ids = {k["sample_id"] for k in key}
+        self.assertFalse(ids & (used | {"d2_gpt4o:0", "d2_gpt4o:2"}))
+        self.assertTrue(all(k["cell"] == "train_r1_rw" for k in key if k["task"] == "RW"))
+
+    def test_text_starting_with_equals_is_not_a_formula(self):
+        try:
+            import openpyxl
+        except ImportError:
+            self.skipTest("openpyxl not installed")
+        import tempfile
+        from phishbench import human_validation as hv
+        items = [{"item_id": "RW-001", "task": "RW", "subject": "=?utf-8?Q?a?=", "body": "b", "original_subject": "=SUM(1)", "original_body": "c"}]
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "w.xlsx"
+            hv.write_workbook(p, items, "A")
+            row = openpyxl.load_workbook(p)["RW"][2]
+            self.assertEqual([row[1].data_type, row[3].data_type], ["s", "s"])
+            self.assertEqual(row[1].value, "=SUM(1)")
+
+
 class TestFormatMatch(unittest.TestCase):
     def test_lower_case_and_spaced_punctuation(self):
         from phishbench.textnorm import format_match

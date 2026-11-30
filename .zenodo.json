@@ -5,17 +5,20 @@
   "license": "MIT",
   "creators": [
     {
-      "name": "Das, Dipra"
+      "name": "Das, Dipra",
+      "affiliation": "Melbourne Institute of Technology, Sydney, New South Wales, Australia"
     },
     {
-      "name": "Juhi, Johora Bibi"
+      "name": "Juhi, Johora Bibi",
+      "affiliation": "Department of Computer Science and Engineering, East Delta University, Chattogram 4209, Bangladesh"
     },
     {
       "name": "Ashraf, Kahakashan",
       "affiliation": "Department of Computer Science and Engineering, Chittagong University of Engineering and Technology, Chattogram 4349, Bangladesh"
     },
     {
-      "name": "Dasgupta, Amit"
+      "name": "Dasgupta, Amit",
+      "affiliation": "University of Technology Sydney, Sydney, New South Wales, Australia"
     },
     {
       "name": "Morol, Md Kishor",

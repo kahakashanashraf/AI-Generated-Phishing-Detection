@@ -20,20 +20,16 @@ This is a draft. Text in [square brackets] must be completed or confirmed by the
 - Md Kishor Morol: 4ELITE Research Lab, LLC, Queens, NY, United States.
 - Tze Hui Liew: Faculty of Information Science and Technology, Multimedia University, Bukit Beruang, Melaka, Malaysia. Corresponding author: thliew@mmu.edu.my.
 - Kahakashan Ashraf: Department of Computer Science and Engineering, Chittagong University of Engineering and Technology, Chattogram 4349, Bangladesh. Kahakashan Ashraf supervised the study (CRediT: Supervision).
-- Dipra Das, Johora Bibi Juhi and Amit Dasgupta: "EliteLab" (owner decision, 2026-11-27). Whether this is 4ELITE Research Lab, LLC is to be confirmed.
+- Dipra Das: Melbourne Institute of Technology, Sydney, New South Wales, Australia.
+- Johora Bibi Juhi: Department of Computer Science and Engineering, East Delta University, Chattogram 4209, Bangladesh.
+- Amit Dasgupta: University of Technology Sydney, Sydney, New South Wales, Australia.
 
-Earlier note: the work is submitted from **EliteLab** (owner decision, 2026-11-27).
-- **Facts:**
-  - [Confirm for all six authors: the authors are university students; record any author who is not.]
-  - The study was not carried out under a university supervisor, and it used no university resources.
-  - All computing ran on Kaggle.
-- **What PLOS ONE requires:** each author needs "department, university, or organizational affiliation and its location". The affiliation should be where the work was done.
-- **Primary affiliation for every author:** "EliteLab, [City], [Country]". Add the EliteLab website or registration details if they exist.
-- **Universities: list them only with care.**
-  - Listing a university as a second affiliation suggests the university was involved, and PLOS "reserve[s] the right to contact the author's institution".
-  - So add a university only if (a) that university's policy allows students to list it for independent work, and (b) the author is comfortable that PLOS may contact it.
-  - Otherwise leave universities out of the affiliation lines. A student status can be mentioned in the cover letter if useful.
-- **Confirm before submission:** ask PLOS ONE staff to confirm that this is acceptable, in the same email as the ethics route (DECISION_LOG D015).
+These three were given by the owner on 2026-11-30 and replace the earlier "EliteLab" entry (D046). To confirm before submission: the
+school or faculty names; the campus address of the Melbourne Institute of Technology; that each author is currently enrolled or
+employed there (or, if not, the current affiliation); and whether 4ELITE should be a second affiliation.
+Personal contact emails are held by the corresponding author and are not stored in the repository; only the corresponding author's
+address appears in the manuscript. Consequence for ethics: the authors now have institutions, so the rating by authors should be
+covered by an institutional determination (Multimedia University, the corresponding author's institution, is the natural route).
 
 ## Author contributions (CRediT; required by PLOS ONE)
 Author order confirmed by the owner on 2026-11-28. Every listed author must meet the authorship criteria, which means a real contribution (for example review & editing), and must approve the final version. Fill in at least one role per author:

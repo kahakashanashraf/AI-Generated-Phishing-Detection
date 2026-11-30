@@ -100,7 +100,7 @@ IN phishing, L3 rewrite & rewrite & 48 & 47 \\ \hline
 EXT legitimate, L4 composed & composed & 25 & 25 \\ \hline
 IN legitimate, L4 composed & composed & 25 & 25 \\ \hline
 \end{tabular}
-\begin{flushleft} Total: 395 rewrites and 100 composed emails. Within a stratum, parents are disjoint between generators where possible; 15 parents recur in the IN phishing strata and 4 in the IN legitimate strata, and the recurrence is reported. The two IN phishing strata are sampled as a census because fewer than 50 rewrites passed the filters (deviation 16). A practice round of 12 rewrites and 8 composed emails, outside the sample, preceded rating.
+\begin{flushleft} Total: 395 rewrites and 100 composed emails. Within a stratum, parents are disjoint between generators where possible; 15 parents recur in the IN phishing strata and 4 in the IN legitimate strata, and the recurrence is reported. The two IN phishing strata are sampled as a census because fewer than 50 rewrites passed the filters (deviation 16). Two practice rounds of 12 rewrites and 8 composed emails each, outside the sample, preceded rating (deviations 11 and 23).
 \end{flushleft}
 \label{table7}
 \end{table}
@@ -212,6 +212,10 @@ D2 with M2 & R1 & 304 & 0.9987 & 0.204 & 98.8 \\ \hline
 D2 with M2 control & R1 & 304 & 0.9987 & 0.215 & 98.8 \\ \hline
 D2 with M4 & R1 & 304 & 0.9979 & 0.263 & 98.1 \\ \hline
 D2 with M5 & R1 & 304 & 0.9993 & 0.052 & 100.0 \\ \hline
+D5 with M1 & R1 & 304 & 0.9989 (0.9985--0.9992) & 0.0048 (0.0004--0.028) & 99.4--100.0 \\ \hline
+D5 with M2 & R1 & 304 & 0.9992 (0.9986--0.9993) & 0.0031 (0.0005--0.0054) & 99.4--100.0 \\ \hline
+D5 with M4 & R1 & 304 & 0.9979 (0.9966--0.9982) & 0.0045 (0.0028--0.143) & 98.8--100.0 \\ \hline
+D5 with M5 & R1 & 304 & 0.9987 (0.9981--0.9991) & 0.0007 (0.0005--0.0031) & 99.4--100.0 \\ \hline
 \end{tabular}
 \begin{flushleft} The false-positive rate at $\tau_5$ on the validation set is 4.9\% (R1) or 4.7 to 5.0\% (R2) by construction. Scores of different detectors are not on a common scale.
 \end{flushleft}
