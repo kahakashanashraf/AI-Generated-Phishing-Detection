@@ -108,8 +108,15 @@ for _g in ("qwen2.5-7b", "phi-3.5-mini"):
 STEPS["03-e2-qwen2.5-14b"] = dict(builder=["build_03.py", "qwen2.5-14b", "e2"], nb="03_Graded_AI_Assistance_Generation.ipynb",
                                   slug=EXT_KERNELS["03-e2-qwen2.5-14b"], deps=[], sources=[K01],
                                   safe="safe_03/qwen2.5-14b", results="results/03_generation/qwen2.5-14b")
+# Deviation 22: the unmodified detectors, trained again, score original and format-matched cells (sealed like the other 05 parts)
+K05F = f"{OWNER}/05-training-format"
+STEPS["05-format"] = dict(builder=["build_05.py", "format"], nb="05_Detector_Training_and_Sealed_Scoring.ipynb", slug=K05F,
+                          deps=list(GEN_STEP.values()), sources=[K01, *GEN_SRC.values()], datasets=[QWEN_DS],
+                          safe="safe_05/format", results="results/05_training/format")
+STEPS["07"]["deps"] = STEPS["07"]["deps"] + ["05-format"]
+STEPS["07"]["sources"] = STEPS["07"]["sources"] + [K05F]
 EXT_SRC = [K01B, *EXT_KERNELS.values()]
-for _n in ("05-classical", "05-transformers-a", "05-transformers-b", "06"):   # one sealed scoring run covers the extension cells
+for _n in ("05-classical", "05-transformers-a", "05-transformers-b", "05-format", "06"):   # one sealed scoring run covers the extension cells
     STEPS[_n]["deps"] = STEPS[_n]["deps"] + ["01b-ext3", *EXT_KERNELS]
     STEPS[_n]["sources"] = STEPS[_n]["sources"] + EXT_SRC
 STEPS["07"]["sources"] = STEPS["07"]["sources"] + EXT_SRC
@@ -117,7 +124,7 @@ STEPS["03-phi-3.5-mini-cont"] = dict(
     builder=["build_03.py", "phi-3.5-mini", "cont"], nb="03_Graded_AI_Assistance_Generation.ipynb", slug=PHI_CONT, deps=[],
     sources=[K01, GEN["phi-3.5-mini"]], safe="safe_03/phi-3.5-mini", results="results/03_generation/phi-3.5-mini")
 ORDER = ["02", "03-qwen2.5-7b", "03-phi-3.5-mini", "03-phi-3.5-mini-cont", "03-olmo-2-7b",
-         "01b-ext3", "03-ext3-qwen2.5-7b", "03-ext3-phi-3.5-mini", "03-e2-qwen2.5-14b", "04-kit", "06", "05-classical", "05-transformers-a", "05-transformers-b", "07",
+         "01b-ext3", "03-ext3-qwen2.5-7b", "03-ext3-phi-3.5-mini", "03-e2-qwen2.5-14b", "04-kit", "06", "05-classical", "05-transformers-a", "05-transformers-b", "05-format", "07",
          "04-score", "08"]
 
 

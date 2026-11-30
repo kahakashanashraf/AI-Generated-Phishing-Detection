@@ -22,6 +22,9 @@ PARAMS = {
     "FPR_TARGETS": {"tau5": 0.05, "tau1": 0.01},
     "TEST_GENERATORS": ["qwen2.5-7b", "phi-3.5-mini"],
     "EXTENSION_INPUTS": ["records_ext3", "generated_qwen2.5-7b__ext3", "generated_phi-3.5-mini__ext3", "generated_qwen2.5-14b"],   # deviation 15
+    "FM_JUDGE_CELLS": ["EXT-legit-L0", "EXT-legit-L3-qwen2.5-7b", "EXT-legit-L3-phi-3.5-mini", "EXT-legit-L4-qwen2.5-7b",
+                       "EXT-legit-L4-phi-3.5-mini", "IN-legit-L0", "EXT2-legit-L0"],   # deviation 22
+    "MAX_ESTIMATED_HOURS": 10.5,   # fail fast instead of losing a 12 h session
     "INPUT_ROOT": "/kaggle/input",
 }
 cells = [
@@ -56,6 +59,11 @@ for p in INPUTS.values():
         by_cell[r["cell"]].append(r)
 ROLE_KEYS = {"train_r1", "val_r1", "train_r1_rw", "val_r1_rw", "train_r2_extra", "val_r2_extra", "train_r2_sens_nigerian"}
 SCORE_CELLS = sorted(c for c in by_cell if c not in ROLE_KEYS and not c.startswith("train_r1-"))
+# deviation 22: the judge also scores format-matched copies (L0, L3 and L4 of EXT, and the IN and EXT2 originals)
+for c in FM_JUDGE_CELLS:
+    assert by_cell.get(c), f"cell missing for the format-matched analysis: {c}"
+    by_cell[textnorm.FM_PREFIX + c] = [textnorm.fm_record(r) for r in by_cell[c]]
+SCORE_CELLS += [textnorm.FM_PREFIX + c for c in FM_JUDGE_CELLS]
 log("cells", len(SCORE_CELLS), "rows", sum(len(by_cell[c]) for c in SCORE_CELLS))
 """),
     md("## 2. Load the judge (pinned revision, fp16 across both T4s) and define the scoring rule"),
@@ -96,7 +104,12 @@ log("judge", JUDGE_REPO, REV, "| label ids", LABEL_IDS)
     md("## 3. Validation thresholds, then sealed scoring of every cell"),
     code("""
 from sklearn.metrics import average_precision_score, roc_auc_score
-va = by_cell["val_r1"]; yv = np.array([r["label"] for r in va]); sv = score(va)
+va = by_cell["val_r1"]; yv = np.array([r["label"] for r in va])
+_t = time.time(); sv = score(va); _sec = time.time() - _t
+_words = lambda rs: sum(min(1536, textnorm.word_count(r["body"])) + 60 for r in rs)     # 60: prompt overhead
+EST_HOURS = _sec / max(1, _words(va)) * sum(_words(by_cell[c]) for c in SCORE_CELLS) / 3600
+log(f"validation took {_sec:.0f} s; estimated scoring time {EST_HOURS:.1f} h")
+assert EST_HOURS <= MAX_ESTIMATED_HOURS, "estimated run time exceeds the session limit: split 06 before running it"
 taus = {k: stats.threshold_at_fpr(yv, sv, v) for k, v in FPR_TARGETS.items()}
 REG = {"model_id": "D6|zero-shot|M0|s0", "repo": JUDGE_REPO, "revision": REV, "val_ap": average_precision_score(yv, sv),
        "val_auroc": roc_auc_score(yv, sv), **taus, "val_fpr_at_tau5": float(np.mean(sv[yv == 0] >= taus["tau5"])),

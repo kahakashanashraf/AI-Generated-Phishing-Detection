@@ -221,6 +221,38 @@ class TestLoaders(unittest.TestCase):
         self.assertEqual(clean_foia(body), "Let's meet at 3.")
 
 
+class TestFormatMatch(unittest.TestCase):
+    def test_lower_case_and_spaced_punctuation(self):
+        from phishbench.textnorm import format_match
+        self.assertEqual(format_match("Dear Ann, see http://x.com/a_b (Friday)!\nThanks."),
+                         "dear ann , see http : / / x . com / a _ b ( friday ) !\nthanks .")
+
+    def test_idempotent_and_keeps_every_non_space_character(self):
+        from phishbench.textnorm import format_match
+        for t in ("already lower , spaced .", "MiXeD Case: it's 3.5% -- ok?", "", "line one\n\nline two", None):
+            f = format_match(t)
+            self.assertEqual(format_match(f), f)
+            self.assertEqual("".join(f.split()), "".join((t or "").lower().split()))
+
+    def test_fm_record_keeps_ids_and_label(self):
+        from phishbench.textnorm import fm_record
+        r = fm_record({"sample_id": "e:1|L3|g", "parent_id": "e:1", "label": 0, "subject": "Re: Plan", "body": "Hi, Bob.", "cell": "EXT-legit-L3-g"})
+        self.assertEqual((r["sample_id"], r["parent_id"], r["label"], r["cell"]), ("e:1|L3|g", "e:1", 0, "FM|EXT-legit-L3-g"))
+        self.assertEqual((r["subject"], r["body"]), ("re : plan", "hi , bob ."))
+
+    def test_word_tfidf_features_do_not_change(self):
+        """D1-D3 are unaffected by the format: their vectoriser lower-cases and keeps word tokens of two or more characters."""
+        from phishbench.models import make_vectorizer
+        from phishbench.textnorm import detector_input, format_match
+        docs = [("Re: Budget", "Please review the Q3 budget, then call me."), ("Plan", "The plan's ready; see www.example.com/plan today."),
+                ("Budget", "Review the plan and the budget. Please call!")]
+        a = [detector_input(s, b) for s, b in docs]
+        b = [detector_input(format_match(s), format_match(x)) for s, x in docs]
+        an = make_vectorizer().build_analyzer()
+        for x, y in zip(a, b):
+            self.assertEqual(an(x), an(y))
+
+
 class TestFigures(unittest.TestCase):
     def test_power_matches_precision_plan(self):
         """phishbench.figures.tost_power must agree with docs/PRECISION_PLAN.md (deviation 20 sizes)."""

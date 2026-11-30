@@ -36,6 +36,9 @@ PARAMS = {
     "CONTAINMENT_THRESHOLD": 0.80, "CONTAINMENT_MAX_POSTING": 500, "CONTAINMENT_MIN_SHINGLES": 10,
     # deviation 21: EXT-phish-H messages dated on or after ChatGPT's release (sample IDs only, from scripts/check_nazario_dates.py)
     "NAZARIO_DATES_PATH": "docs/nazario2022_dates.json",
+    # deviation 22: detectors trained again (tag M0fm) and scored on the original and the format-matched versions of the same cells
+    "FM_MODELS": {"R1": {"D2": "D2|R1|M0fm|s2026", "D5": "D5|R1|M0fm|ens"}, "R2": {"D2": "D2|R2|M0fm|s2026", "D5": "D5|R2|M0fm|ens"}},
+    "FM_DESCRIPTIVE_MODELS": {"D1": "D1|R1|M0fm|s2026", "D3": "D3|R1|M0fm|s2026", "D4": "D4|R1|M0fm|ens", "D6": "D6|zero-shot|M0|s0"},
 }
 
 cells = [
@@ -289,7 +292,7 @@ print(pd.DataFrame(PE3)[["analysis", "detector", "mitigation", "ai_legit_delta",
     code("""
 from sklearn.metrics import roc_auc_score
 SEC = []
-for (m, c), d in LOCK[~LOCK["cell"].str.startswith("H4|")].groupby(["model_id", "cell"]):
+for (m, c), d in LOCK[~LOCK["cell"].str.startswith(("H4|", "FM|")) & ~LOCK["model_id"].str.contains("M0fm")].groupby(["model_id", "cell"]):
     lab = d["label"].iloc[0] if d["label"].nunique() == 1 else None
     for tau in ("dec5", "dec1"):
         k, n = int(d[tau].sum()), len(d)
@@ -298,7 +301,7 @@ for (m, c), d in LOCK[~LOCK["cell"].str.startswith("H4|")].groupby(["model_id", 
                     "rate": k / n, "metric": "FPR" if lab == 0 else "recall" if lab == 1 else "flag_rate", "wilson95": (lo, hi)})
 sec = pd.DataFrame(SEC); sec.to_csv(SAFE / "secondary_cell_metrics.csv", index=False, lineterminator="\\n")
 H2 = []
-for m in sorted(LOCK["model_id"].unique()):
+for m in sorted(x for x in LOCK["model_id"].unique() if "M0fm" not in x):
     base = rows(m, "IN-legit-L0")["dec5"]
     for c in ("EXT-legit-L0", "EXT2-legit-L0"):
         x = rows(m, c)["dec5"]
@@ -604,7 +607,7 @@ for det, model in PRIMARY.items():
                             "observed_phish_rate": float(d["label"].astype(float).values[m_].mean()) if m_.any() else None})
 
 # S6: false-alarm profile of the human EXT legitimate originals at tau5, by length tertile, URL presence and placeholders
-URL_RE = _re.compile(r"(?i)\\bhttps?://|\\bwww\\.")
+URL_RE = _re.compile(r"(?i)\\bhttps?\\s*:\\s*/\\s*/|\\bwww\\s*\\.")   # deviation 22: also the tokenised form of a link
 prof = {}
 for r in RECS.get("EXT-legit-L0", []):
     txt = r["subject"] + " " + r["body"]
@@ -638,14 +641,100 @@ D19_COUNTS = _Counter(r["endpoint"] for r in D19)
 log("deviation 19 sensitivity and diagnostics", dict(D19_COUNTS), "| EXT parents flagged by containment:", len(FLAGGED),
     "| identical outputs:", len(IDENT))
 """),
+    md("## 5c. Deviation 22: format-matched analysis (EXT originals are lower-case and tokenised; AI outputs are not)"),
+    code("""
+# Fixed before any seal was opened. Every EXT text (L0-L4) is put into the surface format of the originals (textnorm.format_match)
+# and scored by retrained copies of the detectors (tag M0fm), next to the original texts. The pre-registered endpoints above are
+# unchanged. Rule: a claim about AI assistance is stated for a detector without qualification only if the original-format and the
+# format-matched analysis give the same row of the claim table; otherwise the format-matched row is the claim and the difference
+# is reported as an effect of restored formatting.
+FM = []
+def fm_paired(t, L, base):
+    row = {**base, "n_pairs": int(len(t)), "n_parents": int(t["parent"].nunique()) if len(t) else 0}
+    if not len(t):
+        return {**row, "status": "not_estimable_no_pairs", "delta": None, "ci90": None, "mcnemar_p": None, "tost_p": None, "tost_equivalent": False}
+    par, a, b = t["parent"].values, t["L0"].values, t[L].values
+    boot = stats.cluster_bootstrap_delta(par, a, b, iterations=BOOTSTRAP_B, seed=SEED, return_draws=True)
+    mc = stats.mcnemar_clustered(par, a, b)
+    return {**row, "status": "ok", "fpr_L0": float(np.mean(a)), "fpr_level": float(np.mean(b)), "delta": boot["delta"], "ci90": boot["ci90"],
+            "ci95": boot["ci95"], "mcnemar_p": mc["p"], "n01": mc["n01"], "n10": mc["n10"],
+            "tost_p": stats.bootstrap_tost_p(boot["draws"], TOST_MARGIN), "tost_equivalent": stats.tost_equivalent(boot, TOST_MARGIN)}
+FMT_SRC = (("original", "EXT"), ("format_matched", "FM|EXT"))
+for analysis, gens in ANALYSES:
+    for regime, models_ in FM_MODELS.items():
+        for det, model in models_.items():
+            for fmt, src in FMT_SRC:
+                base = {"analysis": analysis, "regime": regime, "detector": det, "model": model, "text_format": fmt}
+                long = long_table(model, gens, src)
+                g = stats.gee_trend(long["dec"], long["level"].map(LEVEL_SCORE), long["generator"], long["parent"])
+                FM.append({**base, "endpoint": "FM_PE0", "generators": "+".join(gens), "status": g["status"], "gee_coef": g.get("coef"),
+                           "gee_p": g.get("p"), "n_parents": int(long["parent"].nunique()) if len(long) else 0,
+                           **{f"fpr_{L}": (float(long.loc[long["level"] == L, "dec"].mean()) if (long["level"] == L).any() else None) for L in LEVEL_SCORE}})
+                FM.append(fm_paired(pair_table(model, "L3", gens, src), "L3", {**base, "endpoint": "FM_PE1", "generators": "+".join(gens)}))
+                FM.append(fm_paired(pair_table(model, "L4", TEST_GENERATORS, src), "L4",
+                                    {**base, "endpoint": "FM_PE2", "generators": "+".join(TEST_GENERATORS)}))
+            for L, gs in (("L3", gens), ("L4", TEST_GENERATORS)):   # how much of the paired change is due to the format
+                o, f = pair_table(model, L, gs, "EXT"), pair_table(model, L, gs, "FM|EXT")
+                j = o.merge(f, on=["parent", "generator"], suffixes=("_o", "_f"))
+                row = {"analysis": analysis, "regime": regime, "detector": det, "model": model, "text_format": "original_minus_format_matched",
+                       "endpoint": f"FM_difference_{L}", "generators": "+".join(gs), "n_pairs": int(len(j)), "n_parents": int(j["parent"].nunique()) if len(j) else 0}
+                if not len(j):
+                    FM.append({**row, "status": "not_estimable_no_pairs"}); continue
+                bd = stats.cluster_bootstrap_delta(j["parent"].values, (j[f"{L}_f"] - j["L0_f"]).values, (j[f"{L}_o"] - j["L0_o"]).values,
+                                                   iterations=BOOTSTRAP_B, seed=SEED)
+                FM.append({**row, "status": "ok", "delta": bd["delta"], "ci90": bd["ci90"], "ci95": bd["ci95"]})
+for key, ep in (("tost_p", "FM_PE1"), ("mcnemar_p", "FM_PE2")):   # Holm over D2 and D5, as for the primary endpoints
+    for k in sorted({(r["analysis"], r["regime"], r["text_format"]) for r in FM if r["endpoint"] == ep}):
+        grp = [r for r in FM if r["endpoint"] == ep and (r["analysis"], r["regime"], r["text_format"]) == k]
+        adj = stats.holm({r["detector"]: r[key] for r in grp if r.get(key) is not None}) if any(r.get(key) is not None for r in grp) else {}
+        for r in grp:
+            r[f"holm_{key}"] = adj.get(r["detector"])
+for det, model in {**FM_MODELS["R1"], **FM_DESCRIPTIVE_MODELS}.items():
+    # the format alone: human legitimate emails with ordinary formatting, scored as written and format-matched
+    for c in ("IN-legit-L0", "EXT2-legit-L0", "EXT3-legit-L0"):
+        o, f = rows(model, c).set_index("sample_id")["dec5"], rows(model, f"FM|{c}").set_index("sample_id")["dec5"]
+        ids = sorted(set(o.index) & set(f.index))
+        row = {"endpoint": "FM_format_alone", "analysis": "descriptive", "regime": "R1", "detector": det, "model": model, "cell": c, "n_pairs": len(ids)}
+        if not ids:
+            FM.append({**row, "status": "not_estimable_no_pairs"}); continue
+        a, b = o[ids].values, f[ids].values
+        bt = stats.cluster_bootstrap_delta(ids, a, b, iterations=BOOTSTRAP_B, seed=SEED)
+        FM.append({**row, "status": "ok", "fpr_L0": float(a.mean()), "fpr_level": float(b.mean()), "delta": bt["delta"], "ci95": bt["ci95"],
+                   "mcnemar_p": stats.mcnemar_exact(*stats.paired_discordance(a, b))})
+    # H2 with the format held equal: EXT minus format-matched IN
+    x, y = rows(model, "EXT-legit-L0")["dec5"].values, rows(model, "FM|IN-legit-L0")["dec5"].values
+    row = {"endpoint": "FM_H2_EXT_minus_format_matched_IN", "analysis": "descriptive", "regime": "R1", "detector": det, "model": model}
+    if len(x) and len(y):
+        bb = [RNG.choice(x, len(x)).mean() - RNG.choice(y, len(y)).mean() for _ in range(2000)]
+        FM.append({**row, "status": "ok", "fpr_L0": float(y.mean()), "fpr_level": float(x.mean()), "delta": float(x.mean() - y.mean()),
+                   "ci95": (float(np.quantile(bb, .025)), float(np.quantile(bb, .975)))})
+    else:
+        FM.append({**row, "status": "not_estimable_no_rows"})
+for det, model in FM_DESCRIPTIVE_MODELS.items():   # D1, D3, D4 and the judge: descriptive, not Holm-adjusted
+    for fmt, src in FMT_SRC:
+        for L, gs, ep in (("L3", RW_GENS, "FM_PE1_descriptive"), ("L4", TEST_GENERATORS, "FM_PE2_descriptive")):
+            FM.append(fm_paired(pair_table(model, L, gs, src), L, {"endpoint": ep, "analysis": "descriptive", "regime": "R1", "detector": det,
+                                                                   "model": model, "text_format": fmt, "generators": "+".join(gs)}))
+for regime, sealed in (("R1", PRIMARY), ("R2", R2_MODELS)):   # do the retrained copies decide as the sealed models did?
+    for det, model in FM_MODELS[regime].items():
+        cells_ = ["EXT-legit-L0"] + [f"EXT-legit-{L}-{g}" for L in ("L1", "L2", "L3", "L4") for g in TEST_GENERATORS]
+        a = LOCK[(LOCK["model_id"] == sealed[det]) & LOCK["cell"].isin(cells_)].set_index(["cell", "sample_id"])["dec5"]
+        b = LOCK[(LOCK["model_id"] == model) & LOCK["cell"].isin(cells_)].set_index(["cell", "sample_id"])["dec5"]
+        j = pd.concat([a.rename("sealed"), b.rename("retrained")], axis=1).dropna()
+        FM.append({"endpoint": "FM_replication_of_sealed_models", "analysis": "descriptive", "regime": regime, "detector": det, "model": model,
+                   "status": "ok" if len(j) else "not_estimable_no_rows", "n_pairs": int(len(j)),
+                   "decision_agreement": float((j["sealed"] == j["retrained"]).mean()) if len(j) else None,
+                   "fpr_L0": float(j["sealed"].mean()) if len(j) else None, "fpr_level": float(j["retrained"].mean()) if len(j) else None})
+pd.DataFrame(FM).to_csv(SAFE / "format_matched.csv", index=False, lineterminator="\\n")
+FM_COUNTS = _Counter(r["endpoint"] for r in FM)
+log("format-matched analysis (deviation 22)", dict(FM_COUNTS))
+"""),
     md("## 6. Per-row predictions (D009: IDs only), claims (§7) and manifest"),
     code("""
 pred = ALL.merge(pd.Series({k: v["level"] for k, v in meta.items()}, name="level"), left_on="sample_id", right_index=True, how="left")
 pred[["model_id", "cell", "sample_id", "parent_id", "label", "level", "score", "dec5", "dec1"]].to_csv(
     SAFE / "per_row_predictions.csv.gz", index=False, compression="gzip", lineterminator="\\n")
-def claim(det):
-    prim = lambda store: next(r for r in store if r["analysis"] == "primary" and r["regime"] == "R1" and r["detector"] == det)
-    p1, p2, p0 = prim(PE1), prim(PE2), prim(PE0)
+def decide(p0, p1, p2):
     if p1["status"] != "ok":
         pe1 = "not_estimable"
     else:
@@ -670,7 +759,18 @@ def claim(det):
     text = table.get((pe1, pe2), "inconclusive: report CIs, no directional claim" + COND)
     if pe2 == "decrease":
         text += "; AI-composed legitimate mail is flagged LESS often; phishing recall is judged separately (security implication)"
-    return {"PE0": pe0, "PE1": pe1, "PE2": pe2, "claim": text, "rw_primary_generators": RW_GENS,
+    return {"PE0": pe0, "PE1": pe1, "PE2": pe2, "claim": text}
+def claim(det):
+    prim = lambda store: next(r for r in store if r["analysis"] == "primary" and r["regime"] == "R1" and r["detector"] == det)
+    out = decide(prim(PE0), prim(PE1), prim(PE2))
+    fm = lambda ep, fmt: next(r for r in FM if r["endpoint"] == ep and r["analysis"] == "primary" and r["regime"] == "R1"
+                              and r["detector"] == det and r["text_format"] == fmt)
+    matched = decide(fm("FM_PE0", "format_matched"), fm("FM_PE1", "format_matched"), fm("FM_PE2", "format_matched"))
+    agree = (out["PE1"], out["PE2"]) == (matched["PE1"], matched["PE2"])
+    return {**out, "format_matched": matched, "format_matched_agrees": agree,   # deviation 22
+            "reported_claim": out["claim"] if agree else matched["claim"] + "; from the format-matched analysis, because the original-format "
+                              "analysis differs (" + out["PE1"] + ", " + out["PE2"] + "), which is reported as an effect of restored formatting",
+            "rw_primary_generators": RW_GENS,
             "mitigations_passing_all": [r["mitigation"] for r in PE3 if r["analysis"] == "primary" and r["detector"] == det and r["passes_all"]]}
 CLAIMS = {det: claim(det) for det in PRIMARY}
 manifest.write_json(SAFE / "claims.json", CLAIMS)
@@ -688,7 +788,10 @@ GATES = {"all_seals_verified": SEAL_OK, "human_validation_decisions_applied": Tr
                                               and D19_COUNTS["S3_containment_excluded_PE2"] == len(PRIMARY)
                                               and D19_COUNTS["S4_source_separability"] == 3 and D19_COUNTS["S5_calibration"] == 3 * len(PRIMARY)
                                               and D19_COUNTS["S7_ext_phish_h_date_sensitivity"] == len(PRIMARY)),
-         "per_generator_endpoints_computed": len(PEG) == 2 * len(TEST_GENERATORS) * len(PRIMARY)}
+         "per_generator_endpoints_computed": len(PEG) == 2 * len(TEST_GENERATORS) * len(PRIMARY),
+         "format_matched_computed": (all(FM_COUNTS[e] == 8 * len(ANALYSES) for e in ("FM_PE0", "FM_PE1", "FM_PE2"))
+                                     and FM_COUNTS["FM_difference_L3"] == FM_COUNTS["FM_difference_L4"] == 4 * len(ANALYSES)
+                                     and FM_COUNTS["FM_replication_of_sealed_models"] == 4 and FM_COUNTS["FM_format_alone"] == 18)}
 manifest.write_json(SAFE / "run_manifest.json", {"notebook": "07_Confirmatory_Evaluation", "status": "COMPLETED" if all(GATES.values()) else "COMPLETED_WITH_GATE_FAILURES",
                     "gates": GATES, "seals": {k: v["found"] for k, v in SEALS.items()}, "claims": CLAIMS, "params": PARAMS, "environment": ENV,
                     "selftest": SELFTEST, "runtime_seconds": round(time.time() - T0, 1), "files": manifest.file_hashes(SAFE)})

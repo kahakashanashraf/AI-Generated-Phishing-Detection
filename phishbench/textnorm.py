@@ -142,6 +142,35 @@ def detect_language(text: str) -> str | None:
         return None
 
 
+# ---- Deviation 22: the surface format of the Enron compilation (lower case, spaces around every punctuation mark) ----
+_FM_PUNCT = re.compile(r"([^\w\s]|_)")
+
+
+def format_match(text: str) -> str:
+    """Put a text into the surface format of the EXT legitimate originals: lower case, every punctuation mark separated
+    by spaces, runs of spaces collapsed, line breaks kept. Label-free and deterministic. Applied to the originals it only
+    changes white space (scripts/check_surface_format.py; every EXT-legit-L0 body is identical when white space is ignored).
+    """
+    t = _FM_PUNCT.sub(r" \1 ", (text or "").lower())
+    t = re.sub(r"[ \t]+", " ", t)
+    return "\n".join(line.strip() for line in t.split("\n")).strip()
+
+
+FM_PREFIX = "FM|"
+
+
+def fm_record(rec: dict) -> dict:
+    """The format-matched copy of a record: same sample_id and parent, cell name prefixed with FM|."""
+    return {**rec, "subject": format_match(rec["subject"]), "body": format_match(rec["body"]), "cell": FM_PREFIX + rec["cell"]}
+
+
+def fm_base_cells(test_generators, scale_generator: str = "qwen2.5-14b") -> list[str]:
+    """Cells that get a format-matched copy: EXT originals and their L1-L4 outputs, the scale outputs (E2), and the human
+    legitimate cells with ordinary formatting (IN, EXT2, EXT3), which measure the effect of the format alone."""
+    return (["EXT-legit-L0"] + [f"EXT-legit-{lv}-{g}" for g in test_generators for lv in ("L1", "L2", "L3", "L4")]
+            + [f"EXT-legit-{lv}-{scale_generator}" for lv in ("L3", "L4")] + ["IN-legit-L0", "EXT2-legit-L0", "EXT3-legit-L0"])
+
+
 # ---- M4: artifact normalisation (pre-registration §5), applied identically at training and test time ----
 DATE_RE = re.compile(r"\b(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2}|"
                      r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,?\s+\d{1,2}\s+[A-Z][a-z]{2,8}\s+\d{4}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?)\b")

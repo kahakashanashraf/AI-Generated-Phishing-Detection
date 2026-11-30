@@ -23,12 +23,16 @@ PARAMS = {
     "D3_ALPHA_GRID": [0.1, 0.5, 1.0],
     "M2_LAMBDA": 0.2,
     "TRANSFORMERS": {"D4": {"repo": "distilbert/distilbert-base-uncased", "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be", "max_epochs": 2},
-                     "D5": {"repo": "FacebookAI/roberta-base", "revision": None, "max_epochs": 4}},
+                     # the revision that shard a resolved at its first download; pinned here so every later run uses the same weights
+                     "D5": {"repo": "FacebookAI/roberta-base", "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b", "max_epochs": 4}},
     "TRANSFORMER_PLAN": {"D4": [["R1", "M0"], ["R2", "M0"]],
                          "D5": [["R1", "M0"], ["R2", "M0"], ["R1", "M1"], ["R1", "M2"], ["R1", "M4"], ["R1", "M5"]]},
     # D019: the pre-registered plan above runs as two kernels, each well inside Kaggle's 12 h limit (union == plan)
     "TRANSFORMER_SHARDS": {"transformers-a": {"D4": [["R1", "M0"], ["R2", "M0"]], "D5": [["R1", "M0"], ["R2", "M0"]]},
                            "transformers-b": {"D5": [["R1", "M1"], ["R1", "M2"], ["R1", "M4"], ["R1", "M5"]]}},
+    # deviation 22: the unmodified detectors are trained again (same data, seeds and weights) and score the original and the
+    # format-matched versions of the cells in textnorm.fm_base_cells; model ids carry the tag M0fm
+    "FORMAT_PLAN": {"classical": [["R1", "M0"], ["R2", "M0"]], "transformers": {"D4": [["R1", "M0"]], "D5": [["R1", "M0"], ["R2", "M0"]]}},
     "H4_MODELS": ["D1|R1|M0", "D2|R1|M0", "D3|R1|M0", "D5|R1|M0"],
     "INPUT_ROOT": "/kaggle/input",
 }
@@ -70,7 +74,19 @@ for k, p in INPUTS.items():
 ROLE_KEYS = {"train_r1", "val_r1", "train_r1_rw", "val_r1_rw", "train_r2_extra", "val_r2_extra", "train_r2_sens_nigerian"}
 TRAIN_SIDE = {c for c in by_cell if c.startswith("train_r1-")}
 SCORE_CELLS = sorted(c for c in by_cell if c not in ROLE_KEYS and c not in TRAIN_SIDE)
-log("inputs", {k: v[:12] for k, v in INPUT_SHA256.items()}, "| cells to score", len(SCORE_CELLS))
+MODEL_TAG, FM_AUDIT = "", {}
+if PART == "format":   # deviation 22
+    MODEL_TAG = "fm"
+    FM_BASE = textnorm.fm_base_cells(TEST_GENERATORS)
+    absent = [c for c in FM_BASE if not by_cell.get(c)]
+    assert not absent, f"cells missing for the format-matched analysis: {absent}"
+    for c in FM_BASE:
+        by_cell[textnorm.FM_PREFIX + c] = [textnorm.fm_record(r) for r in by_cell[c]]
+    SCORE_CELLS = sorted(FM_BASE + [textnorm.FM_PREFIX + c for c in FM_BASE])
+    _o, _f = by_cell["EXT-legit-L0"], by_cell[textnorm.FM_PREFIX + "EXT-legit-L0"]
+    _flat = lambda s: "".join(s.split())
+    FM_AUDIT = {"n": len(_o), "body_identical_ignoring_white_space": sum(_flat(a["body"]) == _flat(b["body"]) for a, b in zip(_o, _f)) / len(_o)}
+log("inputs", {k: v[:12] for k, v in INPUT_SHA256.items()}, "| cells to score", len(SCORE_CELLS), "| format audit", FM_AUDIT)
 
 # H4 intervention cells (legitimate only): EXT-legit-L0 and EXT-legit-L4 from each test generator
 H4_SOURCES = ["EXT-legit-L0"] + [f"EXT-legit-L4-{g}" for g in TEST_GENERATORS]
@@ -137,11 +153,13 @@ def finish(model_id, detector, regime, mit, seed, val_rows, val_scores, score_fn
 """),
 ]
 
-if PART == "classical":
+if PART in ("classical", "format"):
     cells += [md("## 3. Classical detectors D1–D3 and D2 mitigations (validation-only selection; sealed scoring)"),
               code("""
 CV_SCORES = []
 for (regime, mit), (tr, w, va, norm, pairs) in TRAINSETS.items():
+    if PART == "format" and [regime, mit] not in FORMAT_PLAN["classical"]:
+        continue
     t = time.time()
     vec = models.make_vectorizer().fit([text(r, norm) for r in tr])
     X = vec.transform([text(r, norm) for r in tr]); y = np.array([r["label"] for r in tr])
@@ -169,13 +187,13 @@ for (regime, mit), (tr, w, va, norm, pairs) in TRAINSETS.items():
             continue
         else:
             clf = models.fit_d2_svm(X, y, ww, SEED); hp = {"C": 1.0, "calibration": "sigmoid cv=3"}
-        finish(f"{det}|{regime}|{mit}|s{SEED}", det, regime, mit, SEED, va, clf.predict_proba(Xv)[:, 1],
+        finish(f"{det}|{regime}|{mit}{MODEL_TAG}|s{SEED}", det, regime, mit + MODEL_TAG, SEED, va, clf.predict_proba(Xv)[:, 1],
                lambda txts, c=clf: c.predict_proba(vec.transform(txts))[:, 1], hp, time.time() - t1, norm)
     log(regime, mit, "done in", round(time.time() - t, 1), "s")
 with (SAFE / "cv_scores.csv").open("w", newline="", encoding="utf-8") as f:
     wr = csv.DictWriter(f, fieldnames=["model", "value", "cv_ap"], lineterminator="\\n"); wr.writeheader(); wr.writerows(CV_SCORES)
 """)]
-else:
+if PART != "classical":
     cells += [md("## 3. Transformer detectors D4 and D5, five seeds each (validation-only epoch selection; sealed scoring)"),
               code("""
 import torch
@@ -183,7 +201,7 @@ from transformers import AutoTokenizer
 from huggingface_hub import HfApi, snapshot_download
 from phishbench import transformer_train as tt
 api = HfApi()
-PLAN = TRANSFORMER_SHARDS[PART]
+PLAN = FORMAT_PLAN["transformers"] if PART == "format" else TRANSFORMER_SHARDS[PART]
 _union = sorted((d, tuple(c)) for sh in TRANSFORMER_SHARDS.values() for d, cs in sh.items() for c in cs)
 assert _union == sorted((d, tuple(c)) for d, cs in TRANSFORMER_PLAN.items() for c in cs), "shards must cover the plan exactly once"
 RESOLVED = {}
@@ -207,11 +225,11 @@ for det, plan in PLAN.items():
         etr, eva = enc(tr, norm), enc(va, norm)
         y = np.array([r["label"] for r in tr]); yv = np.array([r["label"] for r in va])
         for seed in SEEDS:
-            t1 = time.time(); log(f"{det}|{regime}|{mit}|s{seed}")
+            t1 = time.time(); log(f"{det}|{regime}|{mit}{MODEL_TAG}|s{seed}")
             model, hist = tt.train_classifier(RESOLVED[det]["path"], tok, etr, y, w, eva, yv, seed, TRANSFORMERS[det]["max_epochs"],
                                               pairs=pairs, lam=M2_LAMBDA if mit == "M2" else 0.0, log=log)
-            HISTORY += [{"model_id": f"{det}|{regime}|{mit}|s{seed}", **h} for h in hist]
-            finish(f"{det}|{regime}|{mit}|s{seed}", det, regime, mit, seed, va, tt.predict_proba(model, tok, eva),
+            HISTORY += [{"model_id": f"{det}|{regime}|{mit}{MODEL_TAG}|s{seed}", **h} for h in hist]
+            finish(f"{det}|{regime}|{mit}{MODEL_TAG}|s{seed}", det, regime, mit + MODEL_TAG, seed, va, tt.predict_proba(model, tok, eva),
                    lambda txts, m=model: tt.predict_proba(m, tok, enc_texts(txts)),
                    {"repo": RESOLVED[det]["repo"], "revision": RESOLVED[det]["revision"], "lr": 2e-5, "batch": 16,
                     "max_len": 256, "max_epochs": TRANSFORMERS[det]["max_epochs"], "best_epoch": int(max(hist, key=lambda h: h["val_ap"])["epoch"]),
@@ -226,15 +244,31 @@ cells += [md("## 4. Registry, seal manifest and gates"),
 with (SAFE / "model_registry.csv").open("w", newline="", encoding="utf-8") as f:
     wr = csv.DictWriter(f, fieldnames=list(REGISTRY[0].keys()), lineterminator="\\n"); wr.writeheader(); wr.writerows(REGISTRY)
 expected = (sum(3 if m == "M0" else (2 if m == "M2" else 1) for (_, m) in TRAINSETS) if PART == "classical"
+            else 3 * len(FORMAT_PLAN["classical"]) + sum(len(p) * len(SEEDS) for p in FORMAT_PLAN["transformers"].values()) if PART == "format"
             else sum(len(p) * len(SEEDS) for p in TRANSFORMER_SHARDS[PART].values()))
 manifest.write_json(SAFE / "seal_manifest.json", {"part": PART, "rule": "deviation 7: per-model score files are opened only by 07",
                                                   "files": SEAL, "combined_sha256": manifest.sha256_of_ids(f"{k}:{v}" for k, v in SEAL.items())})
 GATES = {"every_planned_model_trained": len(REGISTRY) == expected,
          "validation_fpr_at_tau5_le_0.05": all(r["val_fpr_at_tau5"] <= 0.05 + 1e-12 for r in REGISTRY),
          "seal_lists_every_model": len(SEAL) == len(REGISTRY)}
+if PART == "format":   # deviation 22: does the retraining reproduce the sealed models? Validation numbers only.
+    REP = []
+    for part in ("classical", "transformers-a"):
+        rp = REPO / "results" / "05_training" / part / "model_registry.csv"
+        old = {r["model_id"]: r for r in csv.DictReader(rp.open(encoding="utf-8"))} if rp.exists() else {}
+        for r in REGISTRY:
+            o = old.get(r["model_id"].replace("M0fm", "M0"))
+            if o:
+                REP.append({"model_id": r["model_id"], "sealed_model_id": o["model_id"],
+                            **{f"{k}_{w}": v for k in ("val_ap", "tau5", "tau1") for w, v in (("sealed", float(o[k])), ("retrained", r[k]),
+                                                                                              ("abs_diff", abs(float(o[k]) - r[k])))}})
+    with (SAFE / "replication_check.csv").open("w", newline="", encoding="utf-8") as f:
+        wr = csv.DictWriter(f, fieldnames=list(REP[0].keys()) if REP else ["model_id"], lineterminator="\\n"); wr.writeheader(); wr.writerows(REP)
+    GATES["format_function_only_changes_white_space_of_originals"] = FM_AUDIT["body_identical_ignoring_white_space"] == 1.0
+    log("replication of the sealed models: max |tau5 difference|", max((r["tau5_abs_diff"] for r in REP), default=None), "| compared", len(REP))
 STATUS = "COMPLETED" if all(GATES.values()) else "COMPLETED_WITH_GATE_FAILURES"
 manifest.write_json(SAFE / "run_manifest.json", {"notebook": f"05_Detector_Training_and_Sealed_Scoring[{PART}]", "status": STATUS, "gates": GATES,
-                    "models": len(REGISTRY), "input_sha256": INPUT_SHA256, "params": PARAMS, "environment": ENV, "selftest": SELFTEST,
+                    "models": len(REGISTRY), "format_audit": FM_AUDIT, "input_sha256": INPUT_SHA256, "params": PARAMS, "environment": ENV, "selftest": SELFTEST,
                     "runtime_seconds": round(time.time() - T0, 1), "files": manifest.file_hashes(SAFE)})
 log("STATUS", STATUS, GATES)
 assert all(GATES.values())
