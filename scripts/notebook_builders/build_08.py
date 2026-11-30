@@ -193,11 +193,12 @@ log("tables", sorted(TABLES))
 """),
     md("## 3. Figures (TIFF with LZW compression, 300 dpi, within PLOS size limits; PNG previews)"),
     code("""
+from phishbench import figures
 FIGS = {}
 def save_fig(fig, name):
     w, h = fig.get_size_inches()
     assert w <= 7.5 + 1e-6 and h <= 8.75 + 1e-6, f"{name}: {w:.2f}x{h:.2f} in exceeds PLOS limits"
-    fig.savefig(FIG / f"{name}.tif", dpi=FIG_DPI, format="tiff", pil_kwargs={"compression": "tiff_lzw"}, facecolor="white")
+    figures.save_tiff(fig, FIG / f"{name}.tif", dpi=FIG_DPI)
     fig.savefig(FIG / f"{name}.png", dpi=120, facecolor="white")
     plt.close(fig)
     FIGS[name] = {"inches": [round(float(w), 2), round(float(h), 2)], "pixels": [int(round(w * FIG_DPI)), int(round(h * FIG_DPI))]}
@@ -258,7 +259,6 @@ if len(pe3):
     np.atleast_1d(axes)[0].set_ylabel("Δ recall, one-sided 95% lower bound (pp)")
     fig.tight_layout(); save_fig(fig, "Fig6_mitigation_tradeoffs")
 
-from phishbench import figures
 figures.set_style()   # Fig 2-3 and S1-S2 Fig: text-free aggregates of 01 and 03, the same code as scripts/make_data_figures.py
 for _name, _fig in figures.draw_all(RES).items():
     save_fig(_fig, _name)

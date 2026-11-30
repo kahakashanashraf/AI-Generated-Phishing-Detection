@@ -36,6 +36,19 @@ def set_style() -> str:
     return font
 
 
+def save_tiff(fig, path, dpi: int = 300) -> None:
+    """PLOS-ready TIFF: RGB without an alpha channel, LZW compression, white background."""
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    fig.savefig(buf, dpi=dpi, format="png", facecolor="white")
+    buf.seek(0)
+    im = Image.open(buf).convert("RGBA")
+    flat = Image.new("RGB", im.size, (255, 255, 255))
+    flat.paste(im, mask=im.split()[-1])
+    flat.save(path, format="TIFF", compression="tiff_lzw", dpi=(dpi, dpi))
+
+
 def load_generation(results, generators=("qwen2.5-7b", "phi-3.5-mini")) -> tuple[dict, dict]:
     base = Path(results) / "03_generation"
     summ = {g: pd.read_csv(base / g / "generation_summary.csv") for g in generators}
@@ -57,6 +70,106 @@ def reason_shares(summ: dict, g: str, cell: str) -> dict:
     out = {k: 100 * float(counts.pop(k, 0)) / requested for k, *_ in REASONS if k != "other"}
     out["other"] = 100 * float(sum(counts.values())) / requested
     return out
+
+
+# Parents behind the paired endpoints (deviation 20, docs/PRECISION_PLAN.md): they depend on the private parent lists.
+PE_PARENTS = {"PE1": 932, "PE2": 1000}
+
+
+def design_counts(results) -> dict:
+    """Every number shown in Fig 1, read from the committed text-free results."""
+    import json
+    res = Path(results)
+    cc = pd.read_csv(res / "01_data" / "cell_counts.csv").set_index("cell")["n"]
+    summ, _ = load_generation(res)
+    ss = pd.read_csv(res / "04_human_validation" / "kit" / "sample_summary.csv").groupby("task")["drawn"].sum()
+    out = {c: int(cc[c]) for c in ("IN-legit-L0", "IN-phish-H", "EXT-legit-L0", "EXT2-legit-L0", "EXT-phish-H", "MODERN-phish",
+                                   "LLMGen-legit", "LLMGen-phish", "Greco24-legit", "Greco24-phish")}
+    out["EXT3"] = int(json.loads((res / "01b_ext3" / "cell_counts.json").read_text(encoding="utf-8"))["n"])
+    out["PE1_pairs"] = sum(kept(summ, g, "EXT-legit-L3")[1] for g in GEN_LABEL)
+    out["PE2_pairs"] = sum(kept(summ, g, "EXT-legit-L4")[1] for g in GEN_LABEL)
+    out["RW"], out["DN"] = int(ss["RW"]), int(ss["DN"])
+    return out
+
+
+def fig_design(results):
+    """Fig 1: study design in four stages."""
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, FancyBboxPatch
+    n = design_counts(results)
+    k = {c: f"{v:,}" for c, v in n.items()}
+    W, H = 750, 700                                   # drawing units: 100 per inch
+    navy, edge = "#1F3A5F", "#6B7280"
+    white, grey, blue, orange, green = "#FFFFFF", "#F3F4F6", "#E3EEF7", "#FBE9DC", "#E4F3EA"
+    fig = plt.figure(figsize=(W / 100, H / 100))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(H, 0)
+    ax.axis("off")
+
+    def box(x, y, w, h, title, lines=(), fill=white, dashed=False, lw=0.8):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=5", fc=fill, ec=edge, lw=lw,
+                                    ls=(0, (4, 2.5)) if dashed else "-", zorder=2))
+        rows = ([title] if title else []) + list(lines)
+        for i, t in enumerate(rows):
+            ax.text(x + w / 2, y + h / 2 + (i - (len(rows) - 1) / 2) * 14.5, t, ha="center", va="center", fontsize=8,
+                    fontweight="bold" if title and i == 0 else "normal", zorder=4)
+
+    def stage(i, y, h, title):
+        ax.add_patch(FancyBboxPatch((8, y), W - 16, h, boxstyle="round,pad=0,rounding_size=7", fc="#FAFBFC", ec="#C9D1DA", lw=0.8, zorder=0))
+        ax.add_patch(Circle((27, y + 17), 10, fc=navy, ec="none", zorder=3))
+        ax.text(27, y + 17.5, str(i), color="white", fontsize=8.5, fontweight="bold", ha="center", va="center", zorder=4)
+        ax.text(43, y + 17.5, title, color=navy, fontsize=9, fontweight="bold", va="center", zorder=4)
+
+    def arrow(x1, y1, x2, y2, lw=1.0):
+        ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
+                    arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.4", color=edge, lw=lw, shrinkA=0, shrinkB=0), zorder=3)
+
+    # 1 sources
+    stage(1, 8, 104, "Email sources, with emails linked to training data removed")
+    x, w, g = 20, 134, 10
+    for title, lines, dashed in (("In-source", (f"legitimate {k['IN-legit-L0']}", f"phishing {k['IN-phish-H']}"), False),
+                                 ("External legitimate", (f"Enron {k['EXT-legit-L0']} (primary)", f"Clinton {k['EXT2-legit-L0']}"), False),
+                                 ("Human phishing", (f"Nazario 2022: {k['EXT-phish-H']}", f"2023–2025: {k['MODERN-phish']}"), False),
+                                 ("AI-written corpora", (f"LLMGen {k['LLMGen-legit']} / {k['LLMGen-phish']}", f"Greco24 {k['Greco24-legit']} / {k['Greco24-phish']}"), False),
+                                 ("Newer legitimate", (f"Apache lists {k['EXT3']}", "(2019–2022)"), True)):
+        box(x, 42, w, 60, title, lines, white, dashed)
+        x += w + g
+    arrow(W / 2, 112, W / 2, 130)
+    # 2 graded assistance
+    stage(2, 130, 178, "Graded AI assistance: every version is made from, and paired with, the same original")
+    box(20, 168, 108, 58, "L0", ("human original",), green)
+    box(152, 162, 448, 70, "", (), white)
+    for i, (lv, what, fill) in enumerate((("L1", "proofread", blue), ("L2", "polish", blue), ("L3", "rewrite", blue), ("L4", "compose", orange))):
+        box(160 + i * 109.5, 168, 103, 58, lv, (what,), fill)
+    arrow(128, 197, 152, 197)
+    box(612, 162, 118, 70, "Two generators", ("Qwen2.5-7B", "Phi-3.5-mini"), grey)
+    arrow(612, 197, 600, 197)
+    box(20, 246, 350, 50, "Fixed quality filters", ("protected links, length, similarity, language",), white)
+    box(380, 246, 350, 50, "Human validation by two blinded raters", (f"{k['RW']} rewrites and {k['DN']} composed emails",), white)
+    arrow(W / 2, 308, W / 2, 326)
+    # 3 detectors
+    stage(3, 326, 122, "Detectors and mitigations, with thresholds from validation data only")
+    for i, (t, ls) in enumerate((("Six detectors", ("TF-IDF: D1, D2*, D3", "transformers: D4, D5*", "LLM judge: D6")),
+                                 ("Two training regimes", ("R1: in-source corpus", "R2: pooled sources", "(Enron never in training)")),
+                                 ("Six mitigations (M1–M6)", ("augmentation, consistency, pooling,", "normalisation, balanced exposure,", "alert budget")))):
+        box(20 + i * 240, 360, 230, 78, t, ls, white)
+    arrow(W / 2, 448, W / 2, 466)
+    # 4 evaluation
+    stage(4, 466, 198, "One confirmatory evaluation of sealed scores")
+    box(20, 500, 710, 28, "", ("Score files are hashed (SHA-256) when written and opened once, after the analysis code was fixed",), grey)
+    for i, (t, ls, fill) in enumerate((("PE0: dose–response", ("trend from L0 to L4",), green),
+                                       ("PE1: rewriting", ("L3 against L0, ±3 points", f"{k['PE1_pairs']} pairs, {PE_PARENTS['PE1']:,} parents"), blue),
+                                       ("PE2: composition", ("L4 against L0", f"{k['PE2_pairs']} pairs, {PE_PARENTS['PE2']:,} parents"), orange),
+                                       ("PE3: mitigations", ("fewer false alarms,", "recall kept within 2 points"), white))):
+        cx = 20 + i * 180
+        box(cx, 546, 170, 62, t, ls, fill)
+        arrow(cx + 85, 528, cx + 85, 546)
+    box(20, 618, 350, 38, "Format-matched analysis", ("PE0–PE2 repeated with equal casing and spacing",), white)
+    box(380, 618, 350, 38, "Exploratory", ("newer email, larger generator, measured change",), white, True)
+    ax.text(12, 682, "* Primary detectors. Dashed outlines: exploratory. Phishing is transformed at L3 only. L4 uses only the subject line of the original.",
+            fontsize=8, color=MUTED, va="center")
+    return fig
 
 
 CELL_GROUPS = (
@@ -214,5 +327,5 @@ def fig_precision():
 
 def draw_all(results) -> dict:
     """Return {file name: figure} for every data figure that needs no detector score."""
-    return {"Fig2_exclusion_reasons": fig_attrition(results), "Fig3_measured_change": fig_measured_change(results),
+    return {"Fig1_study_design": fig_design(results), "Fig2_exclusion_reasons": fig_attrition(results), "Fig3_measured_change": fig_measured_change(results),
             "S1_Fig_design_precision": fig_precision(), "S2_Fig_email_length": fig_lengths(results)}

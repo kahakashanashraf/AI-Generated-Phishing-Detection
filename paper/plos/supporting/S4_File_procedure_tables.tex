@@ -56,12 +56,12 @@ LLMGen & 3,746 & 0 & --- & --- & 0 & 0 & 0 & 3,746 \\ \hline
 \begin{tabular}{|p{0.95in}|r|r|r|p{3.3in}|}
 \hline
 \textbf{Set} & \textbf{L} & \textbf{P} & \textbf{Total} & \textbf{Content} \\ \thickhline
-R1 & 665 & 753 & 1,418 & D2 training split (primary regime); M4 uses the same emails after normalisation \\ \hline
+R1 & 665 & 753 & 1,418 & In-source training split (primary regime); M4 uses the same emails after normalisation \\ \hline
 R2 (M3) & 6,065 & 1,882 & 7,947 & R1 plus 5,400 CEAS-08 and SpamAssassin legitimate emails and 1,129 Nazario 2015--2021 phishing emails \\ \hline
 R2 sensitivity & 6,065 & 4,602 & 10,667 & R2 plus 2,720 Nigerian-fraud emails as phishing \\ \hline
-M1, M2 & 2,832 & 753 & 3,585 & R1 plus 1,995 rewrites supplied with D2 and 172 OLMo-2 rewrites of training legitimate emails \\ \hline
+M1, M2 & 2,832 & 753 & 3,585 & R1 plus 1,995 rewrites supplied with the in-source corpus and 172 OLMo-2 rewrites of training legitimate emails \\ \hline
 M5 & 813 & 901 & 1,714 & R1 plus 148 OLMo-2 composed legitimate emails and 148 OLMo-2 rewrites of training phishing \\ \hline
-Validation, R1 & 143 & 161 & 304 & D2 validation split \\ \hline
+Validation, R1 & 143 & 161 & 304 & In-source validation split \\ \hline
 Validation, R2 & 743 & 287 & 1,030 & R1 validation plus a 10\% group-stratified hold-out of the added sources \\ \hline
 \end{tabular}
 \label{tabtrain}

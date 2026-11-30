@@ -418,3 +418,9 @@ None of these may be scored before N20.
 - **Run:** `05-format` (21 models). At the speed of shard a, training takes about 1.1 h and scoring is short; about 1.5 GPU hours are expected.
 - **Other instruction from the owner:** no unnecessary tables or figures in the manuscript. Tables that only document the procedure move to S4 File; the main text keeps what a reader needs to follow the argument.
 - **Figures.** Plots come from code. The study-design diagram is drawn by the team in a browser tool (draw.io) from an editable file. PLOS permits AI assistance in figure preparation when it is disclosed in the figure legend, and requires disclosure of AI use in writing, code and figures (ethical publishing practice page, checked 2026-11-30); the manuscript carries that disclosure.
+
+## D045 — 2026-11-30 — Fig 1 is drawn by code
+- **Owner's request:** Fig 1 is made here too, instead of by the team in a browser tool.
+- **Done:** `fig_design` in `phishbench/figures.py`. The counts come from `results/`; only the numbers of parents behind PE1 and PE2 (932 and 1,000, deviation 20) are constants, because they depend on private parent lists. An editable SVG copy is kept.
+- **Naming.** In the manuscript, D2 now means only the detector (linear SVM). The HarmJ0y corpus is called the in-source corpus. The repository documents keep their older name for it.
+
