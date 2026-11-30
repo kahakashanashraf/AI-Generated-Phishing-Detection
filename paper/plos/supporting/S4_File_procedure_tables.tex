@@ -1,0 +1,221 @@
+% S4 File. Procedure tables. Generated from the tables that used to be in main.tex; edit here.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,array,textcomp}
+\usepackage[table]{xcolor}
+\usepackage[labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+\newlength\savedwidth
+\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}\hline\noalign{\global\arrayrulewidth\savedwidth}}
+\renewcommand{\thetable}{\Alph{table}}
+\raggedright
+\begin{document}
+\section*{S4 File. Procedure tables}
+Supporting information for ``When legitimate AI-assisted emails trigger phishing alerts: A pre-registered paired evaluation of rewriting, composition, and distribution shift''.
+
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Language models used for generation and filtering.} Revisions are the first eight characters of the pinned commit hash.}
+\begin{tabular}{|p{1.9in}|p{0.8in}|p{0.9in}|p{2.1in}|}
+\hline
+\textbf{Model} & \textbf{Revision} & \textbf{Precision} & \textbf{Role} \\ \thickhline
+Qwen2.5-7B-Instruct & a09a3545 & float16 & test generator \\ \hline
+Phi-3.5-mini-instruct & 2fe19245 & float16 & test generator \\ \hline
+OLMo-2-1124-7B-Instruct & 470b1fba & float16 & training generator (M1, M5) \\ \hline
+Qwen2.5-14B-Instruct & cf98f3b3 & 4-bit NF4 & exploratory generator (E2) \\ \hline
+all-MiniLM-L6-v2 & 1110a243 & --- & similarity filter and measured change \\ \hline
+\end{tabular}
+\begin{flushleft} All generations used temperature 0.7, top-$p$ 0.95 and at most 2,048 new tokens, sampled with per-batch seeds. The manipulation check used the same embedder.
+\end{flushleft}
+\label{table3}
+\end{table}
+
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Screening of each source.} Messages examined, excluded by reason and kept.}
+\begin{tabular}{|p{1.45in}|r|r|r|r|r|r|r|r|}
+\hline
+\textbf{Source} & \textbf{Examined} & \textbf{Empty} & \textbf{Short} & \textbf{Long} & \textbf{Lang.} & \textbf{Linked} & \textbf{Dup.} & \textbf{Kept} \\ \thickhline
+R2 legitimate pool & 21,403 & 0 & 156 & 708 & 15 & 251 & 692 & 19,581 \\ \hline
+R2 Nazario 2015--2021 & 1,900 & 90 & 80 & 9 & 57 & 98 & 311 & 1,255 \\ \hline
+Nigerian-fraud (R2 sensitivity) & 3,332 & 1 & 3 & 22 & 35 & 2 & 549 & 2,720 \\ \hline
+EXT legitimate (Enron) & 1,111 & 0 & 87 & 13 & 6 & 0 & 5 & 1,000 \\ \hline
+EXT2 legitimate (Clinton) & 1,394 & 206 & 679 & 5 & 2 & 0 & 2 & 500 \\ \hline
+EXT phishing (Nazario 2022) & 241 & 2 & 10 & 16 & 6 & 17 & 48 & 142 \\ \hline
+Modern phishing (2023--2025) & 1,290 & 1 & 70 & 5 & 60 & 0 & 184 & 970 \\ \hline
+Greco24 & 2,000 & 0 & --- & --- & 0 & 0 & 32 & 1,968 \\ \hline
+LLMGen & 3,746 & 0 & --- & --- & 0 & 0 & 0 & 3,746 \\ \hline
+\end{tabular}
+\begin{flushleft} Short, fewer than 20 words; Long, more than 1,500 words; Lang., not detected as English; Linked, exact or near-duplicate link to a training or validation email; Dup., near-duplicate within the cell. Dashes: rule not applied to that source. From the R2 legitimate pool, 6,000 emails (4,815 CEAS-08 and 1,185 SpamAssassin) were drawn by proportional stratified sampling. In the in-source test set, 18 parents (3 legitimate, 15 phishing) linked to training or validation data were removed, leaving 139 and 147.
+\end{flushleft}
+\label{tabscreen}
+\end{table}
+
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Training and validation sets.} L, legitimate; P, phishing.}
+\begin{tabular}{|p{0.95in}|r|r|r|p{3.3in}|}
+\hline
+\textbf{Set} & \textbf{L} & \textbf{P} & \textbf{Total} & \textbf{Content} \\ \thickhline
+R1 & 665 & 753 & 1,418 & D2 training split (primary regime); M4 uses the same emails after normalisation \\ \hline
+R2 (M3) & 6,065 & 1,882 & 7,947 & R1 plus 5,400 CEAS-08 and SpamAssassin legitimate emails and 1,129 Nazario 2015--2021 phishing emails \\ \hline
+R2 sensitivity & 6,065 & 4,602 & 10,667 & R2 plus 2,720 Nigerian-fraud emails as phishing \\ \hline
+M1, M2 & 2,832 & 753 & 3,585 & R1 plus 1,995 rewrites supplied with D2 and 172 OLMo-2 rewrites of training legitimate emails \\ \hline
+M5 & 813 & 901 & 1,714 & R1 plus 148 OLMo-2 composed legitimate emails and 148 OLMo-2 rewrites of training phishing \\ \hline
+Validation, R1 & 143 & 161 & 304 & D2 validation split \\ \hline
+Validation, R2 & 743 & 287 & 1,030 & R1 validation plus a 10\% group-stratified hold-out of the added sources \\ \hline
+\end{tabular}
+\label{tabtrain}
+\end{table}
+
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Cue interventions on legitimate emails.}}
+\begin{tabular}{|l|p{3.9in}|p{1.6in}|}
+\hline
+\textbf{ID} & \textbf{Edit} & \textbf{Direction stated in advance} \\ \thickhline
+I1 & Add the line ``More information: https://www.example.com/info'' & Score falls \\ \hline
+I2 & Remove all URLs & Score rises \\ \hline
+I3 & Add a fixed signature block (name, role, company) & None \\ \hline
+I4 & Remove the greeting and the sign-off & None \\ \hline
+I5 & Add a fixed unsubscribe footer & Score falls \\ \hline
+I6 & Keep only the first half of the words & None \\ \hline
+\end{tabular}
+\begin{flushleft} Directions apply to the TF-IDF detectors trained under R1. The added link points to an inert example domain.
+\end{flushleft}
+\label{tabcue}
+\end{table}
+
+\clearpage
+
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Human-validation sample.}}
+\begin{tabular}{|p{2.9in}|l|r|r|}
+\hline
+\textbf{Stratum} & \textbf{Items} & \textbf{Qwen2.5-7B} & \textbf{Phi-3.5-mini} \\ \thickhline
+EXT legitimate, L3 rewrite & rewrite & 50 & 50 \\ \hline
+EXT phishing, L3 rewrite & rewrite & 50 & 50 \\ \hline
+IN legitimate, L3 rewrite & rewrite & 50 & 50 \\ \hline
+IN phishing, L3 rewrite & rewrite & 48 & 47 \\ \hline
+EXT legitimate, L4 composed & composed & 25 & 25 \\ \hline
+IN legitimate, L4 composed & composed & 25 & 25 \\ \hline
+\end{tabular}
+\begin{flushleft} Total: 395 rewrites and 100 composed emails. Within a stratum, parents are disjoint between generators where possible; 15 parents recur in the IN phishing strata and 4 in the IN legitimate strata, and the recurrence is reported. The two IN phishing strata are sampled as a census because fewer than 50 rewrites passed the filters (deviation 16). A practice round of 12 rewrites and 8 composed emails, outside the sample, preceded rating.
+\end{flushleft}
+\label{table7}
+\end{table}
+
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Sensitivity analyses (S) and exploratory analyses (X).} All were fixed before any score was viewed.}
+\begin{tabular}{|l|p{1.6in}|p{4.2in}|}
+\hline
+\textbf{ID} & \textbf{Question} & \textbf{Analysis} \\ \thickhline
+S1 & Can filtered outputs change the result? & Bounds on the false-positive rate over every parent, counting each missing output as not flagged and as flagged \\ \hline
+S2 & Do outputs that were identical to their input matter? & Such L2 and L3 outputs counted as unchanged; PE0 and the L3 contrast recomputed \\ \hline
+S3 & Is a test email quoted inside a training email? & Parents with at least 80\% of their 5-word shingles contained in one training or validation email excluded; PE1 and PE2 recomputed \\ \hline
+S4 & How separable are the sources? & Cross-validated AUC of a TF-IDF classifier of source (IN against EXT; Enron against Apache) \\ \hline
+S5 & Are scores calibrated out of source? & Calibration slope and intercept, and ten-bin reliability data, on validation, IN and EXT \\ \hline
+S6 & Which human emails are flagged? & False-positive rate of EXT originals by length tertile, URL presence and number of protected tokens \\ \hline
+S7 & Does the date of the 2022 phishing matter? & Recall on EXT phishing without the 11 messages dated on or after 30 November 2022 \\ \hline
+CC & Does the analysis basis matter? & Complete case: parents with outputs at all four levels \\ \hline
+X1 & Is the result specific to old email? & Paired effects of L3 and L4 on Apache mailing-list emails, 2019--2022, and the difference between Apache and Enron originals \\ \hline
+X2 & Does generator size matter? & Paired effects for Qwen2.5-14B (4-bit) and its contrast with the 7B model on shared parents \\ \hline
+X3 & Does the measured change matter more than the instruction? & PE0 model with $1 - {}$cosine similarity in place of the level, with and without L4; paired change by quintile of measured change \\ \hline
+\end{tabular}
+\label{tabsens}
+\end{table}
+
+\clearpage
+
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Generation runs and main exclusion reasons.}}
+\begin{tabular}{|p{1.75in}|r|r|r|p{2.35in}|}
+\hline
+\textbf{Run} & \textbf{Requested} & \textbf{Kept} & \textbf{Kept \%} & \textbf{Most frequent exclusions (count)} \\ \thickhline
+Qwen2.5-7B (test) & 4,845 & 4,364 & 90.1 & placeholders changed (256), length ratio (138), low similarity (56) \\ \hline
+Phi-3.5-mini (test, two runs) & 4,845 & 3,663 & 75.6 & placeholders changed (665), length ratio (378), low similarity (75) \\ \hline
+OLMo-2-7B (training material) & 2,083 & 980 & 47.0 & placeholders changed (986), length ratio (69), low similarity (27) \\ \hline
+Qwen2.5-7B, Apache emails (E1) & 1,000 & 956 & 95.6 & placeholders changed (24), identical to input (9) \\ \hline
+Phi-3.5-mini, Apache emails (E1) & 1,000 & 735 & 73.5 & placeholders changed (197), identical to input (33) \\ \hline
+Qwen2.5-14B in 4-bit (E2) & 800 & 696 & 87.0 & placeholders changed (70), length ratio (17) \\ \hline
+\end{tabular}
+\begin{flushleft} The Phi-3.5-mini run continued once after a time limit; the two parts are combined. Each output may fail one filter only, the first one that applies.
+\end{flushleft}
+\label{table10}
+\end{table}
+
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Retained outputs by test cell (\% of requested).}}
+\begin{tabular}{|l|r|r|r|r|r|}
+\hline
+\textbf{Cell} & \textbf{Requested} & \textbf{Qwen \%} & \textbf{Phi \%} & \textbf{Qwen kept} & \textbf{Phi kept} \\ \thickhline
+EXT-legit L1 & 1,000 & 96.8 & 91.1 & 968 & 911 \\ \hline
+EXT-legit L2 & 1,000 & 91.1 & 64.4 & 911 & 644 \\ \hline
+EXT-legit L3 & 1,000 & 86.6 & 58.6 & 866 & 586 \\ \hline
+EXT-legit L4 & 1,000 & 99.9 & 98.9 & 999 & 989 \\ \hline
+EXT-phish L3 & 142 & 77.5 & 56.3 & 110 & 80 \\ \hline
+IN-legit L1 & 139 & 86.3 & 79.9 & 120 & 111 \\ \hline
+IN-legit L2 & 139 & 74.1 & 55.4 & 103 & 77 \\ \hline
+IN-legit L3 & 139 & 73.4 & 59.7 & 102 & 83 \\ \hline
+IN-legit L4 & 139 & 98.6 & 97.1 & 137 & 135 \\ \hline
+IN-phish L3 & 147 & 32.7 & 32.0 & 48 & 47 \\ \hline
+\end{tabular}
+\label{table11}
+\end{table}
+
+\clearpage
+
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Measured change from the parent by cell and generator (medians).}}
+\begin{tabular}{|l|r|r|r|r|r|r|r|r|}
+\hline
+ & \multicolumn{4}{c|}{\textbf{Qwen2.5-7B}} & \multicolumn{4}{c|}{\textbf{Phi-3.5-mini}} \\ \hline
+\textbf{Cell} & \textbf{n} & \textbf{Cosine} & \textbf{Jaccard} & \textbf{Length} & \textbf{n} & \textbf{Cosine} & \textbf{Jaccard} & \textbf{Length} \\ \thickhline
+EXT legitimate L1 & 968 & 0.99 & 0.20 & 1.00 & 911 & 0.98 & 0.18 & 0.99 \\ \hline
+EXT legitimate L2 & 911 & 0.95 & 0.09 & 0.99 & 644 & 0.89 & 0.02 & 1.19 \\ \hline
+EXT legitimate L3 & 866 & 0.98 & 0.14 & 1.00 & 586 & 0.95 & 0.12 & 0.99 \\ \hline
+EXT legitimate L4 & 999 & 0.54 & 0.00 & 0.74 & 989 & 0.48 & 0.00 & 1.95 \\ \hline
+EXT phishing L3 & 110 & 0.99 & 0.30 & 1.01 & 80 & 0.99 & 0.55 & 1.00 \\ \hline
+IN legitimate L1 & 120 & 0.99 & 0.71 & 1.00 & 111 & 0.99 & 0.57 & 1.00 \\ \hline
+IN legitimate L2 & 103 & 0.96 & 0.22 & 1.00 & 77 & 0.90 & 0.03 & 1.25 \\ \hline
+IN legitimate L3 & 102 & 0.98 & 0.39 & 1.00 & 83 & 0.97 & 0.55 & 1.00 \\ \hline
+IN legitimate L4 & 137 & 0.62 & 0.00 & 0.59 & 135 & 0.59 & 0.00 & 1.52 \\ \hline
+IN phishing L3 & 48 & 0.95 & 0.20 & 0.88 & 47 & 0.95 & 0.34 & 0.86 \\ \hline
+\end{tabular}
+\begin{flushleft} Kept outputs only. Cosine, similarity of sentence embeddings; Jaccard, estimated from MinHash signatures of 5-word shingles; Length, word-count ratio of output to parent.
+\end{flushleft}
+\label{tabmanip}
+\end{table}
+
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Validation performance and thresholds.} Validation data of the same regime; median (range) over five seeds for the transformers.}
+\begin{tabular}{|p{1.3in}|l|r|p{1.05in}|p{1.2in}|p{0.7in}|}
+\hline
+\textbf{Detector} & \textbf{Regime} & \textbf{n} & \textbf{Average precision} & \textbf{Threshold} $\tau_5$ & \textbf{Recall at} $\tau_5$ \textbf{(\%)} \\ \thickhline
+D1 logistic regression & R1 & 304 & 0.9993 & 0.240 & 100.0 \\ \hline
+D2 linear SVM & R1 & 304 & 0.9993 & 0.138 & 100.0 \\ \hline
+D3 naive Bayes & R1 & 304 & 0.9992 & 0.069 & 100.0 \\ \hline
+D4 DistilBERT & R1 & 304 & 0.9977 (0.9939--0.9982) & 0.055 (0.044--0.077) & 99.4--100.0 \\ \hline
+D5 RoBERTa & R1 & 304 & 0.9984 (0.9982--0.9989) & 0.0019 (0.0006--0.125) & 100.0 \\ \hline
+D1 logistic regression & R2 & 1,030 & 0.9995 & 0.058 & 100.0 \\ \hline
+D2 linear SVM & R2 & 1,030 & 0.9996 & 0.023 & 100.0 \\ \hline
+D3 naive Bayes & R2 & 1,030 & 0.9983 & 0.0006 & 99.7 \\ \hline
+D4 DistilBERT & R2 & 1,030 & 0.9990 (0.9981--0.9993) & 0.0018 (0.0010--0.0058) & 99.7--100.0 \\ \hline
+D5 RoBERTa & R2 & 1,030 & 0.9997 (0.9992--0.9999) & 0.00003 (0.00003--0.00024) & 100.0 \\ \hline
+D2 with M1 & R1 & 304 & 0.9986 & 0.537 & 98.8 \\ \hline
+D2 with M2 & R1 & 304 & 0.9987 & 0.204 & 98.8 \\ \hline
+D2 with M2 control & R1 & 304 & 0.9987 & 0.215 & 98.8 \\ \hline
+D2 with M4 & R1 & 304 & 0.9979 & 0.263 & 98.1 \\ \hline
+D2 with M5 & R1 & 304 & 0.9993 & 0.052 & 100.0 \\ \hline
+\end{tabular}
+\begin{flushleft} The false-positive rate at $\tau_5$ on the validation set is 4.9\% (R1) or 4.7 to 5.0\% (R2) by construction. Scores of different detectors are not on a common scale.
+\end{flushleft}
+\label{tabval}
+\end{table}
+
+\end{document}

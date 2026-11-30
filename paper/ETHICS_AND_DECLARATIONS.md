@@ -64,9 +64,12 @@ In the human validation (§3.5), the raters are Dipra Das and Johora Bibi Juhi. 
 > The authors have declared that no competing interests exist.
 
 ## Use of AI tools
-> Large language models are objects of study in this work. Qwen2.5-7B-Instruct, Phi-3.5-mini-instruct and OLMo-2-7B-Instruct generated the AI-assisted email variants, and Qwen2.5-14B-Instruct (4-bit) generated those of an exploratory scale comparison. Granite-3.1-8B-Instruct served as a zero-shot detector. All model revisions, prompts, decoding settings and seeds are pinned and released.
->
-> [The authors used an AI coding assistant (Claude, Anthropic) to help write and test the analysis code and documentation. The authors designed the study, pre-registered it, checked every result, and take full responsibility for the content.]
+
+PLOS requires disclosure of the tool names, how they were used (including for analysis code and for drafting text), and how
+their output was validated; figure-related use is disclosed in the figure legend (policy page checked 2026-11-30). The
+statement is in the Methods section *Use of AI tools* of `paper/plos/main.tex`. It covers code, pipeline automation, reference
+search and checking, drafting and revising the text, plotting code and the draft of Fig 1. **The authors must read it, correct
+it where needed, and add their own checks before submission.**
 
 ## Data availability
 See `paper/DATA_AVAILABILITY_STATEMENT.md` (final draft) and `paper/DATASET_LICENSES.md`.
