@@ -75,10 +75,11 @@
     "finished": "2026-11-29T20:31:26.490939+00:00"
   },
   "05-transformers-b": {
-    "state": "running",
+    "state": "done",
     "note": "released 2026-11-30 04:55Z: shard a took 1.6 h, about 8.4 GPU h remain this week; shard b (20 models) fits with margin (D041)",
     "pushed": "2026-11-30T04:57:24.665375+00:00",
-    "commit": "10ee8920137c3ade5144cbeba35b89e52bd9eeb7"
+    "commit": "10ee8920137c3ade5144cbeba35b89e52bd9eeb7",
+    "finished": "2026-11-30T07:03:17.540323+00:00"
   },
   "08": {
     "state": "pending"
