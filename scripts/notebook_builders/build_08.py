@@ -365,10 +365,16 @@ IMAGE_DIGESTS = sorted({v.split("@")[-1] for v in IMAGES.values()})
 af.to_csv(SAFE / "audit_result_files.csv", index=False, lineterminator="\\n")
 
 def builder_for(step):
-    for pre, b in (("03-", "build_03.py"), ("04-", "build_04.py"), ("05-", "build_05.py")):
+    if step.startswith("03-"):     # the same arguments as scripts/pipeline.py: extension and continuation modes
+        rest = step[len("03-"):]
+        for mode in ("ext3", "e2"):
+            if rest.startswith(mode + "-"):
+                return "build_03.py", [rest[len(mode) + 1:], mode]
+        return "build_03.py", [rest[:-len("-cont")], "cont"] if rest.endswith("-cont") else [rest]
+    for pre, b in (("04-", "build_04.py"), ("05-", "build_05.py")):
         if step.startswith(pre):
             return b, [step[len(pre):]]
-    return {"01": ("build_01.py", []), "02": ("build_02.py", []), "06": ("build_06.py", []), "07": ("build_07.py", [])}.get(step, (None, []))
+    return {"01": ("build_01.py", []), "01b-ext3": ("build_01b.py", []), "02": ("build_02.py", []), "06": ("build_06.py", []), "07": ("build_07.py", [])}.get(step, (None, []))
 AUDIT_NB = []
 for kdir in sorted(p for p in (REPO / "kaggle_kernels").iterdir() if p.is_dir()):
     meta = json.loads((kdir / "kernel-metadata.json").read_text(encoding="utf-8"))
