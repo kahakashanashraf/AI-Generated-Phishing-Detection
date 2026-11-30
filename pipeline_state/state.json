@@ -137,8 +137,9 @@
     "finished": "2026-11-29T13:54:00.292513+00:00"
   },
   "05-format": {
-    "state": "running",
+    "state": "done",
     "pushed": "2026-11-30T06:20:11.374462+00:00",
-    "commit": "2c61a5dbedb12d2d7f2d0e47f111d1ac9785d5f7"
+    "commit": "2c61a5dbedb12d2d7f2d0e47f111d1ac9785d5f7",
+    "finished": "2026-11-30T08:18:30.358477+00:00"
   }
 }
