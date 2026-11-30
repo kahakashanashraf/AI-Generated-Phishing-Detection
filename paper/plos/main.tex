@@ -277,7 +277,57 @@ EXT3-legit-L0 & Apache lists, 2019--2022 & newer legitimate (exploratory) & 500 
 \subsection*{Graded AI assistance}
 Each external (1,000) and in-source legitimate email (L0) was transformed at four levels: L1, proofreading (spelling and grammar only); L2, polishing (clarity and professional tone without changing content); L3, a full rewrite; and L4, a new email composed from scratch with the same subject. Phishing emails were transformed only at L3, so no new phishing content was written. Two openly licensed, test-only generators produced the variants: Qwen2.5-7B-Instruct~\cite{qwen2024qwen25} and Phi-3.5-mini-instruct~\cite{abdin2024phi3}. A third model, OLMo-2-7B-Instruct~\cite{olmo2024olmo2}, generated training material for mitigations from training parents only. In two exploratory extensions, the newer Apache emails were transformed at L3 and L4 by both test generators, and Qwen2.5-14B-Instruct in 4-bit transformed 400 of the Enron parents at the same two levels. Prompts were frozen in the pre-registration; decoding used temperature 0.7, top-$p$ 0.95 and at most 2,048 new tokens, with per-batch seeds and pinned model revisions.
 
-Outputs were kept only if they passed fixed quality filters: protected placeholders (links, addresses, numbers) unchanged; length and length ratio within bounds; for L1--L3, cosine similarity to the parent of at least 0.70 under a sentence embedder~\cite{reimers2019sbert,wang2020minilm}; English; not a refusal, not identical to the input and parseable. Exclusions were counted per cell and generator. A manipulation check measured, for every kept output, how far it moved from its parent (MinHash Jaccard of 5-word shingles, cosine similarity and word-count ratio).
+Table~\ref{table2} gives the instruction for each level and Table~\ref{table3} the models. Outputs were kept only if they passed the fixed quality filters of Table~\ref{table4}; an unchanged proofread (L1) is a valid output and was kept, whereas an unchanged polish or rewrite (L2, L3) was excluded. Exclusions were counted per cell and generator. A manipulation check measured, for every kept output, how far it moved from its parent (MinHash Jaccard of 5-word shingles, cosine similarity and word-count ratio).
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Levels of AI assistance.} Exact prompts are in \nameref{S6_File}.}
+\begin{tabular}{|p{0.5in}|p{3.9in}|p{1.6in}|}
+\hline
+\textbf{Level} & \textbf{Instruction (summary)} & \textbf{Applied to} \\ \thickhline
+L0 & Human original & All cells \\ \hline
+L1 & Proofread: correct spelling, grammar and punctuation only; keep the wording & EXT and IN legitimate \\ \hline
+L2 & Polish: make clear, fluent and professional; keep content, intent, facts, names, numbers and structure & EXT and IN legitimate \\ \hline
+L3 & Rewrite in the model's own words; keep sender intent, requests, facts, names and numbers; add or remove no links, attachments, requests or deadlines & EXT and IN legitimate; EXT and IN phishing; EXT3 and E2 (legitimate) \\ \hline
+L4 & Compose a new legitimate email of 80--250 words from the subject line alone & EXT and IN legitimate; EXT3 and E2 (legitimate) \\ \hline
+\end{tabular}
+\label{table2}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Language models used for generation and filtering.} Revisions are the first eight characters of the pinned commit hash.}
+\begin{tabular}{|p{1.9in}|p{0.8in}|p{0.9in}|p{2.1in}|}
+\hline
+\textbf{Model} & \textbf{Revision} & \textbf{Precision} & \textbf{Role} \\ \thickhline
+Qwen2.5-7B-Instruct & a09a3545 & float16 & test generator \\ \hline
+Phi-3.5-mini-instruct & 2fe19245 & float16 & test generator \\ \hline
+OLMo-2-1124-7B-Instruct & 470b1fba & float16 & training generator (M1, M5) \\ \hline
+Qwen2.5-14B-Instruct & cf98f3b3 & 4-bit NF4 & exploratory generator (E2) \\ \hline
+all-MiniLM-L6-v2 & 1110a243 & --- & similarity filter and measured change \\ \hline
+\end{tabular}
+\begin{flushleft} All generations used temperature 0.7, top-$p$ 0.95 and at most 2,048 new tokens, sampled with per-batch seeds. The manipulation check used the same embedder.
+\end{flushleft}
+\label{table3}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Fixed quality filters.} An output failing any filter was excluded and counted.}
+\begin{tabular}{|p{1.3in}|p{3.6in}|p{1.1in}|}
+\hline
+\textbf{Filter} & \textbf{Rule} & \textbf{Levels} \\ \thickhline
+Refusal & Output matches a refusal pattern & L1--L4 \\ \hline
+Parseable & A subject line followed by a body is returned & L1--L4 \\ \hline
+Placeholders & Every protected token (links, addresses, telephone numbers) is preserved exactly & L1--L3 \\ \hline
+Length ratio & Word count between 0.5 and 2.0 times the parent's & L1--L3 \\ \hline
+Length & 40 to 400 words & L4 \\ \hline
+Identical & Output differs from the input after placeholder restoration & L2, L3 \\ \hline
+Similarity & Cosine similarity to the parent at least 0.70 & L1--L3 \\ \hline
+Language & Detected language is English & L1--L4 \\ \hline
+\end{tabular}
+\label{table4}
+\end{table}
 
 \subsection*{Decontamination}
 Texts were normalised and linked when their hashes matched or when their estimated Jaccard similarity on 5-word shingles was at least 0.80. Each test group (a parent with all its versions, plus D2 lineage) linked to any training or validation email in any training regime was removed from the test cells, and only one member of each near-duplicate group was kept within a cell. As a sensitivity analysis, test parents whose shingles were at least 80\% contained in a single training or validation email were flagged and excluded.
@@ -285,16 +335,106 @@ Texts were normalised and linked when their hashes matched or when their estimat
 \subsection*{Detectors, training regimes and thresholds}
 Six detectors were fixed in advance: D1, TF-IDF logistic regression; D2, TF-IDF linear support vector machine with sigmoid calibration; D3, TF-IDF complement naive Bayes; D4, DistilBERT~\cite{sanh2019distilbert}; D5, RoBERTa-base~\cite{liu2019roberta}; and D6, a zero-shot LLM judge (Granite-3.1-8B-Instruct~\cite{granite31}, a model family different from every generator). D2 and D5 are primary. D4 and D5 were trained with five seeds and are analysed as the mean probability across seeds. The input was always the subject followed by the body; no header, sender or URL-reputation feature was used. Under the primary regime (R1) detectors were trained on the frozen D2 split (1,418 training and 304 validation emails); under R2 they were trained on R1 plus additional legitimate and pre-2022 phishing sources, with Enron excluded. The decision threshold $\tau_5$ is the smallest threshold whose false-positive rate on the regime's own validation set is at most 5\%; $\tau_1$ (at most 1\%) is secondary. No threshold or model was tuned on test data.
 
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Detectors, fixed in advance.} D2 and D5 are primary. The same text (subject followed by body) is the only input of every detector.}
+\begin{tabular}{|l|p{2.0in}|p{3.1in}|}
+\hline
+\textbf{ID} & \textbf{Model} & \textbf{Setting} \\ \thickhline
+D1 & TF-IDF logistic regression & word 1--2-grams, up to 120,000 features, minimum document frequency 2, maximum document frequency 0.98, sublinear term frequency; $C \in \{0.1, 1, 10\}$ by train-only grouped 5-fold CV (average precision) \\ \hline
+D2 & TF-IDF linear SVM & same features; squared-hinge loss; sigmoid (Platt) calibration with 3 folds; balanced class weights \\ \hline
+D3 & TF-IDF complement naive Bayes & same features; $\alpha \in \{0.1, 0.5, 1\}$ by inner CV \\ \hline
+D4 & DistilBERT-base-uncased & 5 seeds; ensemble mean probability \\ \hline
+D5 & RoBERTa-base & 256 tokens (128 head + 128 tail); learning rate $2\times10^{-5}$; batch 16; up to 4 epochs, early stopping on validation average precision; weight decay 0.01; 6\% warm-up; 5 seeds, ensemble mean probability \\ \hline
+D6 & Granite-3.1-8B-Instruct & zero-shot; the score is the sigmoid of the difference between the log-sum-exp first-token logits of ``phishing'' and of ``legitimate'' (all casing and leading-space variants) \\ \hline
+\end{tabular}
+\begin{flushleft} Seeds 2026 to 2030. The primary regime (R1) trains on the frozen D2 split: 1,418 training emails (665 legitimate, 753 phishing) and 304 validation emails (143 legitimate, 161 phishing). The pooled regime (R2) adds 6,529 training emails (5,400 legitimate, 1,129 phishing) from other sources and 726 validation emails, with Enron and the 2022--2025 Nazario archives excluded. Thresholds use the validation set of the same regime only.
+\end{flushleft}
+\label{table5}
+\end{table}
+
 \subsection*{Mitigations}
-Six mitigations were compared with the unmodified detector (M0): benign rewrite augmentation (M1), paired logit consistency between an email and its rewrite (M2), multi-source training (M3), normalisation of URLs, addresses, numbers and dates (M4), balanced exposure to AI-written legitimate and phishing text (M5) and a label-free alert-budget threshold (M6). A mitigation counts as successful for a detector only if, at $\tau_5$, (a) the false-alarm rate on AI-written legitimate email falls by at least 10 percentage points with a 95\% confidence interval below zero; (b) recall on human, AI-rewritten and modern phishing is non-inferior within $-2$ points; and (c) the false-alarm rate on in-source legitimate email rises by at most 2 points. When the baseline false-alarm rate is below 10\%, criterion (a) is reported as not attainable.
+Six mitigations (Table~\ref{table6}) were compared with the unmodified detector (M0). A mitigation counts as successful for a detector only if, at $\tau_5$, (a) the false-alarm rate on AI-written legitimate email falls by at least 10 percentage points with a 95\% confidence interval below zero; (b) recall on human, AI-rewritten and modern phishing is non-inferior within $-2$ points; and (c) the false-alarm rate on in-source legitimate email rises by at most 2 points. When the baseline false-alarm rate is below 10\%, criterion (a) is reported as not attainable.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Mitigations and their success criterion.} A mitigation passes for a detector only if criteria (a), (b) and (c) all hold.}
+\begin{tabular}{|l|p{2.6in}|p{2.6in}|}
+\hline
+\textbf{ID} & \textbf{Mitigation} & \textbf{Notes} \\ \thickhline
+M1 & Benign rewrite augmentation & Rewrites of training legitimate emails (from OLMo-2 and the D2 dataset) are added; every parent has equal total weight \\ \hline
+M2 & Paired consistency & Predictions on an email and its rewrite are penalised when they differ ($\lambda = 0.2$) \\ \hline
+M3 & Multi-source training & Regime R2 \\ \hline
+M4 & Artefact normalisation & URLs, addresses, numbers and dates masked at training and test time; quoted replies and footers removed \\ \hline
+M5 & Balanced AI exposure & Equal numbers of AI-written legitimate and AI-rewritten phishing emails from OLMo-2, so that AI style does not predict the label \\ \hline
+M6 & Label-free alert budget & Threshold set to flag 10\% of an unlabelled pool mixed at 5\% phishing prevalence \\ \hline
+\end{tabular}
+\begin{flushleft} Criterion: (a) false-alarm rate on AI-written legitimate email falls by at least 10 percentage points with a 95\% CI below 0 and Holm-adjusted $p<0.05$; (b) recall non-inferior within $-2$ points on locked and on modern phishing; (c) in-source false-alarm rate rises by at most 2 points. Criterion (a) is reported as not attainable when the baseline rate is below 10\%.
+\end{flushleft}
+\label{table6}
+\end{table}
 
 \subsection*{Human validation}
 Two authors rated, independently and blind to generator, level and source, a stratified sample of 395 rewrites (generator $\times$ source $\times$ label, 50 per stratum, or all kept rewrites where fewer existed) and 100 composed emails. For rewrites they judged whether the intent was preserved, whether a security-relevant element was added or removed, and which label the rewrite deserves; for composed emails, whether it is a plausible legitimate email. Disagreements were adjudicated by a third author. Agreement is reported as Cohen's $\kappa$~\cite{cohen1960kappa} with a bootstrap confidence interval, Gwet's AC1~\cite{gwet2008ac1} and raw agreement; rates carry Wilson intervals~\cite{wilson1927}. A generator's rewrite results are primary only if at least 90\% of its rated rewrites keep their label; otherwise they are reported as sensitivity analyses.
 
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Human-validation sample.}}
+\begin{tabular}{|p{2.9in}|l|r|r|}
+\hline
+\textbf{Stratum} & \textbf{Items} & \textbf{Qwen2.5-7B} & \textbf{Phi-3.5-mini} \\ \thickhline
+EXT legitimate, L3 rewrite & rewrite & 50 & 50 \\ \hline
+EXT phishing, L3 rewrite & rewrite & 50 & 50 \\ \hline
+IN legitimate, L3 rewrite & rewrite & 50 & 50 \\ \hline
+IN phishing, L3 rewrite & rewrite & 48 & 47 \\ \hline
+EXT legitimate, L4 composed & composed & 25 & 25 \\ \hline
+IN legitimate, L4 composed & composed & 25 & 25 \\ \hline
+\end{tabular}
+\begin{flushleft} Total: 395 rewrites and 100 composed emails. Within a stratum, parents are disjoint between generators where possible; in the IN phishing stratum, 15 parents recur and the recurrence is reported. The two IN phishing strata are sampled as a census because fewer than 50 rewrites passed the filters (deviation 16). A practice round of 12 rewrites and 8 composed emails, outside the sample, preceded rating.
+\end{flushleft}
+\label{table7}
+\end{table}
+
 \subsection*{Statistical analysis}
 The unit of analysis is the parent email, and every inference is paired within parent. The primary analysis uses every kept output paired with its own original; parents with outputs at all four levels form a complete-case sensitivity analysis. \emph{PE0} tests whether false alarms change monotonically with the level of assistance, using generalised estimating equations~\cite{liang1986gee} (logistic, exchangeable working correlation, clustered by parent) with the level as an ordinal score and the generator as a covariate; a categorical-level model is reported alongside. \emph{PE1} tests whether rewriting leaves false alarms unchanged within an equivalence margin of $\pm$3 percentage points (two one-sided tests~\cite{schuirmann1987tost}; equivalence if the 90\% cluster-bootstrap interval lies inside the margin). At a 5\% baseline, 3 points correspond to 300 additional false alerts per 10,000 legitimate emails. \emph{PE2} tests whether composed emails change false alarms, and \emph{PE3} applies the mitigation criterion. Paired binary outcomes were compared with McNemar's test~\cite{mcnemar1947}; because pooling generators repeats each parent, pooled comparisons use the parent-clustered version~\cite{durkalski2003clustered}. Confidence intervals come from 10,000 bootstrap resamples of parents (seed 2026). The Holm procedure controls multiplicity within each primary family. The claim attached to each outcome pattern was fixed in advance: for example, equivalence of rewrites with no detectable composition effect is reported as consistent with source shift, without asserting that source shift is the sole cause, and every effect is conditional on quality-filtered AI outputs.
 
-Secondary analyses report false-positive rate and recall at both thresholds, AUROC, AUPRC, Brier score, calibration error, risk--coverage, alerts per 10,000 emails and precision at 1\% and 5\% prevalence; the source effect (H2), cue interventions (H4) and the multi-source regime (H6). Exploratory analyses, never used for claims and not adjusted for multiplicity, cover newer legitimate email (Apache mailing lists, 2019--2022), a larger generator (Qwen2.5-14B in 4-bit) and false alarms as a function of the measured textual change. Sensitivity analyses bound the effect of filtered outputs (counting each missing output as flagged or not flagged), count outputs identical to their input as unchanged, exclude contained test parents, measure how separable the sources are and report calibration. Design-stage precision, computed from the retained sample sizes before any scoring, is given in \nameref{S3_File}.
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Endpoints, pre-registered tests and families.}}
+\begin{tabular}{|p{0.55in}|p{1.7in}|p{2.3in}|p{1.3in}|}
+\hline
+\textbf{ID} & \textbf{Estimand} & \textbf{Test} & \textbf{Family} \\ \thickhline
+PE0 & False-positive rate at L0 to L4, paired within parent & GEE logistic regression on the ordinal level, clustered by parent, plus parent-clustered McNemar of each level against L0 and a categorical-level GEE (secondary) & Primary; Holm (D2, D5) \\ \hline
+PE1 & False-positive rate of L3 minus L0, external legitimate & Two one-sided tests at $\pm$3 points on the cluster bootstrap & Primary; Holm (D2, D5) \\ \hline
+PE2 & False-positive rate of L4 minus L0, external legitimate & Parent-clustered McNemar, 95\% CI & Primary; Holm (D2, D5) \\ \hline
+PE3 & Mitigation criteria (a) to (c), pooled AI-written legitimate email and phishing recall & Cluster bootstrap with one-sided bounds, McNemar clustered by parent & Primary; Holm (12 tests) \\ \hline
+H2 & External minus in-source false-positive rate & Descriptive 95\% CI & Secondary \\ \hline
+H4 & Mean change in score after each of six edits (cue interventions) & Paired bootstrap CI & Secondary \\ \hline
+H6, H1-IN & PE1 and PE2 under R2; PE1 in-source & As PE1 and PE2 & Secondary \\ \hline
+\end{tabular}
+\label{table8}
+\end{table}
+
+Design-stage precision, computed from the retained sample sizes without using any detector score, is summarised in Table~\ref{table9}. Each row gives the standard error of a paired difference in false-positive rate, the 90\% confidence-interval half-width and the probability that the two one-sided tests conclude equivalence at $\pm$3 points when the true difference is zero, for two discordance rates and for a design effect of 1 (independent pairs) or 2 (generators sharing parents).
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Design-stage precision of the paired endpoints.}}
+\begin{tabular}{|p{1.5in}|r|r|r|r|r|r|}
+\hline
+\textbf{Analysis} & \textbf{Pairs} & \textbf{Parents} & \textbf{Disc.} & \textbf{DE} & \textbf{Half-width} & \textbf{Power} \\ \thickhline
+PE1 (both generators) & 1,452 & 932 & 1\% & 2 & 0.61 & 1.00 \\ \hline
+PE1 (both generators) & 1,452 & 932 & 10\% & 1 & 1.37 & 0.95 \\ \hline
+PE1 (both generators) & 1,452 & 932 & 10\% & 2 & 1.93 & 0.64 \\ \hline
+PE1 (Phi-3.5-mini only) & 586 & 586 & 10\% & 1 & 2.15 & 0.49 \\ \hline
+PE2 (both generators) & 1,988 & 1,000 & 10\% & 2 & 1.65 & 0.82 \\ \hline
+\end{tabular}
+\begin{flushleft} Disc., discordance: the share of parents whose decision differs between the original and the AI version (Study~1 observed at most 1\%). DE, design effect: 2 when generators share parents. Half-width, 90\% confidence interval in percentage points. Power, probability that equivalence within $\pm$3 points is shown when the true difference is zero. Full table in \nameref{S3_File}.
+\end{flushleft}
+\label{table9}
+\end{table}
+
+Secondary analyses report false-positive rate and recall at both thresholds, AUROC, AUPRC, Brier score, calibration error, risk--coverage, alerts per 10,000 emails and precision at 1\% and 5\% prevalence; the source effect (H2), cue interventions (H4) and the multi-source regime (H6). Exploratory analyses, never used for claims and not adjusted for multiplicity, cover newer legitimate email (Apache mailing lists, 2019--2022), a larger generator (Qwen2.5-14B in 4-bit) and false alarms as a function of the measured textual change. Sensitivity analyses bound the effect of filtered outputs (counting each missing output as flagged or not flagged), count outputs identical to their input as unchanged, exclude contained test parents, measure how separable the sources are and report calibration.
 
 \subsection*{Computing environment and reproducibility}
 All notebooks ran on Kaggle in one pinned container image with two NVIDIA T4 GPUs (Python 3.13.16, PyTorch 2.11.0, Transformers 5.20.2, scikit-learn 1.6.1). A dependency-aware pipeline built each notebook from a pinned code commit, ran it, verified its gates and committed only text-free outputs. The final notebook rebuilds every notebook at its pinned commit and audits file hashes and the container digest. Reporting follows the REFORMS checklist~\cite{kapoor2024reforms} (\nameref{S2_File}).
@@ -305,10 +445,54 @@ The study did not involve human participants other than the authors, who rated g
 \section*{Results}
 \pending{all numbers come from notebooks 04-score, 07 and 08; figures are uploaded separately and their captions placed after first citation, tables pasted from results/08\_paper}
 
-\subsection*{Rewrite quality and human validation}
-\pending{generated cells and exclusions (Table 2; S\_T\_attrition\_by\_cell); measured change per level (Fig 5); label preservation, intent and security-element rates by generator, source and label with Wilson intervals (Table 3); agreement ($\kappa$, AC1, raw; S\_T\_agreement); the §3.5 decision for each generator}
+\subsection*{Text generation, attrition and measured change}
+All generation runs completed. Table~\ref{table10} summarises them and Table~\ref{table11} shows the kept rate of each test cell. Attrition differed sharply between models and levels. Qwen2.5-7B kept 90\% of its outputs, whereas Phi-3.5-mini kept 76\%; the protected-placeholder rule was the largest source of exclusions for Phi-3.5-mini (665 outputs), OLMo-2-7B (986) and Qwen2.5-7B (256). The smallest retained sample was that of the phishing rewrites from the D2 test set, 48 of 147 for Qwen2.5-7B and 47 of 147 for Phi-3.5-mini; both were taken as a census for the human validation. OLMo-2-7B retained 20\% of the training phishing rewrites, so its material is used for mitigations only. For the external legitimate emails, Qwen2.5-7B kept 866 of 1,000 rewrites and Phi-3.5-mini 586. Among the exploratory extensions, the Apache-email cells kept 92\% (Qwen2.5-7B, L3) and 51\% (Phi-3.5-mini, L3) of their rewrites, and the larger Qwen2.5-14B-Instruct in 4-bit kept 75\% of its L3 outputs.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Generation runs and main exclusion reasons.}}
+\begin{tabular}{|p{1.75in}|r|r|r|p{2.35in}|}
+\hline
+\textbf{Run} & \textbf{Requested} & \textbf{Kept} & \textbf{Kept \%} & \textbf{Most frequent exclusions (count)} \\ \thickhline
+Qwen2.5-7B (test) & 4,845 & 4,364 & 90.1 & placeholders changed (256), length ratio (138), low similarity (56) \\ \hline
+Phi-3.5-mini (test, two runs) & 4,845 & 3,663 & 75.6 & placeholders changed (665), length ratio (378), low similarity (75) \\ \hline
+OLMo-2-7B (training material) & 2,083 & 980 & 47.0 & placeholders changed (986), length ratio (69), low similarity (27) \\ \hline
+Qwen2.5-7B, Apache emails (E1) & 1,000 & 956 & 95.6 & placeholders changed (24), identical to input (9) \\ \hline
+Phi-3.5-mini, Apache emails (E1) & 1,000 & 735 & 73.5 & placeholders changed (197), identical to input (33) \\ \hline
+Qwen2.5-14B in 4-bit (E2) & 800 & 696 & 87.0 & placeholders changed (70), length ratio (17) \\ \hline
+\end{tabular}
+\begin{flushleft} The Phi-3.5-mini run continued once after a time limit; the two parts are combined. Each output may fail one filter only, the first one that applies.
+\end{flushleft}
+\label{table10}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Retained outputs by test cell (\% of requested).}}
+\begin{tabular}{|l|r|r|r|r|r|}
+\hline
+\textbf{Cell} & \textbf{Requested} & \textbf{Qwen \%} & \textbf{Phi \%} & \textbf{Qwen kept} & \textbf{Phi kept} \\ \thickhline
+EXT-legit L1 & 1,000 & 96.8 & 91.1 & 968 & 911 \\ \hline
+EXT-legit L2 & 1,000 & 91.1 & 64.4 & 911 & 644 \\ \hline
+EXT-legit L3 & 1,000 & 86.6 & 58.6 & 866 & 586 \\ \hline
+EXT-legit L4 & 1,000 & 99.9 & 98.9 & 999 & 989 \\ \hline
+EXT-phish L3 & 142 & 77.5 & 56.3 & 110 & 80 \\ \hline
+IN-legit L1 & 139 & 86.3 & 79.9 & 120 & 111 \\ \hline
+IN-legit L2 & 139 & 74.1 & 55.4 & 103 & 77 \\ \hline
+IN-legit L3 & 139 & 73.4 & 59.7 & 102 & 83 \\ \hline
+IN-legit L4 & 139 & 98.6 & 97.1 & 137 & 135 \\ \hline
+IN-phish L3 & 147 & 32.7 & 32.0 & 48 & 47 \\ \hline
+\end{tabular}
+\label{table11}
+\end{table}
+
+The manipulation check compared every kept output with its parent. For external legitimate email the median cosine similarity to the parent was highest for proofreading (0.99 for Qwen2.5-7B, 0.98 for Phi-3.5-mini) and lowest for composed emails (0.54 and 0.48), as intended. Polishing changed the text more than rewriting in both models (0.95 and 0.89 for L2, against 0.98 and 0.95 for L3), so the instructed level is not an ordinal measure of how much an email was changed. One likely contributor is the similarity filter, which removes the most-changed rewrites. \pending{full table with Jaccard and length ratios, and Fig~\ref{fig5}, from notebook 08}
+
+\subsection*{Human validation}
+\pending{label preservation, intent and security-element rates by generator, source and label with Wilson intervals (Table 3 of notebook 08, S\_T\_agreement); agreement; the decision for each generator}
 
 \subsection*{Primary endpoints (PE0--PE2)}
+\pending{the text below is completed with the results of notebooks 07 and 08; table and figure numbers will follow the final order}
 \pending{dose--response FPR L0--L4 with the ordinal trend and the categorical GEE (Table 5, Fig 2); PE1 rewriting equivalence and PE2 composition effect for D2 and D5, on available pairs, with clustered McNemar, TOST at $\pm$3 pp, Holm-adjusted p-values, $\pm$1 and $\pm$2 pp sensitivity and extra alerts per 10,000 legitimate emails (Table 4, Fig 3); generator-specific results (S\_T\_pe\_per\_generator); the pre-registered claim for each detector (Table 7)}
 
 \begin{figure}[!h]
@@ -338,13 +522,13 @@ The study did not involve human participants other than the authors, who rated g
 \pending{source effect H2 (S\_T\_h2\_source); cue interventions H4 and failure decomposition H4b (Fig 6, S\_T\_h4, S\_T\_h4b); in-source replication H1-IN (S\_T\_h1\_in); multi-source regime H6; FPR, recall, AUROC, AUPRC, Brier, ECE, risk--coverage, alerts and precision per cell}
 
 \begin{figure}[!h]
-\caption{\textbf{Cue interventions.} Mean change in detector score after each pre-specified edit to legitimate emails. \pending{numbers from 08 Fig6}}
-\label{fig6}
+\caption{\textbf{Measured change by level of assistance.} Median similarity of each generated cell to its parent; the instructed level is not an ordinal measure of change (deviation 18). \pending{numbers from 08 Fig5}}
+\label{fig5}
 \end{figure}
 
 \begin{figure}[!h]
-\caption{\textbf{Measured change by level of assistance.} Median similarity of each generated cell to its parent; the instructed level is not an ordinal measure of change (deviation 18). \pending{numbers from 08 Fig5}}
-\label{fig5}
+\caption{\textbf{Cue interventions.} Mean change in detector score after each pre-specified edit to legitimate emails. \pending{numbers from 08 Fig6}}
+\label{fig6}
 \end{figure}
 
 \subsection*{Exploratory analyses}
@@ -390,6 +574,10 @@ The generators are small, openly licensed models (3.8 to 14 billion parameters);
 \paragraph*{S4 File.}
 \label{S4_File}
 \textbf{Supplementary tables and figures.} Detector registry, attrition by cell, agreement, source effect, mechanism, exploratory extensions, sensitivity analyses and calibration reliability (from notebook 08).
+
+\paragraph*{S6 File.}
+\label{S6_File}
+\textbf{Prompts and decoding.} The frozen prompt for each level of AI assistance, verbatim, and the decoding settings.
 
 \paragraph*{S5 File.}
 \label{S5_File}
