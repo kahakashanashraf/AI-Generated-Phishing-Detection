@@ -396,4 +396,8 @@ None of these may be scored before N20.
 - **Given by the owner:** Kahakashan Ashraf is affiliated with the Department of Computer Science and Engineering, Chittagong University of Engineering and Technology (CUET), Chattogram 4349, Bangladesh, and holds the CRediT role **Supervision**.
 - **Manuscript affiliations:** 1 = 4ELITE (to be confirmed for three authors), 2 = CUET, 3 = MMU (the corresponding author).
 - **Privacy.** The author's personal contact email is not stored in the repository. Only the corresponding author's email appears in the manuscript.
+## D041 — 2026-11-30 — 05-transformers shard b released early
+- **Shard a** completed in 5,697 s (1.6 h), all gates PASS, well under the estimate. The scores are sealed.
+- **Shard b** (D5 under M1, M2, M4 and M5, 20 models) is released now. At shard a's speed it needs about 2–3 h, against about 8.4 GPU hours left this week.
+- **06 still waits** for the reset or a quota check: it has no time guard and no reliable runtime estimate.
 
