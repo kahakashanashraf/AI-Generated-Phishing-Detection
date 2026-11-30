@@ -221,6 +221,24 @@ class TestLoaders(unittest.TestCase):
         self.assertEqual(clean_foia(body), "Let's meet at 3.")
 
 
+class TestFigures(unittest.TestCase):
+    def test_power_matches_precision_plan(self):
+        """phishbench.figures.tost_power must agree with docs/PRECISION_PLAN.md (deviation 20 sizes)."""
+        from phishbench.figures import tost_power
+        for args, want in (((1452, 0.10, 2), 0.64), ((1452, 0.10, 1), 0.95), ((586, 0.10, 1), 0.49), ((1988, 0.10, 2), 0.82),
+                           ((586, 0.20, 1), 0.00)):
+            self.assertAlmostEqual(tost_power(*args), want, places=2)
+
+    def test_exclusion_shares_complement_the_kept_rate(self):
+        import pandas as pd
+        from phishbench import figures
+        rows = [{"cell": "EXT-legit-L3-g", "requested": 200, "kept": 150}, {"cell": "EXT-legit-L3-g", "reason": "length_ratio", "count": 30},
+                {"cell": "EXT-legit-L3-g", "reason": "refusal", "count": 20}]
+        sh = figures.reason_shares({"g": pd.DataFrame(rows)}, "g", "EXT-legit-L3")
+        self.assertAlmostEqual(sum(sh.values()), 25.0)
+        self.assertAlmostEqual(sh["other"], 10.0)
+
+
 if __name__ == "__main__":
     unittest.main()
 

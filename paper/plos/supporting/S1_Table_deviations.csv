@@ -1,0 +1,22 @@
+number,date,timing,summary,zenodo_doi
+1,2026-11-26,before any generation,"The ""not identical to the input"" filter (§3.4) is applied to L2 and L3 but not to L1. The other RW filters, including cosine ≥ 0.70, apply to L1–L3.",
+2,2026-11-26,before any generation,"The sampling seed is set per batch, as the first 8 hex digits of sha256 over the sorted sample IDs in the batch. It was planned per row.",
+3,2026-11-26,before any generation,Max_new_tokens goes from 700 to 2048.,
+4,2026-11-26,"after N15 run 1, before any scoring","The Greco24 loader now reads one physical line per email, taking the text before the last comma.",
+5,2026-11-26,before any generation,Added manipulation check.,
+6,2026-11-26,before any generation,Numeric precision per generator.,
+7,2026-11-26,before any detector is trained,Sealed scoring.,
+8,2026-11-26,before any judge scoring,Judge details the protocol left open.,
+9,2026-11-26,before any generated text is drawn or rated,Human-validation details the protocol left open.,
+10,2026-11-26,before any rating,Ethics route and rater roles in a team without an institution.,
+11,2026-11-26,before any rating,Operational rating guide and practice round.,
+12,2026-11-27,"after generation for Qwen, before any detector is trained or scored",Generation run handling.,
+13,2026-11-27,before any detector is trained or scored,How 07 applies the §3.5 rule.,
+14,2026-11-28,before any detector is trained or scored,"Out-of-memory recovery bug, safer batching, continuation of partial runs.",
+15,2026-11-28,"before any extension data is collected or generated, and before any detector is trained or scored",Two pre-specified EXPLORATORY extensions.,10.5281/zenodo.24629702
+16,2026-11-29,before any item is rated and before any detector is trained or scored,A short human-validation stratum is taken whole.,
+17,2026-11-29,before any detector is trained or scored,A CUDA fault no longer loses a generation run.,
+18,2026-11-29,before any detector is trained or scored,An exploratory dose analysis based on measured change.,10.5281/zenodo.24653349
+19,2026-11-29,after the sealed 05-classical run and before 07 has opened any seal,Amendments after an external pre-results methodological review.,10.5281/zenodo.24654756
+20,2026-11-29,before 07 has opened any seal,Every available pair is the primary basis; the complete case becomes a sensitivity analysis.,10.5281/zenodo.24654993
+21,2026-11-30,before 07 has opened any seal,Date correction for the Nazario 2022 phishing.,

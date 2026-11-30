@@ -405,3 +405,10 @@ None of these may be scored before N20.
 - **Action.** The wording is corrected in the manuscript, and the sensitivity analysis S7 is added to 07. Nothing in the locked cells changes, and no score has been seen.
 - **How it was found.** Writing the Methods text showed a claim not yet verified against the data. That is why factual statements in the paper are checked against the data before they are kept.
 
+## D043 — 2026-11-30 — Manuscript expansion; surface-format audit of the human cells
+- **Manuscript.** The owner judged the draft too short for a journal. Methods now state the estimands as equations and describe screening, training sets, mitigations, cue interventions, sensitivity analyses and sealing; Results report what is already known without test scores (sources, attrition, measured change, validation performance). Figs 2–5 and S1 Fig are drawn by `phishbench/figures.py`; notebook 08 uses the same code and its result figures are renumbered 6–9. Supporting files come from `scripts/make_supporting.py`.
+- **Audit finding** (`scripts/check_surface_format.py`, `docs/surface_format.json`; texts only, no score read). All 1,000 EXT-legit-L0 emails are lower-case and tokenised, as distributed in the compilation. No other human test cell is. The kept AI versions (L1–L4) have ordinary casing and spacing.
+    - *Consequence:* for case-sensitive detectors (D5 RoBERTa, D6 judge) the L0 versus L1–L4 contrast on EXT combines AI assistance with restored formatting. D1–D3 lower-case their input and ignore punctuation, so they are unaffected.
+    - *A fix exists:* lower-casing and spacing every punctuation mark reproduces 95.4% of the parent bodies exactly, and 100% when white space is ignored. The AI versions can therefore be put into the parents' format.
+    - *Also affected:* links and addresses in the tokenised text do not match the placeholder patterns, so only telephone numbers were protected in EXT legitimate email; cue intervention I2 changes few EXT originals.
+- **Open decision (owners):** whether to add a format-matched analysis as deviation 22 before 06 runs and before 07 opens any seal.

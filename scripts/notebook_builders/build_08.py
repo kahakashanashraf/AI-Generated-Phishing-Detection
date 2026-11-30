@@ -218,7 +218,7 @@ if len(sec):
         ax.set_xticks(range(5)); ax.set_xticklabels(["L0\\nhuman", "L1\\nproofread", "L2\\npolish", "L3\\nrewrite", "L4\\ncompose"])
         ax.set_title(f"{det} ({model})"); ax.grid(axis="y", lw=0.4, alpha=0.5)
     np.atleast_1d(axes)[0].set_ylabel("False-positive rate at τ5 (%)"); np.atleast_1d(axes)[-1].legend(frameon=False)
-    fig.tight_layout(); save_fig(fig, "Fig2_fpr_by_assistance_level")
+    fig.tight_layout(); save_fig(fig, "Fig6_fpr_by_assistance_level")
 
 if len(pe1):
     rows = ([("PE1 L3", r) for r in pe1[pe1["analysis"] == "primary"].itertuples()]
@@ -236,7 +236,7 @@ if len(pe1):
         ax.plot(100 * r.delta, y, "o", color="black", ms=3.5)
     ax.set_yticks(range(len(rows))); ax.set_yticklabels([f"{ep} | {r.regime} | {r.detector}" for ep, r in rows])
     ax.invert_yaxis(); ax.set_xlabel("Paired ΔFPR vs human L0 (percentage points)"); ax.legend(frameon=False, loc="lower right")
-    fig.tight_layout(); save_fig(fig, "Fig3_paired_effects_forest")
+    fig.tight_layout(); save_fig(fig, "Fig7_paired_effects_forest")
 
 if len(pe3):
     p3 = pe3[pe3["analysis"] == "primary"]
@@ -250,21 +250,12 @@ if len(pe3):
             ax.annotate(r.mitigation, (100 * r.ai_legit_delta, 100 * r.recall_pool_lower95), textcoords="offset points", xytext=(4, 4), fontsize=8)
         ax.set_title(det); ax.set_xlabel("Δ AI-legitimate FPR (pp, 95% CI)")
     np.atleast_1d(axes)[0].set_ylabel("Δ recall, one-sided 95% lower bound (pp)")
-    fig.tight_layout(); save_fig(fig, "Fig4_mitigation_tradeoffs")
+    fig.tight_layout(); save_fig(fig, "Fig8_mitigation_tradeoffs")
 
-if any(len(v) for v in MANIP.values()):
-    fig, axes = plt.subplots(1, 2, figsize=(FIG_WIDTH_IN["full"], 2.6))
-    for k, g in enumerate(TEST_GENERATORS):
-        m = MANIP[g]
-        if not len(m):
-            continue
-        for ax, metric in zip(axes, ("cosine_median", "jaccard_median")):
-            ys = [float(m.loc[m["cell"] == f"EXT-legit-{L}-{g}", metric].iloc[0]) if (m["cell"] == f"EXT-legit-{L}-{g}").any() else np.nan
-                  for L in ("L1", "L2", "L3", "L4")]
-            ax.plot(range(1, 5), ys, marker="o", color=OKABE[k], label=g)
-    for ax, lab in zip(axes, ("Cosine similarity to parent (median)", "5-gram Jaccard to parent (median)")):
-        ax.set_xticks(range(1, 5)); ax.set_xticklabels(["L1", "L2", "L3", "L4"]); ax.set_ylabel(lab); ax.grid(axis="y", lw=0.4, alpha=0.5)
-    axes[0].legend(frameon=False); fig.tight_layout(); save_fig(fig, "Fig5_manipulation_check")
+from phishbench import figures
+figures.set_style()   # Fig 2-5 and S1 Fig: text-free aggregates of 01 and 03, the same code as scripts/make_data_figures.py
+for _name, _fig in figures.draw_all(RES).items():
+    save_fig(_fig, _name)
 
 h4 = C07["h4_interventions"]
 if len(h4):
@@ -279,7 +270,7 @@ if len(h4):
                         fmt="o", ms=3, capsize=2, color=OKABE[k], label=src)
         ax.axhline(0, color="0.5", lw=0.6); ax.set_title(m, fontsize=8); ax.set_xticks(range(6)); ax.set_xticklabels([f"I{i}" for i in range(1, 7)])
     np.atleast_1d(axes)[0].legend(frameon=False, fontsize=7); np.atleast_1d(axes)[-1].set_xlabel("Intervention")
-    fig.supylabel("Mean Δ logit (95% CI)"); fig.tight_layout(); save_fig(fig, "Fig6_cue_interventions")
+    fig.supylabel("Mean Δ logit (95% CI)"); fig.tight_layout(); save_fig(fig, "Fig9_cue_interventions")
 log("figures", FIGS)
 """),
     md("## 4. Attrition analysis (deviation 12): kept versus excluded generation tasks, aggregates only"),
