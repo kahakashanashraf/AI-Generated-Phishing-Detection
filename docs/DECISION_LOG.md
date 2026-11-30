@@ -400,4 +400,8 @@ None of these may be scored before N20.
 - **Shard a** completed in 5,697 s (1.6 h), all gates PASS, well under the estimate. The scores are sealed.
 - **Shard b** (D5 under M1, M2, M4 and M5, 20 models) is released now. At shard a's speed it needs about 2–3 h, against about 8.4 GPU hours left this week.
 - **06 still waits** for the reset or a quota check: it has no time guard and no reliable runtime estimate.
+## D042 — 2026-11-30 — Nazario 2022 date check (deviation 21)
+- **What was checked.** The sentence "collected before ChatGPT" was checked against the raw archive: only the Date headers, with the hash equal to the committed receipt. It is not accurate for 9 of the 142 messages (11 counting the release day, with 1 undated).
+- **Action.** The wording is corrected in the manuscript, and the sensitivity analysis S7 is added to 07. Nothing in the locked cells changes, and no score has been seen.
+- **How it was found.** Writing the Methods text showed a claim not yet verified against the data. That is why factual statements in the paper are checked against the data before they are kept.
 

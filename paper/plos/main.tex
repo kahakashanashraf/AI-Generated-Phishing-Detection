@@ -203,15 +203,51 @@ People now routinely write and polish legitimate email with large language model
 \linenumbers
 
 \section*{Introduction}
-\pending{Adapted from the 30-study literature synthesis in paper/related\_work.tex; to be written after the literature search update. Novelty must not be claimed as ``first'' without a systematic search.}
+% Short title (submission system, at most 100 characters): AI-assisted legitimate email and phishing-detector false alarms
+Email remains the main channel through which phishing reaches people and organisations, and machine-learning filters are usually the first line of defence. Meanwhile, people increasingly draft, proofread and rewrite their own legitimate messages with large language models (LLMs). A detector trained mainly on human-written mail may treat the fluent, well-structured style of AI-assisted text as suspicious. That flags honest senders and adds alerts that analysts must review. A detector that learns instead to accept AI-styled text may let AI-written phishing through~\cite{heiding2024devising,sivaneswaran2026review}. The two risks are linked, so false alarms on AI-assisted legitimate email must be studied together with phishing recall.
+
+Three explanations for such false alarms compete. The first is the amount of AI assistance: false alarms might rise as the model intervenes more, from proofreading to a full rewrite. The second is AI-authored content: messages composed from scratch by an LLM might be flagged because of their content and genre, whatever the degree of editing. The third is a shift in email source: a detector may raise alarms on mail from an organisation or era it did not learn from, with or without AI. The explanations call for different remedies. The first two suggest adding AI-assisted legitimate mail to training; the third suggests re-calibrating the detector to the local mail stream. An exploratory study with the same family of detectors pointed to the third: LLM rewrites supplied with the training corpus changed at most 1 of 142 in-distribution decisions, whereas legitimate mail from an external source was flagged 77--97\% of the time at a threshold set for a 5\% false-positive rate on in-distribution validation data. That study is exploratory and is not used as evidence here (Materials and methods).
+
+\subsection*{Related work}
+
+\subsubsection*{Phishing detection and LLM-generated phishing}
+Early supervised filters modelled message content, URLs and structure~\cite{fette2007learning}. Recent reviews cover machine-learning and deep-learning detection~\cite{kavya2025review} and the dual offensive and defensive role of LLMs~\cite{sivaneswaran2026review}. LLM-assisted phishing has been assessed with human participants~\cite{heiding2024devising} and in organisational settings~\cite{weinz2025impact}. LLMs have also been used as detectors, by prompting base models on human- and AI-written email~\cite{zhang2025sme}, by producing rationales from headers and body~\cite{koide2026chatspamdetector}, by scoring social-engineering cues~\cite{tian2025prime} or persuasion and sensitive requests~\cite{pan2026psychology}, and with several agents that combine text, URLs and metadata~\cite{xue2025multiphishguard}. A parallel line of work asks whether a phishing message was written by an AI, using stylistic cues~\cite{opara2025stylometry}, interpretable linguistic features~\cite{commey2026cuephish} or machine-text attribution outside phishing~\cite{li2024mage}. Authorship is a different target from intent: a message can be AI-written and legitimate, or human-written and malicious.
+
+\subsubsection*{Rewriting, generator transfer and corpus shift}
+Studies that rewrote phishing and safe messages with LLMs report degradation of detectors and gains from retraining or augmentation~\cite{ferrell2025rephrasing,nance2025augmentation,kulal2025robust}. For AI-written phishing, detectors of authorship are reported to transfer poorly between generators and to benefit from target-domain recalibration~\cite{gutierrez2026crossmodel}. Multilingual synthetic benchmarks~\cite{pajola2025ephishgen} and parent-linked variant corpora~\cite{toth2026phishfuzzer} allow controlled evaluation. Leave-one-corpus-out evaluations report performance that depends on source artefacts and prevalence~\cite{bhuiyan2026fragility}, consistent with shortcut learning~\cite{geirhos2020shortcut} and the motivation for worst-group robust training~\cite{sagawa2020groupdro}. Behavioural tests with invariance and directional expectations~\cite{ribeiro2020checklist}, contrast sets~\cite{gardner2020contrast} and counterfactually augmented data~\cite{kaushik2020cad} provide the methodological basis for the paired, meaning-preserving edits we use.
+
+\subsubsection*{Thresholds, calibration and deployment}
+A classifier can rank messages well and still raise too many alarms at a fixed threshold. Calibration~\cite{guo2017calibration}, abstention~\cite{geifman2019selectivenet} and metrics for rare positives~\cite{saito2015precision} describe this gap. Conformal methods give guarantees only under specified shifts~\cite{tibshirani2019conformal}, and risk- and entropy-based gating has been studied for phishing detection under generative-AI drift~\cite{arharbi2026shifts}.
+
+\subsection*{Gap}
+In the studies we reviewed, legitimate email that a person wrote or rewrote with an LLM has received far less attention than AI-written phishing. Where rewriting was studied, the focus was mainly on phishing recall and robustness. Where legitimate mail was included, the comparison was usually between separate corpora, so AI authorship could not be separated from source, genre and length. We therefore lack a paired, graded test, on held-out sources, of which factor drives false alarms on AI-assisted legitimate email, with the interpretation of every outcome fixed before the results were known.
+
+\subsection*{Aims and hypotheses}
+This study has three aims:
+\begin{enumerate}
+\item determine which factor (the amount of AI assistance, AI-authored content, or source shift) explains false alarms on AI-assisted legitimate email;
+\item test whether pre-specified mitigations reduce those false alarms without losing recall on human, AI-rewritten and modern phishing;
+\item turn whichever pattern the data support into guidance for filter operators, detector developers and people who write email with AI.
+\end{enumerate}
+The hypotheses and endpoints were pre-registered (Materials and methods):
+\begin{itemize}
+\item[H0] (PE0) False alarms on legitimate email change monotonically with the level of AI assistance.
+\item[H1] (PE1) Paraphrase-level rewriting leaves false alarms unchanged within $\pm$3 percentage points.
+\item[H2] (descriptive) False alarms are higher on external than on in-source legitimate email.
+\item[H3] (PE2) Emails composed by an LLM from the same subject change false alarms.
+\item[H4] (mechanism) Cue interventions change detector scores in pre-stated directions.
+\item[H5] (PE3) At least one mitigation meets all three success criteria.
+\item[H6] The PE1 and PE2 conclusions hold under multi-source training.
+\end{itemize}
+The paper contributes a paired, graded and pre-registered test of these hypotheses, with the claim attached to each outcome fixed in advance. It also contributes mitigations judged on both false alarms and phishing recall, guidance whose mapping from outcome to recommendation was fixed before any result, and a public, text-free and reproducible record of every step.
 
 \section*{Materials and methods}
 
 \subsection*{Study design and pre-registration}
-The study (Study 2) is a pre-registered paired experiment. Hypotheses, endpoints, statistical tests and the claim to be made for each pattern of outcomes were fixed before any detector was trained; every later change to the protocol is dated and justified in a public deviation log (\nameref{S1_Table}). Five snapshots of the protocol were archived on Zenodo before any score was seen: the pre-registration (doi:10.5281/zenodo.24627573), the exploratory extensions (doi:10.5281/zenodo.24629702) and three sets of pre-scoring amendments (doi:10.5281/zenodo.24653349, doi:10.5281/zenodo.24654756, doi:10.5281/zenodo.24654993). Detector scores were written to sealed files whose SHA-256 hashes were recorded at training time; a single evaluation notebook verified the seals and computed every confirmatory endpoint once. An exploratory Study~1 on the same detector family motivated the design; its external development set was used repeatedly and is therefore excluded from all confirmatory evidence.
+The study (Study 2) is a pre-registered paired experiment. Hypotheses, endpoints, statistical tests and the claim to be made for each pattern of outcomes were fixed before any detector was trained. Every later change is dated and justified in a public deviation log (\nameref{S1_Table}). Deviations 1--18 preceded all detector training. Deviations 19 and 20 were made after the first detector run had written its sealed scores, and before any score was viewed: they replaced the exact McNemar test for pooled pairs with its parent-clustered version, made every available pair the primary analysis basis with the complete case as a sensitivity analysis, and reworded the claims more conservatively. Five snapshots archived the protocol on Zenodo as it stood at each step: the pre-registration and its first fourteen deviations (doi:10.5281/zenodo.24627573), the exploratory extensions (doi:10.5281/zenodo.24629702), deviations 16--18 (doi:10.5281/zenodo.24653349), deviation 19 (doi:10.5281/zenodo.24654756) and deviation 20 (doi:10.5281/zenodo.24654993). Detector scores were written to sealed files whose SHA-256 hashes were recorded at training time; a single evaluation notebook verified the seals and computed every confirmatory endpoint once. An exploratory Study~1 on the same detector family motivated the design; its external development set was used repeatedly and is therefore excluded from all confirmatory evidence.
 
 \subsection*{Email sources and test cells}
-Table~\ref{table1} lists the sources. The in-source (IN) cells come from the frozen, parent-held-out test split of the D2 corpus~\cite{harmj0y_dataset}. The primary external (EXT) legitimate source is Enron mail from 2000--2002, distributed in a curated compilation~\cite{champa2023curated}; a secondary external source (EXT2) is the public record of Hillary Clinton's emails, 2009--2013~\cite{clinton_emails}. Human-written phishing comes from the Nazario corpus~\cite{nazario_corpus}: messages from 2022, before the release of ChatGPT, form the EXT phishing cell, and messages from 2023--2025, whose authorship is unknown, test detection of modern phishing. Two corpora of AI-written email are locked test cells~\cite{llmgen_dataset,greco2024dataset}. Spam is never mapped to either class.
+Table~\ref{table1} lists the sources. The in-source (IN) cells come from the frozen, parent-held-out test split of the D2 corpus~\cite{harmj0y_dataset}. The primary external (EXT) legitimate source is Enron mail from 2000--2002, distributed in a curated compilation~\cite{champa2023curated}; a secondary external source (EXT2) is the public record of Hillary Clinton's emails, 2009--2013~\cite{clinton_emails}. Human-written phishing comes from the Nazario corpus~\cite{nazario_corpus}: messages in its 2022 archive, treated as human-written by convention, form the EXT phishing cell (11 of the 142 are dated on or after the public release of ChatGPT on 30 November 2022; a sensitivity analysis excludes them); messages from 2023--2025, whose authorship is unknown, test detection of modern phishing. Two corpora of AI-written email are locked test cells~\cite{llmgen_dataset,greco2024dataset}. Spam is never mapped to either class.
 
 % Place the table after the paragraph that first cites it
 \begin{table}[!ht]
@@ -236,7 +272,7 @@ EXT3-legit-L0 & Apache lists, 2019--2022 & newer legitimate (exploratory) & 500 
 \end{table}
 
 \subsection*{Graded AI assistance}
-Each external legitimate email (L0) was transformed at four levels: L1, proofreading (spelling and grammar only); L2, polishing (clarity and professional tone without changing content); L3, a full rewrite; and L4, a new email composed from scratch with the same subject. Phishing emails were transformed only at L3, so no new phishing content was written. Two openly licensed, test-only generators produced the variants: Qwen2.5-7B-Instruct~\cite{qwen2024qwen25} and Phi-3.5-mini-instruct~\cite{abdin2024phi3}. A third model, OLMo-2-7B-Instruct~\cite{olmo2024olmo2}, generated training material for mitigations only. Prompts were frozen in the pre-registration; decoding used temperature 0.7, top-$p$ 0.95 and at most 2,048 new tokens, with per-batch seeds and pinned model revisions.
+Each external (1,000) and in-source legitimate email (L0) was transformed at four levels: L1, proofreading (spelling and grammar only); L2, polishing (clarity and professional tone without changing content); L3, a full rewrite; and L4, a new email composed from scratch with the same subject. Phishing emails were transformed only at L3, so no new phishing content was written. Two openly licensed, test-only generators produced the variants: Qwen2.5-7B-Instruct~\cite{qwen2024qwen25} and Phi-3.5-mini-instruct~\cite{abdin2024phi3}. A third model, OLMo-2-7B-Instruct~\cite{olmo2024olmo2}, generated training material for mitigations from training parents only. In two exploratory extensions, the newer Apache emails were transformed at L3 and L4 by both test generators, and Qwen2.5-14B-Instruct in 4-bit transformed 400 of the Enron parents at the same two levels. Prompts were frozen in the pre-registration; decoding used temperature 0.7, top-$p$ 0.95 and at most 2,048 new tokens, with per-batch seeds and pinned model revisions.
 
 Outputs were kept only if they passed fixed quality filters: protected placeholders (links, addresses, numbers) unchanged; length and length ratio within bounds; for L1--L3, cosine similarity to the parent of at least 0.70 under a sentence embedder~\cite{reimers2019sbert,wang2020minilm}; English; not a refusal, not identical to the input and parseable. Exclusions were counted per cell and generator. A manipulation check measured, for every kept output, how far it moved from its parent (MinHash Jaccard of 5-word shingles, cosine similarity and word-count ratio).
 
@@ -244,7 +280,7 @@ Outputs were kept only if they passed fixed quality filters: protected placehold
 Texts were normalised and linked when their hashes matched or when their estimated Jaccard similarity on 5-word shingles was at least 0.80. Each test group (a parent with all its versions, plus D2 lineage) linked to any training or validation email in any training regime was removed from the test cells, and only one member of each near-duplicate group was kept within a cell. As a sensitivity analysis, test parents whose shingles were at least 80\% contained in a single training or validation email were flagged and excluded.
 
 \subsection*{Detectors, training regimes and thresholds}
-Six detectors were fixed in advance: D1, TF-IDF logistic regression; D2, TF-IDF linear support vector machine with sigmoid calibration; D3, TF-IDF complement naive Bayes; D4, DistilBERT~\cite{sanh2019distilbert}; D5, RoBERTa-base~\cite{liu2019roberta}; and D6, a zero-shot LLM judge (Granite-3.1-8B-Instruct~\cite{granite31}, a model family different from every generator). D2 and D5 are primary. D4 and D5 were trained with five seeds, and D5 is analysed as the mean probability across seeds. The input was always the subject followed by the body; no header, sender or URL-reputation feature was used. Under the primary regime (R1) detectors were trained on the frozen D2 split (1,418 training and 304 validation emails); under R2 they were trained on R1 plus additional legitimate and pre-2022 phishing sources, with Enron excluded. The decision threshold $\tau_5$ is the smallest threshold whose false-positive rate on the regime's own validation set is at most 5\%; $\tau_1$ (at most 1\%) is secondary. No threshold or model was tuned on test data.
+Six detectors were fixed in advance: D1, TF-IDF logistic regression; D2, TF-IDF linear support vector machine with sigmoid calibration; D3, TF-IDF complement naive Bayes; D4, DistilBERT~\cite{sanh2019distilbert}; D5, RoBERTa-base~\cite{liu2019roberta}; and D6, a zero-shot LLM judge (Granite-3.1-8B-Instruct~\cite{granite31}, a model family different from every generator). D2 and D5 are primary. D4 and D5 were trained with five seeds and are analysed as the mean probability across seeds. The input was always the subject followed by the body; no header, sender or URL-reputation feature was used. Under the primary regime (R1) detectors were trained on the frozen D2 split (1,418 training and 304 validation emails); under R2 they were trained on R1 plus additional legitimate and pre-2022 phishing sources, with Enron excluded. The decision threshold $\tau_5$ is the smallest threshold whose false-positive rate on the regime's own validation set is at most 5\%; $\tau_1$ (at most 1\%) is secondary. No threshold or model was tuned on test data.
 
 \subsection*{Mitigations}
 Six mitigations were compared with the unmodified detector (M0): benign rewrite augmentation (M1), paired logit consistency between an email and its rewrite (M2), multi-source training (M3), normalisation of URLs, addresses, numbers and dates (M4), balanced exposure to AI-written legitimate and phishing text (M5) and a label-free alert-budget threshold (M6). A mitigation counts as successful for a detector only if, at $\tau_5$, (a) the false-alarm rate on AI-written legitimate email falls by at least 10 percentage points with a 95\% confidence interval below zero; (b) recall on human, AI-rewritten and modern phishing is non-inferior within $-2$ points; and (c) the false-alarm rate on in-source legitimate email rises by at most 2 points. When the baseline false-alarm rate is below 10\%, criterion (a) is reported as not attainable.
@@ -264,10 +300,75 @@ All notebooks ran on Kaggle in one pinned container image with two NVIDIA T4 GPU
 The study did not involve human participants other than the authors, who rated generated text as part of the validation. All corpora were publicly released by their custodians and used under their stated terms, or, where no licence is stated, for research evaluation only without redistribution. No email text, rewritten text or generated phishing text is redistributed; released materials contain identifiers, hashes, decisions and aggregate statistics only. \pending{written ethics determination; ask the research ethics committee of Multimedia University, the corresponding author's institution, for an exemption or determination letter}
 
 \section*{Results}
-\pending{after notebooks 04-score, 07 and 08: human validation, PE0--PE3, secondary and exploratory results, with Tables and Figs from notebook 08}
+\pending{all numbers come from notebooks 04-score, 07 and 08; figures are uploaded separately and their captions placed after first citation, tables pasted from results/08\_paper}
+
+\subsection*{Rewrite quality and human validation}
+\pending{generated cells and exclusions (Table 2; S\_T\_attrition\_by\_cell); measured change per level (Fig 5); label preservation, intent and security-element rates by generator, source and label with Wilson intervals (Table 3); agreement ($\kappa$, AC1, raw; S\_T\_agreement); the §3.5 decision for each generator}
+
+\subsection*{Primary endpoints (PE0--PE2)}
+\pending{dose--response FPR L0--L4 with the ordinal trend and the categorical GEE (Table 5, Fig 2); PE1 rewriting equivalence and PE2 composition effect for D2 and D5, on available pairs, with clustered McNemar, TOST at $\pm$3 pp, Holm-adjusted p-values, $\pm$1 and $\pm$2 pp sensitivity and extra alerts per 10,000 legitimate emails (Table 4, Fig 3); generator-specific results (S\_T\_pe\_per\_generator); the pre-registered claim for each detector (Table 7)}
+
+\begin{figure}[!h]
+\caption{\textbf{Study design.} Legitimate emails from in-source and external corpora are transformed at graded levels of AI assistance (L1--L4) by two test-only generators and scored by six pre-specified detectors under two training regimes. Scores stay sealed until a single evaluation computes the pre-registered endpoints PE0--PE3. Dashed boxes are exploratory.}
+\label{fig1}
+\end{figure}
+
+\begin{figure}[!h]
+\caption{\textbf{False-positive rate by level of AI assistance.} \pending{description and numbers from 08 Fig2}}
+\label{fig2}
+\end{figure}
+
+\begin{figure}[!h]
+\caption{\textbf{Paired effects of rewriting (PE1) and composition (PE2).} Differences in false-positive rate relative to the human original, with 90\% confidence intervals and the $\pm$3 percentage-point equivalence margin. \pending{numbers from 08 Fig3}}
+\label{fig3}
+\end{figure}
+
+\subsection*{Mitigations (PE3)}
+\pending{criteria (a)--(c) for M1--M6, floor rule, attacker benefit on L3 phishing (Table 6, Fig 4)}
+
+\begin{figure}[!h]
+\caption{\textbf{Mitigation trade-offs.} Change in false-alarm rate on AI-written legitimate email against change in phishing recall. \pending{numbers from 08 Fig4}}
+\label{fig4}
+\end{figure}
+
+\subsection*{Secondary analyses}
+\pending{source effect H2 (S\_T\_h2\_source); cue interventions H4 and failure decomposition H4b (Fig 6, S\_T\_h4, S\_T\_h4b); in-source replication H1-IN (S\_T\_h1\_in); multi-source regime H6; FPR, recall, AUROC, AUPRC, Brier, ECE, risk--coverage, alerts and precision per cell}
+
+\begin{figure}[!h]
+\caption{\textbf{Cue interventions.} Mean change in detector score after each pre-specified edit to legitimate emails. \pending{numbers from 08 Fig6}}
+\label{fig6}
+\end{figure}
+
+\begin{figure}[!h]
+\caption{\textbf{Measured change by level of assistance.} Median similarity of each generated cell to its parent; the instructed level is not an ordinal measure of change (deviation 18). \pending{numbers from 08 Fig5}}
+\label{fig5}
+\end{figure}
+
+\subsection*{Exploratory analyses}
+\pending{newer email (X1), larger generator (X2) and false alarms by measured change (X3) (S\_T\_exploratory\_extensions, S\_T\_exploratory\_change\_dose); labelled exploratory, not adjusted for multiplicity, never used for claims}
+
+\subsection*{Sensitivity analyses}
+\pending{attrition bounds (S1), identical outputs counted as unchanged (S2), containment leakage (S3), source separability (S4), calibration (S5) and the false-alarm profile (S6) (S\_T\_sensitivity\_deviation19, S\_T\_calibration\_reliability); complete-case analysis}
 
 \section*{Discussion}
-\pending{interpretation following paper/PRACTICAL\_GUIDANCE\_PLAN.md, fixed before results; limitations}
+\pending{interpretation follows paper/PRACTICAL\_GUIDANCE\_PLAN.md, whose mapping from outcome to recommendation was fixed before any result}
+
+\subsection*{Summary of findings}
+\pending{one paragraph per primary endpoint, worded as in Table 7: ``within the $\pm$3 percentage-point equivalence margin'' rather than ``no effect''; every effect is conditional on quality-filtered AI outputs}
+
+\subsection*{Interpretation}
+\pending{which explanation (amount of assistance, AI-authored content, source shift) the pattern of PE0--PE3 and H2 is consistent with, without claiming a sole cause; how X1--X3 bear on it, with ``may''}
+
+\subsection*{Implications}
+Three recommendations follow from the design itself and do not depend on the results. First, phishing detectors should be evaluated with a paired AI-assistance test: the same legitimate emails before and after proofreading, polishing, rewriting and composition, with paired statistics for the change in false alarms. Second, the false-alarm rate on AI-assisted legitimate email should always be reported next to recall on AI-rewritten and modern phishing, because either number alone can hide a harmful trade-off. Third, thresholds should be validated on the mail stream where the detector will run; a threshold set on one source's validation data need not transfer to another.
+
+\pending{outcome-dependent recommendations for filter operators, detector developers and people who write email with AI, taken from the row of the pre-stated mapping that matches the observed pattern; only mitigations that met all three criteria are recommended}
+
+\subsection*{Limitations}
+The generators are small, openly licensed models (3.8 to 14 billion parameters); we did not use closed frontier models, for privacy and cost reasons, so the results apply to the tested generators. The larger Qwen2.5-14B model ran in 4-bit, which confounds scale with quantisation. The primary external legitimate source (Enron, 2000--2002) is old; the newer Apache email is from developer mailing lists, and the government source (Clinton, 2009--2013) is a single organisation. All texts are in English. Quality filters removed a substantial share of outputs in some cells, particularly Phi-3.5-mini rewrites and OLMo-2-7B training material, so primary effects are conditional on outputs that passed the filters; attrition bounds and a complete-case analysis assess how much this matters, but cannot remove selection on unmeasured features. The instructed level of AI assistance is not an ordinal measure of how much the text changed, because polishing changed texts more than rewriting in the generated outputs; the dose--response result is therefore read together with the analysis of measured change. The two raters are co-authors and were blinded to generator, level and source; we report agreement before adjudication, but their judgements may still reflect shared expectations, and label preservation does not guarantee that every nuance was preserved. Detectors used only the subject and body, as content filters do; filters that use sender, header or URL-reputation signals may behave differently. One primary operating point was chosen on validation data, with a stricter one as sensitivity. Finally, the protocol was amended several times before any result was seen; each amendment is dated and justified, and most made the analyses more conservative.
+
+\subsection*{Conclusion}
+\pending{at most three sentences, restating the supported claim and its scope}
 
 \section*{Supporting information}
 
@@ -282,6 +383,14 @@ The study did not involve human participants other than the authors, who rated g
 \paragraph*{S3 File.}
 \label{S3_File}
 \textbf{Design-stage precision.} Standard errors, minimum detectable effects and equivalence-test power from the retained sample sizes.
+
+\paragraph*{S4 File.}
+\label{S4_File}
+\textbf{Supplementary tables and figures.} Detector registry, attrition by cell, agreement, source effect, mechanism, exploratory extensions, sensitivity analyses and calibration reliability (from notebook 08).
+
+\paragraph*{S5 File.}
+\label{S5_File}
+\textbf{Dataset licences and privacy.} Licence, personal-data status and released artefacts for every source.
 
 \section*{Acknowledgments}
 \pending{acknowledgments}

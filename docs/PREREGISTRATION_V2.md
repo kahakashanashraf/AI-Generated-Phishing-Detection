@@ -575,3 +575,9 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - *Checked:* 07 dry runs in both §3.5 scenarios, all gates passing. A parent missing one generator's L1 output entered the L3 pairs on the available basis and was excluded on the complete case, as intended.
 - *Timing:* made before any score was seen. It is timestamped by a Zenodo release (`v0.5-prescoring`) before 07 runs.
 
+**Deviation 21 (2026-11-30, before 07 has opened any seal): date correction for the Nazario 2022 phishing.**
+- *Finding:* §2.1 states that the `phishing-2022` messages "were collected before ChatGPT". The archive file (SHA-256 `a6291e2cb990…`, equal to the committed receipt) also holds messages dated after ChatGPT's public release on 30 November 2022. Of the 142 messages in EXT-phish-H, 9 are dated after that day and 2 on it; one date cannot be parsed.
+- *Correction:* EXT-phish-H is described as "messages in the 2022 archive, treated as human-written by convention; 11 of 142 are dated on or after ChatGPT's public release". The same wording is used in the manuscript. No cell, label, threshold or model changes.
+- *Sensitivity (S7):* 07 §5b also reports recall at τ5 on EXT-phish-H without the 11 IDs listed in `docs/nazario2022_dates.json` (D2 and D5, M0). The list comes from `scripts/check_nazario_dates.py`, which reads only message dates, checks the file hash against the committed receipt, and writes counts and IDs, never text.
+- *Why now:* the check was made while drafting the paper, before any score has been seen. It is a factual correction of the protocol text. Nothing in the locked test set changes.
+

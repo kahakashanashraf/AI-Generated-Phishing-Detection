@@ -1,0 +1,50 @@
+{
+  "source_sha256": "a6291e2cb990204766fce425423949b403cce4ae6a660fc8d08812e40a063fa7",
+  "chatgpt_public_release": "2022-11-30",
+  "messages_in_file": 247,
+  "ext_phish_h_total": 142,
+  "ext_phish_h_unparseable_date": 1,
+  "ext_phish_h_by_month": {
+    "2022-01": 3,
+    "2022-02": 9,
+    "2022-03": 4,
+    "2022-04": 4,
+    "2022-05": 16,
+    "2022-06": 4,
+    "2022-07": 16,
+    "2022-08": 23,
+    "2022-09": 18,
+    "2022-10": 11,
+    "2022-11": 24,
+    "2022-12": 9,
+    "none": 1
+  },
+  "ext_phish_h_on_release_day": [
+    "nazario2022:227",
+    "nazario2022:228"
+  ],
+  "ext_phish_h_after_release_day": [
+    "nazario2022:229",
+    "nazario2022:230",
+    "nazario2022:231",
+    "nazario2022:232",
+    "nazario2022:235",
+    "nazario2022:238",
+    "nazario2022:239",
+    "nazario2022:240",
+    "nazario2022:243"
+  ],
+  "ext_phish_h_on_or_after_release_ids": [
+    "nazario2022:227",
+    "nazario2022:228",
+    "nazario2022:229",
+    "nazario2022:230",
+    "nazario2022:231",
+    "nazario2022:232",
+    "nazario2022:235",
+    "nazario2022:238",
+    "nazario2022:239",
+    "nazario2022:240",
+    "nazario2022:243"
+  ]
+}

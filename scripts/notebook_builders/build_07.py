@@ -34,6 +34,8 @@ PARAMS = {
     "TOST_SENSITIVITY_MARGINS": [0.01, 0.02],
     "TRAIN_CELLS": ["train_r1", "val_r1", "train_r1_rw", "val_r1_rw", "train_r2_extra", "val_r2_extra", "train_r2_sens_nigerian"],
     "CONTAINMENT_THRESHOLD": 0.80, "CONTAINMENT_MAX_POSTING": 500, "CONTAINMENT_MIN_SHINGLES": 10,
+    # deviation 21: EXT-phish-H messages dated on or after ChatGPT's release (sample IDs only, from scripts/check_nazario_dates.py)
+    "NAZARIO_DATES_PATH": "docs/nazario2022_dates.json",
 }
 
 cells = [
@@ -619,6 +621,17 @@ if len(P) >= 3:
                 lo, hi = stats.wilson_ci(int(grp["dec5"].sum()), len(grp))
                 D19.append({"endpoint": "S6_false_alarm_profile", "detector": det, "model": model, "feature": feat, "value": str(val),
                             "status": "ok", "n": int(len(grp)), "fpr": float(grp["dec5"].mean()), "ci95": (lo, hi)})
+# S7: deviation 21. The 2022 archive contains messages dated on or after ChatGPT's release; recall at tau5 without them
+NAZ_POST = set(json.loads((REPO / NAZARIO_DATES_PATH).read_text(encoding="utf-8"))["ext_phish_h_on_or_after_release_ids"])
+for det, model in PRIMARY.items():
+    d = rows(model, "EXT-phish-H")
+    sub = d[~d["sample_id"].isin(NAZ_POST)]
+    k_all, k_sub = int(d["dec5"].sum()), int(sub["dec5"].sum())
+    D19.append({"endpoint": "S7_ext_phish_h_date_sensitivity", "detector": det, "model": model, "status": "ok" if len(d) else "not_estimable_no_rows",
+                "n_all": int(len(d)), "n_excluded_on_or_after_2022_11_30": int(len(d) - len(sub)),
+                "recall_tau5_all": float(d["dec5"].mean()) if len(d) else None, "recall_tau5_all_ci95": stats.wilson_ci(k_all, len(d)) if len(d) else None,
+                "recall_tau5_excluding": float(sub["dec5"].mean()) if len(sub) else None,
+                "recall_tau5_excluding_ci95": stats.wilson_ci(k_sub, len(sub)) if len(sub) else None})
 pd.DataFrame(D19).to_csv(SAFE / "deviation19_sensitivity.csv", index=False, lineterminator="\\n")
 pd.DataFrame(REL).to_csv(SAFE / "calibration_reliability.csv", index=False, lineterminator="\\n")
 D19_COUNTS = _Counter(r["endpoint"] for r in D19)
@@ -673,7 +686,8 @@ GATES = {"all_seals_verified": SEAL_OK, "human_validation_decisions_applied": Tr
                                               and D19_COUNTS["S2_identical_outputs_as_unchanged"] == len(ANALYSES) * len(PRIMARY)
                                               and D19_COUNTS["S3_containment_excluded_PE1"] == len(PRIMARY)
                                               and D19_COUNTS["S3_containment_excluded_PE2"] == len(PRIMARY)
-                                              and D19_COUNTS["S4_source_separability"] == 3 and D19_COUNTS["S5_calibration"] == 3 * len(PRIMARY)),
+                                              and D19_COUNTS["S4_source_separability"] == 3 and D19_COUNTS["S5_calibration"] == 3 * len(PRIMARY)
+                                              and D19_COUNTS["S7_ext_phish_h_date_sensitivity"] == len(PRIMARY)),
          "per_generator_endpoints_computed": len(PEG) == 2 * len(TEST_GENERATORS) * len(PRIMARY)}
 manifest.write_json(SAFE / "run_manifest.json", {"notebook": "07_Confirmatory_Evaluation", "status": "COMPLETED" if all(GATES.values()) else "COMPLETED_WITH_GATE_FAILURES",
                     "gates": GATES, "seals": {k: v["found"] for k, v in SEALS.items()}, "claims": CLAIMS, "params": PARAMS, "environment": ENV,
