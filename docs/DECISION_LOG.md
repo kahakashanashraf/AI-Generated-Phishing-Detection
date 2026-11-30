@@ -411,4 +411,10 @@ None of these may be scored before N20.
     - *Consequence:* for case-sensitive detectors (D5 RoBERTa, D6 judge) the L0 versus L1–L4 contrast on EXT combines AI assistance with restored formatting. D1–D3 lower-case their input and ignore punctuation, so they are unaffected.
     - *A fix exists:* lower-casing and spacing every punctuation mark reproduces 95.4% of the parent bodies exactly, and 100% when white space is ignored. The AI versions can therefore be put into the parents' format.
     - *Also affected:* links and addresses in the tokenised text do not match the placeholder patterns, so only telephone numbers were protected in EXT legitimate email; cue intervention I2 changes few EXT originals.
-- **Open decision (owners):** whether to add a format-matched analysis as deviation 22 before 06 runs and before 07 opens any seal.
+- **Decision (owners, 2026-11-30):** the format-matched analysis is added as deviation 22 (D044).
+
+## D044 — 2026-11-30 — Deviation 22 approved; 05-format released
+- **Approved by the owner** ("ok koro"), before 06 has run and before any seal is opened.
+- **Run:** `05-format` (21 models). At the speed of shard a, training takes about 1.1 h and scoring is short; about 1.5 GPU hours are expected.
+- **Other instruction from the owner:** no unnecessary tables or figures in the manuscript. Tables that only document the procedure move to S4 File; the main text keeps what a reader needs to follow the argument.
+- **Figures.** Plots come from code. The study-design diagram is drawn by the team in a browser tool (draw.io) from an editable file. PLOS permits AI assistance in figure preparation when it is disclosed in the figure legend, and requires disclosure of AI use in writing, code and figures (ethical publishing practice page, checked 2026-11-30); the manuscript carries that disclosure.

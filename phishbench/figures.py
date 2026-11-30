@@ -18,16 +18,11 @@ GEN_MARKER = {"qwen2.5-7b": "o", "phi-3.5-mini": "s"}
 LABEL_COLOR = {"legitimate": "#0072B2", "phishing": "#D55E00"}
 INK, MUTED, GRID = "#222222", "#555555", "#D9D9D9"
 LEVELS = ("L1", "L2", "L3", "L4")
-LEVEL_NAME = {"L1": "L1 proofread", "L2": "L2 polish", "L3": "L3 rewrite", "L4": "L4 compose"}
 REASONS = (("placeholders_changed", "Protected token changed", "#0072B2", ""),
            ("length_ratio", "Length ratio", "#E69F00", "///"),
            ("low_similarity", "Low similarity", "#009E73", "..."),
            ("other", "Other", "#999999", "xxx"))
 FULL, COLUMN = 7.5, 5.2          # PLOS: 2.63-7.5 in wide, at most 8.75 in high
-
-# Sizes fixed by deviation 20 (docs/PRECISION_PLAN.md): they depend on the private parent lists, so they are recorded here.
-PRIMARY_PARENTS = {"pe1_parents": 932, "pe2_parents": 1000, "complete_pairs": 1216, "complete_parents": 871}
-
 
 def set_style() -> str:
     import matplotlib.pyplot as plt
@@ -62,63 +57,6 @@ def reason_shares(summ: dict, g: str, cell: str) -> dict:
     out = {k: 100 * float(counts.pop(k, 0)) / requested for k, *_ in REASONS if k != "other"}
     out["other"] = 100 * float(sum(counts.values())) / requested
     return out
-
-
-def fig_flow(results, primary_parents: dict = PRIMARY_PARENTS):
-    """Flow of external legitimate emails from the source pool to the paired analyses."""
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import FancyBboxPatch
-    summ, _ = load_generation(results)
-    ex = pd.read_csv(Path(results) / "01_data" / "exclusions.csv")
-    ext = ex[ex["stage"] == "EXT-legit-L0"].set_index("reason")["count"].to_dict()
-    pool = pd.read_json(Path(results) / "01_data" / "loaded_counts.json", typ="series")["enron_ham"]
-    screened = sum(ext.values())
-    n_l = {(g, lv): kept(summ, g, f"EXT-legit-{lv}")[1] for g in GEN_LABEL for lv in LEVELS}
-    pe1 = sum(n_l[(g, "L3")] for g in GEN_LABEL)
-    pe2 = sum(n_l[(g, "L4")] for g in GEN_LABEL)
-
-    fig, ax = plt.subplots(figsize=(FULL, 5.5))
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 100)
-    ax.axis("off")
-
-    def box(x, y, w, h, title, lines, fc="white", ec=MUTED):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.2,rounding_size=1.2", fc=fc, ec=ec, lw=0.9))
-        step = 3.2
-        top = y + h / 2 + step * len(lines) / 2
-        ax.text(x + w / 2, top, title, ha="center", va="center", fontsize=8, fontweight="bold")
-        for i, t in enumerate(lines):
-            ax.text(x + w / 2, top - step * (i + 1), t, ha="center", va="center", fontsize=8)
-
-    def arrow(x1, y1, x2, y2):
-        ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
-                    arrowprops=dict(arrowstyle="-|>", lw=0.9, color=MUTED, shrinkA=0, shrinkB=0))
-
-    box(20, 89.5, 50, 9.5, "Enron legitimate email", [f"{pool:,} messages in the compilation"])
-    box(20, 72, 50, 11.5, "Screening in seeded random order", [f"{screened:,} messages examined until", "the target of 1,000 was reached"])
-    box(77, 68.5, 22, 18.5, f"{screened - ext['kept']:,} excluded",
-        [f"{ext.get('too_short', 0)} too short", f"{ext.get('too_long', 0)} too long", f"{ext.get('not_english', 0)} not English",
-         f"{ext.get('near_duplicate_within_cell', 0)} near-duplicates"], fc="#F5F5F5")
-    box(20, 57, 50, 9, "Parents", ["1,000 human originals (EXT-legit-L0)"])
-    arrow(45, 89.2, 45, 84.0)
-    arrow(45, 71.7, 45, 66.5)
-    arrow(70.4, 77.8, 76.6, 77.8)
-    for j, (g, name) in enumerate(GEN_LABEL.items()):
-        x = 2 + 50 * j
-        box(x, 29, 46, 21, f"{name}: outputs that passed every filter",
-            [f"{LEVEL_NAME[lv]}: {n_l[(g, lv)]:,} of 1,000" for lv in LEVELS],
-            fc="#EAF3F9" if j == 0 else "#FBEDE4", ec=GEN_COLOR[g])
-        arrow(45, 56.7, x + 23, 50.6)
-    for x in (25, 75):                # each analysis pools the outputs of both generators
-        for x0 in (25, 75):
-            arrow(x0, 28.7, x, 21.9)
-    box(2, 7.5, 46, 14, "PE1: rewriting (L3 against L0)",
-        [f"{pe1:,} pairs from {primary_parents['pe1_parents']:,} parents",
-         f"(complete case: {primary_parents['complete_pairs']:,} pairs, {primary_parents['complete_parents']:,} parents)"])
-    box(52, 7.5, 46, 14, "PE2: composition (L4 against L0)", [f"{pe2:,} pairs from {primary_parents['pe2_parents']:,} parents"])
-    ax.text(50, 3.0, "PE0 (dose-response) uses L0 and every kept output of every parent.", ha="center", va="center", fontsize=8, color=MUTED)
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.995, bottom=0.005)
-    return fig
 
 
 CELL_GROUPS = (
@@ -276,6 +214,5 @@ def fig_precision():
 
 def draw_all(results) -> dict:
     """Return {file name: figure} for every data figure that needs no detector score."""
-    return {"Fig2_email_flow": fig_flow(results), "Fig3_email_length": fig_lengths(results),
-            "Fig4_exclusion_reasons": fig_attrition(results), "Fig5_measured_change": fig_measured_change(results),
-            "S1_Fig_design_precision": fig_precision()}
+    return {"Fig2_exclusion_reasons": fig_attrition(results), "Fig3_measured_change": fig_measured_change(results),
+            "S1_Fig_design_precision": fig_precision(), "S2_Fig_email_length": fig_lengths(results)}

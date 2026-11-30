@@ -25,7 +25,7 @@ PARAMS = {
     "FIG_WIDTH_IN": {"full": 7.5, "column": 5.2},   # PLOS: 2.63–7.5 in wide, at most 8.75 in high
     "TOST_MARGIN": 0.03,
     "REQUIRED_RESULTS": ["01_data", "02_study1", "03_generation", "04_human_validation/kit", "04_human_validation/score",
-                         "05_training/classical", "05_training/transformers-a", "05_training/transformers-b", "06_judge",
+                         "05_training/classical", "05_training/transformers-a", "05_training/transformers-b", "05_training/format", "06_judge",
                          "07_confirmatory"],
 }
 
@@ -78,7 +78,7 @@ C07 = {k: rcsv(f"07_confirmatory/{k}.csv") for k in ("pe0_dose_response", "pe1_r
                                                     "pe3_mitigations", "secondary_cell_metrics", "h2_source_effect",
                                                     "h4_interventions", "h4b_failure_decomposition", "h1_in_replication",
                                                     "exploratory_extensions", "exploratory_change_dose",
-                                                    "pe_per_generator", "deviation19_sensitivity", "calibration_reliability")}
+                                                    "pe_per_generator", "deviation19_sensitivity", "calibration_reliability", "format_matched")}
 CLAIMS = json.loads((RES / "07_confirmatory/claims.json").read_text(encoding="utf-8")) if (RES / "07_confirmatory/claims.json").exists() else {}
 HV = json.loads((RES / "04_human_validation/score/decisions.json").read_text(encoding="utf-8")) if (RES / "04_human_validation/score/decisions.json").exists() else {}
 GEN_SUM = {g: rcsv(f"03_generation/{g}/generation_summary.csv") for g in TEST_GENERATORS + [TRAIN_GENERATOR]}
@@ -172,6 +172,7 @@ for key, name, cap in (("h2_source_effect", "S_T_h2_source", "H2: external minus
                         "Exploratory extensions (deviation 15): E1 newer human email (EXT3) and E2 generator scale (Qwen2.5-14B)"),
                        ("exploratory_change_dose", "S_T_exploratory_change_dose",
                         "Exploratory (deviation 18): false alarms by measured textual change (1 - cosine to the parent) instead of the instructed level"),
+                       ("format_matched", "S_T_format_matched", "Deviation 22: endpoints on original and format-matched texts, effect of the format alone, replication of the sealed models"),
                        ("pe_per_generator", "S_T_pe_per_generator",
                         "PE1 and PE2 by generator (deviation 19, secondary, not multiplicity-adjusted; exact McNemar is valid within one generator)"),
                        ("deviation19_sensitivity", "S_T_sensitivity_deviation19",
@@ -218,12 +219,17 @@ if len(sec):
         ax.set_xticks(range(5)); ax.set_xticklabels(["L0\\nhuman", "L1\\nproofread", "L2\\npolish", "L3\\nrewrite", "L4\\ncompose"])
         ax.set_title(f"{det} ({model})"); ax.grid(axis="y", lw=0.4, alpha=0.5)
     np.atleast_1d(axes)[0].set_ylabel("False-positive rate at τ5 (%)"); np.atleast_1d(axes)[-1].legend(frameon=False)
-    fig.tight_layout(); save_fig(fig, "Fig6_fpr_by_assistance_level")
+    fig.tight_layout(); save_fig(fig, "Fig4_fpr_by_assistance_level")
 
 if len(pe1):
     rows = ([("PE1 L3", r) for r in pe1[pe1["analysis"] == "primary"].itertuples()]
             + [("PE2 L4", r) for r in pe2[pe2["analysis"] == "primary"].itertuples()])   # deviation 20: sensitivity rows stay in the tables
-    fig, ax = plt.subplots(figsize=(FIG_WIDTH_IN["column"], 0.32 * len(rows) + 1.0))
+    fm = C07["format_matched"]
+    if len(fm):   # deviation 22
+        fm = fm[(fm["analysis"] == "primary") & (fm["text_format"] == "format_matched")]
+        rows += [(lab + " format-matched", r) for ep, lab in (("FM_PE1", "PE1 L3"), ("FM_PE2", "PE2 L4")) for r in fm[fm["endpoint"] == ep].itertuples()]
+    rows.sort(key=lambda x: (x[0][:3], "format-matched" in x[0]))
+    fig, ax = plt.subplots(figsize=(FIG_WIDTH_IN["full"], 0.27 * len(rows) + 1.0))
     ax.axvspan(-100 * TOST_MARGIN, 100 * TOST_MARGIN, color="0.9", zorder=0, label=f"±{100 * TOST_MARGIN:.0f} pp equivalence margin")
     ax.axvline(0, color="0.4", lw=0.8)
     for y, (ep, r) in enumerate(rows):
@@ -233,10 +239,10 @@ if len(pe1):
         ax.plot([100 * a95, 100 * b95], [y, y], color="0.3", lw=0.8)
         if not np.isnan(a90):
             ax.plot([100 * a90, 100 * b90], [y, y], color=OKABE[0] if ep.startswith("PE1") else OKABE[1], lw=2.4)
-        ax.plot(100 * r.delta, y, "o", color="black", ms=3.5)
-    ax.set_yticks(range(len(rows))); ax.set_yticklabels([f"{ep} | {r.regime} | {r.detector}" for ep, r in rows])
+        ax.plot(100 * r.delta, y, "o", color="black", mfc="white" if "format-matched" in ep else "black", ms=4)
+    ax.set_yticks(range(len(rows))); ax.set_yticklabels([f"{ep} | {r.regime} | {r.detector}" for ep, r in rows], fontsize=8)
     ax.invert_yaxis(); ax.set_xlabel("Paired ΔFPR vs human L0 (percentage points)"); ax.legend(frameon=False, loc="lower right")
-    fig.tight_layout(); save_fig(fig, "Fig7_paired_effects_forest")
+    fig.tight_layout(); save_fig(fig, "Fig5_paired_effects_forest")
 
 if len(pe3):
     p3 = pe3[pe3["analysis"] == "primary"]
@@ -250,10 +256,10 @@ if len(pe3):
             ax.annotate(r.mitigation, (100 * r.ai_legit_delta, 100 * r.recall_pool_lower95), textcoords="offset points", xytext=(4, 4), fontsize=8)
         ax.set_title(det); ax.set_xlabel("Δ AI-legitimate FPR (pp, 95% CI)")
     np.atleast_1d(axes)[0].set_ylabel("Δ recall, one-sided 95% lower bound (pp)")
-    fig.tight_layout(); save_fig(fig, "Fig8_mitigation_tradeoffs")
+    fig.tight_layout(); save_fig(fig, "Fig6_mitigation_tradeoffs")
 
 from phishbench import figures
-figures.set_style()   # Fig 2-5 and S1 Fig: text-free aggregates of 01 and 03, the same code as scripts/make_data_figures.py
+figures.set_style()   # Fig 2-3 and S1-S2 Fig: text-free aggregates of 01 and 03, the same code as scripts/make_data_figures.py
 for _name, _fig in figures.draw_all(RES).items():
     save_fig(_fig, _name)
 
@@ -270,7 +276,7 @@ if len(h4):
                         fmt="o", ms=3, capsize=2, color=OKABE[k], label=src)
         ax.axhline(0, color="0.5", lw=0.6); ax.set_title(m, fontsize=8); ax.set_xticks(range(6)); ax.set_xticklabels([f"I{i}" for i in range(1, 7)])
     np.atleast_1d(axes)[0].legend(frameon=False, fontsize=7); np.atleast_1d(axes)[-1].set_xlabel("Intervention")
-    fig.supylabel("Mean Δ logit (95% CI)"); fig.tight_layout(); save_fig(fig, "Fig9_cue_interventions")
+    fig.supylabel("Mean Δ logit (95% CI)"); fig.tight_layout(); save_fig(fig, "Fig7_cue_interventions")
 log("figures", FIGS)
 """),
     md("## 4. Attrition analysis (deviation 12): kept versus excluded generation tasks, aggregates only"),
