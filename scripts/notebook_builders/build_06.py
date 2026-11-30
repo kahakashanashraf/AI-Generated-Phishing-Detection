@@ -24,7 +24,7 @@ PARAMS = {
     "EXTENSION_INPUTS": ["records_ext3", "generated_qwen2.5-7b__ext3", "generated_phi-3.5-mini__ext3", "generated_qwen2.5-14b"],   # deviation 15
     "FM_JUDGE_CELLS": ["EXT-legit-L0", "EXT-legit-L3-qwen2.5-7b", "EXT-legit-L3-phi-3.5-mini", "EXT-legit-L4-qwen2.5-7b",
                        "EXT-legit-L4-phi-3.5-mini", "IN-legit-L0", "EXT2-legit-L0"],   # deviation 22
-    "MAX_ESTIMATED_HOURS": 10.5,   # fail fast instead of losing a 12 h session
+    "MAX_ESTIMATED_HOURS": 6.5,   # fail fast: about 8 GPU hours are left this week (D047)
     "INPUT_ROOT": "/kaggle/input",
 }
 cells = [
@@ -84,8 +84,33 @@ def email_text(r):
 def chat(r):
     return tok.apply_chat_template([{"role": "user", "content": JUDGE_PROMPT.format(email=email_text(r))}],
                                    add_generation_prompt=True, tokenize=False)
+# Only the last position is needed: no cache and, where the model supports it, logits for one position. A batch that does
+# not fit is split in halves AFTER the exception handler has ended (deviation 14: a live traceback keeps GPU memory).
+import gc, inspect
+_KW = {"use_cache": False, **({"logits_to_keep": 1} if "logits_to_keep" in inspect.signature(model.forward).parameters else {})}
+OOM_SPLITS, RESCORED = 0, 0
 @torch.no_grad()
+def forward_score(texts):
+    global OOM_SPLITS
+    res, oom = None, False
+    try:
+        enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
+        logits = model(**enc, **_KW).logits[:, -1, :].float()
+        lp = torch.logsumexp(logits[:, LABEL_IDS["phishing"]], -1); ll = torch.logsumexp(logits[:, LABEL_IDS["legitimate"]], -1)
+        res = torch.sigmoid(lp - ll).cpu().numpy()
+    except torch.OutOfMemoryError:
+        oom = True
+    if oom:
+        enc = logits = None
+        gc.collect()
+        if torch.cuda.is_available(): torch.cuda.empty_cache()
+        assert len(texts) > 1, "one email alone does not fit in GPU memory"
+        OOM_SPLITS += 1
+        h = len(texts) // 2
+        return np.concatenate([forward_score(texts[:h]), forward_score(texts[h:])])
+    return res
 def score(rows):
+    global RESCORED
     prompts = [chat(r) for r in rows]
     lens = [len(tok(p, add_special_tokens=False)["input_ids"]) for p in prompts]
     order = np.argsort(lens, kind="stable"); out = np.zeros(len(rows)); i = 0
@@ -94,10 +119,9 @@ def score(rows):
         while j < len(order) and (j - i + 1) * lens[order[j]] <= TOKEN_BUDGET and j - i < MAX_BATCH:
             j += 1
         j = max(j, i + 1); idx = order[i:j]
-        enc = tok([prompts[k] for k in idx], return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
-        logits = model(**enc).logits[:, -1, :].float()
-        lp = torch.logsumexp(logits[:, LABEL_IDS["phishing"]], -1); ll = torch.logsumexp(logits[:, LABEL_IDS["legitimate"]], -1)
-        out[idx] = torch.sigmoid(lp - ll).cpu().numpy(); i = j
+        out[idx] = forward_score([prompts[k] for k in idx]); i = j
+    for k in np.flatnonzero(~np.isfinite(out)):      # fp16 overflow in a padded batch: score that email alone, without padding
+        out[k] = forward_score([prompts[k]])[0]; RESCORED += 1
     return out
 log("judge", JUDGE_REPO, REV, "| label ids", LABEL_IDS)
 """),
@@ -106,6 +130,7 @@ log("judge", JUDGE_REPO, REV, "| label ids", LABEL_IDS)
 from sklearn.metrics import average_precision_score, roc_auc_score
 va = by_cell["val_r1"]; yv = np.array([r["label"] for r in va])
 _t = time.time(); sv = score(va); _sec = time.time() - _t
+assert np.isfinite(sv).all(), "non-finite judge scores on validation: stop before scoring anything"
 _words = lambda rs: sum(min(1536, textnorm.word_count(r["body"])) + 60 for r in rs)     # 60: prompt overhead
 EST_HOURS = _sec / max(1, _words(va)) * sum(_words(by_cell[c]) for c in SCORE_CELLS) / 3600
 log(f"validation took {_sec:.0f} s; estimated scoring time {EST_HOURS:.1f} h")
@@ -118,19 +143,26 @@ log("validation", REG)
 spath = PRIVATE / "scores" / "D6__zero-shot__M0__s0.csv.gz"
 with gzip.open(spath, "wt", encoding="utf-8", newline="") as f:          # SEALED (deviation 7)
     wr = csv.writer(f, lineterminator="\\n"); wr.writerow(["model_id", "cell", "sample_id", "score"])
+    NONFINITE, _done, _t1 = 0, 0, time.time()
+    _all = sum(_words(by_cell[c]) for c in SCORE_CELLS)
     for c in SCORE_CELLS:
-        for r, s in zip(by_cell[c], score(by_cell[c])):
+        cs = score(by_cell[c]); NONFINITE += int((~np.isfinite(cs)).sum())
+        for r, s in zip(by_cell[c], cs):
             wr.writerow([REG["model_id"], c, r["sample_id"], f"{float(s):.8f}"])
-        log("  scored", c, len(by_cell[c]))
+        _done += _words(by_cell[c])
+        log("  scored", c, len(by_cell[c]), f"| {100 * _done / _all:.0f}% | hours left about {(time.time() - _t1) / _done * (_all - _done) / 3600:.1f}")
     for r, s in zip(va, sv):
         wr.writerow([REG["model_id"], "VALIDATION", r["sample_id"], f"{float(s):.8f}"])
 SEAL = {spath.name: manifest.sha256_file(spath)}
 manifest.write_json(SAFE / "seal_manifest.json", {"part": "judge", "files": SEAL})
 with (SAFE / "model_registry.csv").open("w", newline="", encoding="utf-8") as f:
     wr = csv.DictWriter(f, fieldnames=list(REG.keys()), lineterminator="\\n"); wr.writeheader(); wr.writerow(REG)
-GATES = {"validation_fpr_at_tau5_le_0.05": REG["val_fpr_at_tau5"] <= 0.05 + 1e-12, "sealed": len(SEAL) == 1}
+GATES = {"validation_fpr_at_tau5_le_0.05": REG["val_fpr_at_tau5"] <= 0.05 + 1e-12, "sealed": len(SEAL) == 1,
+         "all_scores_finite": NONFINITE == 0}
+log("out-of-memory splits", OOM_SPLITS, "| emails scored again alone", RESCORED)
 manifest.write_json(SAFE / "run_manifest.json", {"notebook": "06_Zero_Shot_LLM_Judge", "status": "COMPLETED" if all(GATES.values()) else "COMPLETED_WITH_GATE_FAILURES",
-                    "gates": GATES, "input_sha256": INPUT_SHA256, "params": PARAMS, "environment": ENV, "selftest": SELFTEST,
+                    "gates": GATES, "oom_splits": OOM_SPLITS, "rescored_alone": RESCORED, "estimated_hours": EST_HOURS,
+                    "input_sha256": INPUT_SHA256, "params": PARAMS, "environment": ENV, "selftest": SELFTEST,
                     "runtime_seconds": round(time.time() - T0, 1), "files": manifest.file_hashes(SAFE)})
 log("gates", GATES); assert all(GATES.values())
 """),
