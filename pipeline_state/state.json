@@ -31,8 +31,7 @@
   },
   "06": {
     "state": "pending",
-    "not_before": "2026-12-05T00:10:00+00:00",
-    "note": "GPU-heavy (05-transformers about 8-9 h in two shards): starts after the weekly reset so no run is cut off by the quota"
+    "note": "released early 2026-11-30: owner reports 8 GPU hours left; 06 estimates its run time after validation and stops if above 6.5 h (D047)"
   },
   "05-classical": {
     "state": "done",

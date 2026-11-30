@@ -25,8 +25,8 @@ This is a draft. Text in [square brackets] must be completed or confirmed by the
 - Amit Dasgupta: University of Technology Sydney, Sydney, New South Wales, Australia.
 
 These three were given by the owner on 2026-11-30 and replace the earlier "EliteLab" entry (D046). To confirm before submission: the
-school or faculty names; the campus address of the Melbourne Institute of Technology; that each author is currently enrolled or
-employed there (or, if not, the current affiliation); and whether 4ELITE should be a second affiliation.
+school or faculty names and the campus address of the Melbourne Institute of Technology. Otherwise settled: the owner confirmed on 2026-11-30 that the three
+authors study there and that 4ELITE is not a second affiliation.
 Personal contact emails are held by the corresponding author and are not stored in the repository; only the corresponding author's
 address appears in the manuscript. Consequence for ethics: the authors now have institutions, so the rating by authors should be
 covered by an institutional determination (Multimedia University, the corresponding author's institution, is the natural route).

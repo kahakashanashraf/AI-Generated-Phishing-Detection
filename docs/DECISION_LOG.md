@@ -430,3 +430,9 @@ None of these may be scored before N20.
 - **Practice round 1:** returned by both raters; one item excluded as unreadable (a workbook defect). Agreement was low on (c) and DN. Deviation 23: workbook fix and a second practice round.
 - **Independence.** Before round 2 the coordinator asks both raters to confirm that their answers and comments are their own and that no AI tool or web search was used, as the guide requires. Round 1 counts nowhere, so nothing is lost if it was not followed there.
 
+## D047 — 2026-11-30 — 06 released early, after hardening
+- **Reason:** the owner reports 8 GPU hours left this week, and 06 is the only step that can run (07 waits for the ratings).
+- **Hardening before the first run (the scoring rule is unchanged):** logits for the last position only and no cache; a batch that does not fit is split after the exception handler has ended; a non-finite score is computed again for that email alone, and the run fails if any remains; the run stops after validation when its estimated time exceeds 6.5 h.
+- **Checked:** a dry run with a small model, an injected out-of-memory event and an injected non-finite score; batched and single scores agree to 1e-7.
+- **Affiliations (owner, 2026-11-30):** Das, Juhi and Dasgupta study at the institutions given in D046; 4ELITE is not a second affiliation for them.
+
