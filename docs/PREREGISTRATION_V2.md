@@ -603,4 +603,4 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - *Change.* A second practice round of 20 new items precedes the real rating. RW items are GPT-4o rewrites of R1 **training** parents with a readable original and rewrite (20–300 words), so they cannot be in the real sample, which uses test parents only. DN items are LLMGen and Greco24 legitimate emails not used in round 1 (seed 2027). The raters discuss the disagreements of round 1 first. The guide may be clarified once, as deviation 11 allows; its definitions and answer options do not change.
 - *Why.* The first round showed that the definitions were not yet applied in the same way, and it contained a broken item.
 - *Results affected.* None. Procedure only.
-
+- *Addendum (2026-12-02).* Round 2 did not reach consistent use of the definitions (D048), so a third practice round of 20 new items follows, drawn in the same way with seed 2028 and with no overlap with rounds 1 and 2. Procedure only.

@@ -182,7 +182,7 @@ PRACTICE2_RW_CELL, PRACTICE2_PROVIDER = "train_r1_rw", "d2_gpt4o"
 
 
 def draw_practice_round2(records: list[dict], exclude_ids: set, rw_per_label: int = 6, dn_per_cell: int = 4, seed: int = 2027,
-                         min_words: int = 20, max_words: int = 300) -> tuple[list[dict], list[dict]]:
+                         min_words: int = 20, max_words: int = 300, prefix: str = "P2") -> tuple[list[dict], list[dict]]:
     """Second practice round (deviation 23). RW: GPT-4o rewrites of R1 TRAINING parents, which can never be in the real sample
     (it uses test parents only), with a readable original and rewrite (both bodies min_words to max_words long, no raw MIME
     subject). DN: LLMGen and Greco24 legitimate emails that were not in round 1. Returns (items with text, key)."""
@@ -206,7 +206,7 @@ def draw_practice_round2(records: list[dict], exclude_ids: set, rw_per_label: in
         for j, i in enumerate(np.random.default_rng(_seed(seed, "practice2-order", task)).permutation(len(rows)), 1):
             x = dict(rows[i])
             r = x.pop("_r")
-            x["item_id"] = f"P2-{task}-{j:02d}"
+            x["item_id"] = f"{prefix}-{task}-{j:02d}"
             out.append(x)
             key.append({"item_id": x["item_id"], "task": task, "sample_id": r["sample_id"], "cell": r["cell"],
                         "original_label": LABEL_NAME[int(r["label"])]})

@@ -17,6 +17,9 @@
       Second practice round (deviation 23): writes practice2_A.xlsx, practice2_B.xlsx and practice2_key.csv to OUT_DIR
       (private: they contain email text). Items never overlap with the real sample or with round 1.
 
+  python scripts/human_validation.py practice3-kit path/to/records.jsonl.gz OUT_DIR KEY1.csv KEY2.csv
+      A third round, excluding the items of every earlier round.
+
   python scripts/human_validation.py practice2 path/to/practice2_A.xlsx path/to/practice2_B.xlsx
       As "practice", for round 2. Writes results/04_human_validation/practice/practice2_ratings.csv.
 
@@ -82,16 +85,18 @@ def main(argv: list[str]) -> int:
         wb.save(argv[2])
         print(f"text cells stored as text: {fixed} -> {argv[2]}")
         return 0
-    if argv[:1] == ["practice2-kit"] and len(argv) == 4:
+    if argv[:1] in (["practice2-kit"], ["practice3-kit"]) and len(argv) >= 4:
+        # practice3-kit RECORDS OUT_DIR KEY1 KEY2 ...: a further round, excluding every earlier practice item (deviation 23)
         from phishbench import manifest
+        n = 2 if argv[0] == "practice2-kit" else 3
         recs = [r for r in manifest.read_jsonl(Path(argv[1])) if not r["cell"].startswith("INFULL")]
-        used = {r["sample_id"] for r in _read(Path(argv[2]))}
-        items, key = hv.draw_practice_round2(recs, used)
-        out = Path(argv[3])
+        keys, out = (argv[2:3], Path(argv[3])) if n == 2 else (argv[3:], Path(argv[2]))
+        used = {r["sample_id"] for k in keys for r in _read(Path(k))}
+        items, key = hv.draw_practice_round2(recs, used, seed=2025 + n, prefix=f"P{n}")
         out.mkdir(parents=True, exist_ok=True)
         for rater in "AB":
-            hv.write_workbook(out / f"practice2_{rater}.xlsx", items, f"{rater} (PRACTICE ROUND 2)")
-        _write(out / "practice2_key.csv", key, list(key[0]))
+            hv.write_workbook(out / f"practice{n}_{rater}.xlsx", items, f"{rater} (PRACTICE ROUND {n})")
+        _write(out / f"practice{n}_key.csv", key, list(key[0]))
         print({t: sum(x["task"] == t for x in items) for t in ("RW", "DN")}, "items digest", hv.items_digest(items)[:16], "->", out)
         return 0
     if argv[:1] in (["practice"], ["practice2"]) and len(argv) == 3:

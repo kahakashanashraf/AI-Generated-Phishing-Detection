@@ -436,3 +436,12 @@ None of these may be scored before N20.
 - **Checked:** a dry run with a small model, an injected out-of-memory event and an injected non-finite score; batched and single scores agree to 1e-7.
 - **Affiliations (owner, 2026-11-30):** Das, Juhi and Dasgupta study at the institutions given in D046; 4ELITE is not a second affiliation for them.
 
+## D048 — 2026-12-02 — Practice round 2; a third round before the real rating
+- **06 finished** on 2026-11-30 in 4.5 h (estimate 5.1 h; 37 out-of-memory splits, no rescoring); all gates PASS; scores sealed.
+- **Round 2** (after the team discussion of round 1; answers in `results/04_human_validation/practice/practice2_ratings.csv`, no text):
+    - rater A: every cell filled; the RW label equals the original label in 12 of 12 items;
+    - rater B: the DN sheet was left empty; in (b) 9 of 12 answers are "added", although the links, addresses and numbers of most rewrites are unchanged; the RW label equals the original label in 4 of 12;
+    - agreement on RW: (a) 7/12, (b) 1/12, (c) 4/12.
+- **Action:** a written note for rater B on (a), (b), (c) and the DN sheet, with the round-2 answers set against the reference labels; a third practice round of 20 new items for both raters (`practice3-kit`, seed 2028, no overlap with rounds 1–2, deviation 23).
+- **Proposed readiness rule (owners to confirm):** the real workbooks are handed out only after a practice round in which every cell is filled, each rater's RW label equals the original label in at least 10 of 12 items, and the raters agree on (c) in at least 10 of 12. If a rater does not reach it, another author may take the rater's place; this is recorded before the real rating starts.
+
