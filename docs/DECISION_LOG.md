@@ -455,3 +455,8 @@ None of these may be scored before N20.
 - **Handed out:** the corrected workbooks of deviation 23 (395 RW and 100 DN items each, no answers), with a one-page instruction sheet repeating the rules of deviations 9–11: work alone, no discussion until both are done, no AI tools or web search, comments optional, and a signed one-line independence statement on return. SHA-256 (first 16): A 47e257bd8c7cf900, B 959714512eb42e3d.
 - **On return:** extract answers (`scripts/human_validation.py extract`), list disagreements, adjudicate, commit; 04-score then runs. Before 07, the owner makes Zenodo `v0.6-prescoring` (deviations 21–23).
 
+## D051 — 2026-12-03 — Deviations 21–23 timestamped on Zenodo
+- **Record.** GitHub release `v0.6-prescoring` (tag at commit 247c679, which contains deviations 21–23 and D044–D050) was archived by Zenodo as **10.5281/zenodo.24783153**, created on 2026-12-03 at 12:36:40 UTC.
+- **Timing.** Every detector score (05 classical, transformers a and b, format, 06) is sealed; no seal has been opened. The raters have the real workbooks; no real rating has been returned.
+- **The six pre-scoring snapshots:** v0.1-protocol 10.5281/zenodo.24627573; v0.2-extensions 10.5281/zenodo.24629702; v0.3-prescoring 10.5281/zenodo.24653349; v0.4-prescoring 10.5281/zenodo.24654756; v0.5-prescoring 10.5281/zenodo.24654993; v0.6-prescoring 10.5281/zenodo.24783153. The next release is v1.0 at submission.
+

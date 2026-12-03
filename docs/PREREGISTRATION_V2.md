@@ -575,13 +575,13 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - *Checked:* 07 dry runs in both §3.5 scenarios, all gates passing. A parent missing one generator's L1 output entered the L3 pairs on the available basis and was excluded on the complete case, as intended.
 - *Timing:* made before any score was seen. It is timestamped by a Zenodo release (`v0.5-prescoring`) before 07 runs.
 
-**Deviation 21 (2026-11-30, before 07 has opened any seal): date correction for the Nazario 2022 phishing.**
+**Deviation 21 (2026-11-30, before 07 has opened any seal): date correction for the Nazario 2022 phishing.** Timestamped by Zenodo 10.5281/zenodo.24783153 (`v0.6-prescoring`, D051).
 - *Finding:* §2.1 states that the `phishing-2022` messages "were collected before ChatGPT". The archive file (SHA-256 `a6291e2cb990…`, equal to the committed receipt) also holds messages dated after ChatGPT's public release on 30 November 2022. Of the 142 messages in EXT-phish-H, 9 are dated after that day and 2 on it; one date cannot be parsed.
 - *Correction:* EXT-phish-H is described as "messages in the 2022 archive, treated as human-written by convention; 11 of 142 are dated on or after ChatGPT's public release". The same wording is used in the manuscript. No cell, label, threshold or model changes.
 - *Sensitivity (S7):* 07 §5b also reports recall at τ5 on EXT-phish-H without the 11 IDs listed in `docs/nazario2022_dates.json` (D2 and D5, M0). The list comes from `scripts/check_nazario_dates.py`, which reads only message dates, checks the file hash against the committed receipt, and writes counts and IDs, never text.
 - *Why now:* the check was made while drafting the paper, before any score has been seen. It is a factual correction of the protocol text. Nothing in the locked test set changes.
 
-**Deviation 22 (2026-11-30, before 06 has run and before 07 has opened any seal): format-matched analysis of the external legitimate emails.**
+**Deviation 22 (2026-11-30, before 06 has run and before 07 has opened any seal): format-matched analysis of the external legitimate emails.** Timestamped by Zenodo 10.5281/zenodo.24783153 (`v0.6-prescoring`, D051).
 - *Finding.* All 1,000 EXT-legit-L0 emails are lower-case and tokenised, as the compilation distributes them: no upper-case letter, and every sentence mark preceded by a space. No other human test cell has this format. The kept AI versions (L1–L4) have ordinary casing and spacing at every level. The audit (`scripts/check_surface_format.py`, `docs/surface_format.json`) reads texts only. No score has been seen.
 - *Consequence.* For detectors with a case-sensitive tokeniser (D5 RoBERTa, D6 Granite) the contrast between L0 and L1–L4 combines AI assistance with restored formatting, and the source effect H2 combines source with format. D1–D3 lower-case their input and use word tokens only.
 - *Format function.* `textnorm.format_match` lower-cases a text and puts spaces around every punctuation mark. Applied to the originals it changes white space only: 95.4% of the bodies are reproduced exactly, and all of them when white space is ignored.
@@ -596,7 +596,7 @@ They are **exploratory**. They never enter the §7 claim table or the Holm famil
 - *Checked.* Unit tests (the function is idempotent, keeps every non-space character, and leaves the features of the TF-IDF detectors unchanged); a dry run of `05-format`, where D1–D3 scores were identical on both formats; and 07 dry runs in both §3.5 scenarios, all gates passing.
 - *Timing.* Made before any score was seen. It is timestamped together with deviation 21 by the next Zenodo release, before 07 runs.
 
-**Deviation 23 (2026-11-30, before any item of the real sample is rated): rating workbook defect and a second practice round.**
+**Deviation 23 (2026-11-30, before any item of the real sample is rated): rating workbook defect and a second practice round.** Timestamped by Zenodo 10.5281/zenodo.24783153 (`v0.6-prescoring`, D051).
 - *Finding.* Text cells that start with "=" (raw MIME-encoded subjects) were stored in the workbooks as spreadsheet formulas, which Excel drops or repairs. One practice item (P-RW-02, whose original also has no body) was unreadable, and one subject in the real sample is affected (RW-190, the subject of the original).
 - *Fix.* `write_workbook` stores such cells as text. The two real workbooks, which nobody has rated, were corrected with `scripts/human_validation.py fix-workbook`. Every cell value is unchanged, the drop-down lists are kept, and no item, order or key changes.
 - *Practice round 1 (20 items).* Agreement on the 19 readable items: (a) 11/11; (b) 8/11 (kappa 0.00); (c) 6/11 (kappa 0.20); DN 4/8 (kappa 0.00). The answers are in `results/04_human_validation/practice/practice_ratings.csv`. As fixed in deviation 11, they enter no statistic.
