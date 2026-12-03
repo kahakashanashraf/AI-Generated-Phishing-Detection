@@ -445,3 +445,8 @@ None of these may be scored before N20.
 - **Action:** a written note for rater B on (a), (b), (c) and the DN sheet, with the round-2 answers set against the reference labels; a third practice round of 20 new items for both raters (`practice3-kit`, seed 2028, no overlap with rounds 1–2, deviation 23).
 - **Proposed readiness rule (owners to confirm):** the real workbooks are handed out only after a practice round in which every cell is filled, each rater's RW label equals the original label in at least 10 of 12 items, and the raters agree on (c) in at least 10 of 12. If a rater does not reach it, another author may take the rater's place; this is recorded before the real rating starts.
 
+## D049 — 2026-12-03 — Practice round 3
+- **Answers** (no text): `results/04_human_validation/practice/practice3_ratings.csv`. Every cell filled by both raters, and no item text changed.
+- **Agreement:** RW (a), (b) and (c) 12/12 each (kappa 1.00); DN 7/8 (kappa 0.75). The RW label equals the original label in 11/12 for each rater.
+- **Independence check before the real rating.** The two raters gave identical answers to all 36 RW questions, including the only "unsure" and the only "no/removed". Rater B saved the workbook about 17 hours after rater A, and in round 2 had matched rater A on 4/12 labels. Rater A's comments changed in style from round 1 (short, informal) to round 3 (full analytic sentences). None of this proves dependence: round 3 followed a joint discussion, and it may have been done together. The owner is asked how round 3 was done before the real workbooks are handed out (deviations 9–11 require independent rating and no AI tools).
+
