@@ -450,3 +450,8 @@ None of these may be scored before N20.
 - **Agreement:** RW (a), (b) and (c) 12/12 each (kappa 1.00); DN 7/8 (kappa 0.75). The RW label equals the original label in 11/12 for each rater.
 - **Independence check before the real rating.** The two raters gave identical answers to all 36 RW questions, including the only "unsure" and the only "no/removed". Rater B saved the workbook about 17 hours after rater A, and in round 2 had matched rater A on 4/12 labels. Rater A's comments changed in style from round 1 (short, informal) to round 3 (full analytic sentences). None of this proves dependence: round 3 followed a joint discussion, and it may have been done together. The owner is asked how round 3 was done before the real workbooks are handed out (deviations 9–11 require independent rating and no AI tools).
 
+## D050 — 2026-12-03 — Real workbooks handed out
+- **Owner's account of round 3:** after a joint discussion of the errors of rounds 1 and 2, each rater did round 3 separately; the improvement is attributed to that discussion. Accepted; round 3 meets the readiness rule of D048.
+- **Handed out:** the corrected workbooks of deviation 23 (395 RW and 100 DN items each, no answers), with a one-page instruction sheet repeating the rules of deviations 9–11: work alone, no discussion until both are done, no AI tools or web search, comments optional, and a signed one-line independence statement on return. SHA-256 (first 16): A 47e257bd8c7cf900, B 959714512eb42e3d.
+- **On return:** extract answers (`scripts/human_validation.py extract`), list disagreements, adjudicate, commit; 04-score then runs. Before 07, the owner makes Zenodo `v0.6-prescoring` (deviations 21–23).
+
