@@ -460,3 +460,9 @@ None of these may be scored before N20.
 - **Timing.** Every detector score (05 classical, transformers a and b, format, 06) is sealed; no seal has been opened. The raters have the real workbooks; no real rating has been returned.
 - **The six pre-scoring snapshots:** v0.1-protocol 10.5281/zenodo.24627573; v0.2-extensions 10.5281/zenodo.24629702; v0.3-prescoring 10.5281/zenodo.24653349; v0.4-prescoring 10.5281/zenodo.24654756; v0.5-prescoring 10.5281/zenodo.24654993; v0.6-prescoring 10.5281/zenodo.24783153. The next release is v1.0 at submission.
 
+## D052 — 2026-12-08 — Real ratings returned
+- **Returned:** rater B on 2026-12-08 06:13 UTC, rater A at 15:22 UTC. Both complete (495 items, every cell valid); no item text changed (six cells of rater B differ only by Excel's `_x000D_` escape of carriage returns).
+- **Provenance of rater A's file (owner, 2026-12-08):** rater A wrote the answers on paper in item order, because moving left and right across the sheet was awkward, and then entered them into the workbook with a script; the file was therefore saved by openpyxl, not by Excel. A row-shift check supports the entry for RW: label agreement with rater B is 85–100% in every block of 40 rows of rater A's order, and about 47% if the answers are shifted by one row. The DN entry cannot be checked this way, because rater B answered "yes" to 98 of 100. Rater A is asked to compare a sample of DN rows with the paper notes, and the notes are kept.
+- **Agreement before adjudication:** (c) 380/395, kappa 0.93; (a) 379/395, kappa 0.31; (b) 370/395, kappa 0.20; DN 76/100, kappa −0.04 (rater B yes 98, rater A yes 78). Kappa is low where one category dominates; Gwet's AC1 is reported beside it (deviation 9).
+- **Next:** 80 disagreements in `results/04_human_validation/ratings/adjudication.csv`; the raters resolve them (coordinator decides what remains), each rater signs the independence statement, then 04-score runs.
+
