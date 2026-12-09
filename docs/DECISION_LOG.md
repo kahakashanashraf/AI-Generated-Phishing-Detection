@@ -496,3 +496,8 @@ None of these may be scored before N20.
 - **Questions, rules and adjudication:** as in the main validation (rating guide unchanged), with the independence statement on return.
 - **Role:** descriptive only. Label preservation, intent and security-element rates and DN plausibility are reported with Wilson intervals beside X5; no decision of 07 depends on them, and X5 stays exploratory whatever the result.
 
+
+## D058 — 2026-12-09 — G3 (Mistral-7B) run 1 failed without output; rerun unchanged
+- **What happened.** 03-g3-mistral-7b run 1 (pushed 06:07 UTC, code 47e2b74) stopped with Kaggle status ERROR after 9,163 s. The log shows normal progress to batch 81 of 179 (2,567 of 4,000 tasks) and no Python error or traceback; the kernel wrote no output (0 B), because the notebook writes its files only after generation. The cause is not known; the owner's GPU quota was not exhausted (27 h left on 9 December).
+- **What was seen.** Only the progress log (counts and throughput). No generated text, filter result or score exists or was viewed.
+- **Handling.** Run 2 uses the same notebook and the same code (no change under `phishbench/` or `scripts/` since 47e2b74). It is not a continuation (deviation 14), because run 1 left no partial outputs. 05-gen3 waits for run 2. Run 1 is reported as a technical failure.
