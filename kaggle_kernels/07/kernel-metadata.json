@@ -1,0 +1,31 @@
+{
+  "id": "ddipra/07-confirmatory-evaluation",
+  "title": "07-confirmatory-evaluation",
+  "code_file": "07_Confirmatory_Evaluation.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "ddipra/phishbench-03-qwen2-5-7b-outputs"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "ddipra/01-data-sources-audit-and-locked-cells",
+    "ddipra/03-generation-phi-3-5-mini-cont",
+    "ddipra/05-training-classical",
+    "ddipra/05-training-transformers-a",
+    "ddipra/05-training-transformers-b",
+    "ddipra/06-zero-shot-llm-judge",
+    "ddipra/05-training-format",
+    "ddipra/01b-extension-newer-human-email",
+    "ddipra/03-ext3-generation-qwen2-5-7b",
+    "ddipra/03-ext3-generation-phi-3-5-mini",
+    "ddipra/03-e2-generation-qwen2-5-14b"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "docker_image_pinning_type": "original"
+}
