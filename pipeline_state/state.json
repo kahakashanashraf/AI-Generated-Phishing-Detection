@@ -67,7 +67,9 @@
     "finished": "2026-11-29T08:19:31.309628+00:00"
   },
   "04-score": {
-    "state": "pending"
+    "state": "running",
+    "pushed": "2026-12-09T05:24:29.589558+00:00",
+    "commit": "d7e99362ea64cdb00ab8e3a6c103c1cc21ebca44"
   },
   "05-transformers-a": {
     "state": "done",
