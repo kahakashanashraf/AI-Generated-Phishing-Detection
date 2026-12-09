@@ -44,7 +44,9 @@
     "finished": "2026-11-29T14:14:33.112283+00:00"
   },
   "07": {
-    "state": "pending"
+    "state": "running",
+    "pushed": "2026-12-09T05:29:09.569350+00:00",
+    "commit": "50363edb25ea3ba5b777cb661aa872325f54124d"
   },
   "04-kit": {
     "state": "done",
@@ -67,9 +69,10 @@
     "finished": "2026-11-29T08:19:31.309628+00:00"
   },
   "04-score": {
-    "state": "running",
+    "state": "done",
     "pushed": "2026-12-09T05:24:29.589558+00:00",
-    "commit": "d7e99362ea64cdb00ab8e3a6c103c1cc21ebca44"
+    "commit": "d7e99362ea64cdb00ab8e3a6c103c1cc21ebca44",
+    "finished": "2026-12-09T05:28:57.644597+00:00"
   },
   "05-transformers-a": {
     "state": "done",
