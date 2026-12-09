@@ -470,4 +470,5 @@ None of these may be scored before N20.
 - **Adjudication** (`results/04_human_validation/ratings/adjudication.csv`): all 80 disagreements resolved; 79 by the two raters together, 1 by the coordinator without the key (RW-006, resolved "unsure"). In one item (RW-256, rater A "legitimate", rater B "unsure") the raters agreed on a third answer, "phishing". The `note` column records who decided. No item text was changed in the adjudication workbook.
 - **Owner's instruction (2026-12-09):** commit now. The raters' written independence statements (deviation 10) had not yet been received; the owner collects them and they are recorded here when they arrive.
 - **Consequence:** this commit starts 04-score; 07 then opens the sealed scores once, as pre-registered.
+- **Independence statements (owner, 2026-12-09):** both raters sent their statements by message after completing the work; the adjudication itself was done by the two raters together in an online session, as the protocol requires. The messages are kept by the owner.
 
