@@ -14,6 +14,7 @@
 - **Deviation 19** (answers to an external pre-results review), archived **before any sealed score was opened**: Zenodo [10.5281/zenodo.24654756](https://doi.org/10.5281/zenodo.24654756) (`v0.4-prescoring`, 2026-11-29).
 - **Deviation 20** (available pairs as the primary basis), archived **before any sealed score was opened**: Zenodo [10.5281/zenodo.24654993](https://doi.org/10.5281/zenodo.24654993) (`v0.5-prescoring`, 2026-11-29).
 - **Deviations 21–23** (Nazario 2022 dates, the format-matched analysis, the rating-workbook fix and further practice rounds), archived **before any sealed score was opened**: Zenodo [10.5281/zenodo.24783153](https://doi.org/10.5281/zenodo.24783153) (`v0.6-prescoring`, 2026-12-03).
+- **Deviation 24** (a third model family, Mistral-7B; an analysis of what drives false alarms; the test kit), archived **after 07 run 1 was cancelled unseen and before any result was viewed**: Zenodo [10.5281/zenodo.24995763](https://doi.org/10.5281/zenodo.24995763) (`v0.7-prescoring`, 2026-12-09).
 - **All versions:** concept DOI [10.5281/zenodo.24627572](https://doi.org/10.5281/zenodo.24627572).
 
 ## START HERE (v2 plan, 2026-11-26)

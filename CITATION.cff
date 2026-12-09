@@ -32,6 +32,9 @@ identifiers:
     value: 10.5281/zenodo.24627573
     description: v0.1-protocol, the protocol snapshot taken before the confirmatory analysis
   - type: doi
+    value: 10.5281/zenodo.24995763
+    description: v0.7-prescoring, deviation 24 (third model family, false-alarm features, test kit), taken before any result was seen
+  - type: doi
     value: 10.5281/zenodo.24783153
     description: v0.6-prescoring, deviations 21-23 (date correction, format-matched analysis, rating-workbook fix), taken before any sealed score was opened
   - type: doi

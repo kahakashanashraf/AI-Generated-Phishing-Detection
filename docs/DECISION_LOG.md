@@ -484,3 +484,8 @@ None of these may be scored before N20.
 - **Runs:** `03-g3-mistral-7b` (4,000 tasks; at Qwen2.5-7B's speed about 5.6 GPU hours) and `05-gen3` (well under an hour). 06 is not rerun: X5 uses D2 and D5 only.
 - **Order:** 03-g3 → 05-gen3 → Zenodo `v0.7-prescoring` (deviation 24) → 07 run 2 → 08.
 
+## D056 — 2026-12-09 — Deviation 24 timestamped on Zenodo
+- **Record.** GitHub release `v0.7-prescoring` (tag at commit 6692869, which contains deviation 24, D054–D055 and the pushed 03-g3 notebook) was archived by Zenodo as **10.5281/zenodo.24995763**, created on 2026-12-09 at 06:11:32 UTC.
+- **Timing.** No result has been seen: 07 run 1 was cancelled unseen (D054); 03-g3 is running; 05-gen3 and 07 run 2 follow.
+- **Snapshots:** v0.1 24627573, v0.2 24629702, v0.3 24653349, v0.4 24654756, v0.5 24654993, v0.6 24783153, v0.7 24995763 (all 10.5281/zenodo.*). Next: v1.0 at submission.
+
