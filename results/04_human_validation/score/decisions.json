@@ -1,0 +1,25 @@
+{
+  "decisions": {
+    "phi-3.5-mini": {
+      "label_preservation": 1.0,
+      "ci95": [
+        0.9809,
+        1.0
+      ],
+      "rw_results_role": "primary"
+    },
+    "qwen2.5-7b": {
+      "label_preservation": 0.9899,
+      "ci95": [
+        0.9639,
+        0.9972
+      ],
+      "rw_results_role": "primary"
+    }
+  },
+  "kappa_rewrite_label": 0.926,
+  "kappa_target": 0.6,
+  "kappa_target_met": true,
+  "n_disagreements": 80,
+  "preservation_min": 0.9
+}
