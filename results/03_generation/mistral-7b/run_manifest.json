@@ -1,0 +1,142 @@
+{
+  "notebook": "03_Graded_AI_Assistance_Generation[mistral-7b]",
+  "task_set": "g3",
+  "status": "COMPLETED",
+  "cuda_error": null,
+  "attrition_flags_kept_rate_below_0.80": {
+    "EXT-legit-L2-mistral-7b": 0.773,
+    "EXT-legit-L3-mistral-7b": 0.581
+  },
+  "private_files_sha256": {
+    "file_sha256": {
+      "generated_mistral-7b.jsonl.gz": "afddd0ae02489f4c2130c8fe211f464795e7a47c2f078ed55bc0d11c3a3a851f",
+      "rejected_ids_mistral-7b.json": "43f2cc67470f570f052a849840007ef21bfe29910d7ef6ceb87bbc2ac8ad0a9e"
+    },
+    "content_sha256": {
+      "generated_mistral-7b": "5faec062a9cec39a7b510b518387ab2970bb305dd77017f306393ca8eeb498fb"
+    }
+  },
+  "gates": {
+    "privacy_no_text_in_safe_outputs": true,
+    "every_task_attempted": true
+  },
+  "generator": "mistral-7b",
+  "model_repo": "mistralai/Mistral-7B-Instruct-v0.3",
+  "model_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "role": "family",
+  "dtype": "float16",
+  "decoding": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 2048,
+    "do_sample": true
+  },
+  "seeding": "per batch (deviation 2)",
+  "embedder": {
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "cosine_threshold": 0.7
+  },
+  "records_01_sha256": "bbf544db7cc0145a31c4ab558ad8cb275e30165de9e440a67212c8c495c69616",
+  "phishbench_commit": "1960649c27d53579caf9daa40df5d0c467ce68f9",
+  "requests": 4000,
+  "requests_this_run": 4000,
+  "kept": 3292,
+  "batches": 179,
+  "new_tokens": 1407332,
+  "continuation_of": null,
+  "runtime_seconds": 30629.0,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "params": {
+    "REPO_URL": "https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git",
+    "CODE_COMMIT": "1960649c27d53579caf9daa40df5d0c467ce68f9",
+    "SEED": 2026,
+    "GENERATOR": "mistral-7b",
+    "GENERATORS": {
+      "qwen2.5-7b": {
+        "repo": "Qwen/Qwen2.5-7B-Instruct",
+        "role": "test",
+        "kv_budget_gb": 4.5,
+        "dtype": "float16"
+      },
+      "phi-3.5-mini": {
+        "repo": "microsoft/Phi-3.5-mini-instruct",
+        "role": "test",
+        "kv_budget_gb": 9.0,
+        "dtype": "float16"
+      },
+      "olmo-2-7b": {
+        "repo": "allenai/OLMo-2-1124-7B-Instruct",
+        "role": "train",
+        "kv_budget_gb": 7.0,
+        "dtype": "float16"
+      },
+      "qwen2.5-14b": {
+        "repo": "Qwen/Qwen2.5-14B-Instruct",
+        "role": "scale",
+        "kv_budget_gb": 6.0,
+        "dtype": "float16",
+        "quantization": "nf4",
+        "pip": "bitsandbytes==0.50.2"
+      },
+      "mistral-7b": {
+        "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+        "role": "family",
+        "kv_budget_gb": 4.5,
+        "dtype": "float16"
+      }
+    },
+    "EMBED_REPO": "sentence-transformers/all-MiniLM-L6-v2",
+    "COSINE_THRESHOLD": 0.7,
+    "MAX_BATCH": 32,
+    "FIRST_BATCH_MIN_PASS": 0.5,
+    "MAX_GEN_SECONDS": 37800,
+    "ATTRITION_FLAG_BELOW": 0.8,
+    "CONTINUATION": false,
+    "TASK_SET": "g3",
+    "OUTPUT_STEM": "mistral-7b",
+    "EXTENSION_LEVELS": [
+      "L3",
+      "L4"
+    ],
+    "E2_N_PARENTS": 400,
+    "RETRY_REASONS": [
+      "not_run_time_limit",
+      "oom",
+      "not_run_cuda_error"
+    ],
+    "EXPECTED_VERSIONS": {
+      "sklearn": "1.6.1",
+      "transformers": "5.20.2",
+      "sentence_transformers": "5.7.0"
+    }
+  },
+  "environment": {
+    "utc": "2026-12-09T12:34:27.156377+00:00",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "pkg_numpy": "2.1.3",
+    "pkg_pandas": "2.3.3",
+    "pkg_sklearn": "1.6.1",
+    "pkg_torch": "2.11.0+cu130",
+    "pkg_transformers": "5.20.2",
+    "pkg_vllm": null,
+    "pkg_langdetect": "present",
+    "git_commit": "1960649c27d53579caf9daa40df5d0c467ce68f9",
+    "kaggle_docker_image": "gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "phishbench": "2.1.0",
+    "cuda_devices": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  },
+  "selftest": "Ran 57 tests in 4.848s",
+  "files": {
+    "generation_summary.csv": "1a5086490407eedcc795065c172294aced4da6819c2480193529f2442112b5c5",
+    "manipulation_check.csv": "6b07366caeda215371af85e87b052ead5a64e79c872f6211ebbe011732c507ba",
+    "private_files_sha256.json": "40866b099e75a8a4272c9e996482a32249932d291f6ccd04ce53236c9aaa450a"
+  }
+}

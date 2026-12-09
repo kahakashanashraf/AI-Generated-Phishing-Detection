@@ -1,0 +1,5 @@
+cell,n,jaccard_mean,jaccard_median,jaccard_p10,jaccard_p90,cosine_mean,cosine_median,cosine_p10,cosine_p90,word_ratio_mean,word_ratio_median,word_ratio_p10,word_ratio_p90,unchanged_share
+EXT-legit-L1-mistral-7b,940,0.1766,0.1641,0.0469,0.3047,0.9605,0.9797,0.8926,0.9974,1.0004,1.0,0.9561,1.05,0.0
+EXT-legit-L2-mistral-7b,773,0.0681,0.0469,0.0,0.1562,0.897,0.9083,0.8141,0.9633,1.1824,1.1099,0.912,1.6367,0.0
+EXT-legit-L3-mistral-7b,581,0.0609,0.0391,0.0,0.1484,0.8897,0.902,0.7994,0.9586,1.1548,1.0824,0.8198,1.5826,0.0
+EXT-legit-L4-mistral-7b,998,0.0029,0.0,0.0,0.0078,0.4959,0.5004,0.2837,0.6972,2.0495,1.2923,0.3721,5.0083,0.0
