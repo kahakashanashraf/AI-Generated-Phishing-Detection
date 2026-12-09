@@ -476,4 +476,11 @@ None of these may be scored before N20.
 - **What happened.** 07 run 1 was pushed at 05:29 UTC (commit 50363ed) and cancelled by the owner at about 05:50 UTC, before it finished.
 - **Handling.** The pipeline does not collect a cancelled kernel, so no output of this run is downloaded; its Kaggle log is not to be opened either. 07 is put on hold and is not rerun automatically.
 - **To record before any rerun:** whether anyone viewed the live log of run 1 on Kaggle (it prints result tables as it goes), and the reason for cancelling. Under §3.6 every run is reported; the paper states that a first run was cancelled before completion and whether any result was seen.
+- **Owner's answer (2026-12-09):** nobody viewed the live log or any output of run 1. The run was cancelled so that further contributions could be fixed before any result is seen.
+
+## D055 — 2026-12-09 — Deviation 24: third model family (Mistral-7B), false-alarm features, test kit
+- **Chosen by the owner** before any result: a reusable test kit, an analysis of what drives false alarms (X4), and a third open model family (X5). A paid frontier model was not chosen.
+- **Model choice.** Llama-3.1-8B and Gemma-2-9B are gated on Hugging Face (manual approval); Mistral-7B-Instruct-v0.3 is ungated, Apache-2.0 and widely used, and its family differs from every model already in the study. The revision is pinned at first download.
+- **Runs:** `03-g3-mistral-7b` (4,000 tasks; at Qwen2.5-7B's speed about 5.6 GPU hours) and `05-gen3` (well under an hour). 06 is not rerun: X5 uses D2 and D5 only.
+- **Order:** 03-g3 → 05-gen3 → Zenodo `v0.7-prescoring` (deviation 24) → 07 run 2 → 08.
 

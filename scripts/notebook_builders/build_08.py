@@ -25,7 +25,7 @@ PARAMS = {
     "FIG_WIDTH_IN": {"full": 7.5, "column": 5.2},   # PLOS: 2.63–7.5 in wide, at most 8.75 in high
     "TOST_MARGIN": 0.03,
     "REQUIRED_RESULTS": ["01_data", "02_study1", "03_generation", "04_human_validation/kit", "04_human_validation/score",
-                         "05_training/classical", "05_training/transformers-a", "05_training/transformers-b", "05_training/format", "06_judge",
+                         "05_training/classical", "05_training/transformers-a", "05_training/transformers-b", "05_training/format", "05_training/gen3", "06_judge",
                          "07_confirmatory"],
 }
 
@@ -78,7 +78,8 @@ C07 = {k: rcsv(f"07_confirmatory/{k}.csv") for k in ("pe0_dose_response", "pe1_r
                                                     "pe3_mitigations", "secondary_cell_metrics", "h2_source_effect",
                                                     "h4_interventions", "h4b_failure_decomposition", "h1_in_replication",
                                                     "exploratory_extensions", "exploratory_change_dose",
-                                                    "pe_per_generator", "deviation19_sensitivity", "calibration_reliability", "format_matched")}
+                                                    "pe_per_generator", "deviation19_sensitivity", "calibration_reliability", "format_matched",
+                                                    "exploratory_model_family", "exploratory_false_alarm_features")}
 CLAIMS = json.loads((RES / "07_confirmatory/claims.json").read_text(encoding="utf-8")) if (RES / "07_confirmatory/claims.json").exists() else {}
 HV = json.loads((RES / "04_human_validation/score/decisions.json").read_text(encoding="utf-8")) if (RES / "04_human_validation/score/decisions.json").exists() else {}
 GEN_SUM = {g: rcsv(f"03_generation/{g}/generation_summary.csv") for g in TEST_GENERATORS + [TRAIN_GENERATOR]}
@@ -172,6 +173,8 @@ for key, name, cap in (("h2_source_effect", "S_T_h2_source", "H2: external minus
                         "Exploratory extensions (deviation 15): E1 newer human email (EXT3) and E2 generator scale (Qwen2.5-14B)"),
                        ("exploratory_change_dose", "S_T_exploratory_change_dose",
                         "Exploratory (deviation 18): false alarms by measured textual change (1 - cosine to the parent) instead of the instructed level"),
+                       ("exploratory_model_family", "S_T_exploratory_model_family", "Exploratory X5 (deviation 24): a third model family, Mistral-7B, on the same EXT parents"),
+                       ("exploratory_false_alarm_features", "S_T_exploratory_false_alarm_features", "Exploratory X4 (deviation 24): word features and cues of false alarms"),
                        ("format_matched", "S_T_format_matched", "Deviation 22: endpoints on original and format-matched texts, effect of the format alone, replication of the sealed models"),
                        ("pe_per_generator", "S_T_pe_per_generator",
                         "PE1 and PE2 by generator (deviation 19, secondary, not multiplicity-adjusted; exact McNemar is valid within one generator)"),
@@ -373,7 +376,7 @@ af.to_csv(SAFE / "audit_result_files.csv", index=False, lineterminator="\\n")
 def builder_for(step):
     if step.startswith("03-"):     # the same arguments as scripts/pipeline.py: extension and continuation modes
         rest = step[len("03-"):]
-        for mode in ("ext3", "e2"):
+        for mode in ("ext3", "e2", "g3"):
             if rest.startswith(mode + "-"):
                 return "build_03.py", [rest[len(mode) + 1:], mode]
         return "build_03.py", [rest[:-len("-cont")], "cont"] if rest.endswith("-cont") else [rest]
