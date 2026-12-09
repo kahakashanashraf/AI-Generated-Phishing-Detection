@@ -472,3 +472,8 @@ None of these may be scored before N20.
 - **Consequence:** this commit starts 04-score; 07 then opens the sealed scores once, as pre-registered.
 - **Independence statements (owner, 2026-12-09):** both raters sent their statements by message after completing the work; the adjudication itself was done by the two raters together in an online session, as the protocol requires. The messages are kept by the owner.
 
+## D054 — 2026-12-09 — 07 run 1 cancelled before completion
+- **What happened.** 07 run 1 was pushed at 05:29 UTC (commit 50363ed) and cancelled by the owner at about 05:50 UTC, before it finished.
+- **Handling.** The pipeline does not collect a cancelled kernel, so no output of this run is downloaded; its Kaggle log is not to be opened either. 07 is put on hold and is not rerun automatically.
+- **To record before any rerun:** whether anyone viewed the live log of run 1 on Kaggle (it prints result tables as it goes), and the reason for cancelling. Under §3.6 every run is reported; the paper states that a first run was cancelled before completion and whether any result was seen.
+

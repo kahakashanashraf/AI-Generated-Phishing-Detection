@@ -44,9 +44,13 @@
     "finished": "2026-11-29T14:14:33.112283+00:00"
   },
   "07": {
-    "state": "running",
-    "pushed": "2026-12-09T05:29:09.569350+00:00",
-    "commit": "50363edb25ea3ba5b777cb661aa872325f54124d"
+    "state": "on_hold",
+    "note": "run 1 (pushed 2026-12-09 05:29Z, commit 50363ed) cancelled by the owner about 05:50Z before completion; its output and log are not downloaded (D054). Not rerun until the owners decide.",
+    "previous": {
+      "state": "running",
+      "pushed": "2026-12-09T05:29:09.569350+00:00",
+      "commit": "50363edb25ea3ba5b777cb661aa872325f54124d"
+    }
   },
   "04-kit": {
     "state": "done",
