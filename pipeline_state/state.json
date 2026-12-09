@@ -157,5 +157,8 @@
     "state": "running",
     "pushed": "2026-12-09T06:07:40.084721+00:00",
     "commit": "0116b06978e6726f63be9269476b2c97cb836b06"
+  },
+  "05-gen3": {
+    "state": "pending"
   }
 }
