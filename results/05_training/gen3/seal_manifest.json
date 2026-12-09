@@ -1,0 +1,17 @@
+{
+  "part": "gen3",
+  "rule": "deviation 7: per-model score files are opened only by 07",
+  "files": {
+    "D1__R1__M0g3__s2026.csv.gz": "2cfff4a2dad9ab3494dd2fec47efed9bdefc9e543e6c5a804118cc6bbbe5cf17",
+    "D1__R1__M0g3__s2026.joblib": "b048235a6210fcf7f4ad14739e968ac032aedba4c8aa2688d3313a7fd2647afb",
+    "D2__R1__M0g3__s2026.csv.gz": "ffdb3c0950835a778633a7b728310bf78dead56009fc8ba232d9698f8db377f6",
+    "D2__R1__M0g3__s2026.joblib": "8b8f8403c1fd9e12df7d75260597dec36cde9f69faba2ac514409cc1e1d15c8d",
+    "D3__R1__M0g3__s2026.csv.gz": "e22a1b43079eb32e2216b7bf2542fc003cb6c74d5e4e44732b086f6083691d2a",
+    "D5__R1__M0g3__s2026.csv.gz": "38387a21685a293e77045ec514e759859a3176220db9310f955bf3d6d6ab9fb1",
+    "D5__R1__M0g3__s2027.csv.gz": "326588a5fa1e50c5ac1b35d5b54c43959f8fdab1dd468373759a77702b0cbd6e",
+    "D5__R1__M0g3__s2028.csv.gz": "0b680ae34b68d3283c7d9caa884d128ee5dde18f9b26f08d1d56b4d06363c081",
+    "D5__R1__M0g3__s2029.csv.gz": "c5fe531a28125eb76d83171c23d6bc3271ebfdd60054b3540b763fa9a271dc60",
+    "D5__R1__M0g3__s2030.csv.gz": "9b7b74195d5fafcf4b13522ad5085cace8ef900465acb2231fea77bb0fbc3399"
+  },
+  "combined_sha256": "fbf0a9add46b8d502173441829902c51abfee3d89be8612a92334c672915fa80"
+}

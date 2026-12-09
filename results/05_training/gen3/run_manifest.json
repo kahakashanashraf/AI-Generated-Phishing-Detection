@@ -1,0 +1,242 @@
+{
+  "notebook": "05_Detector_Training_and_Sealed_Scoring[gen3]",
+  "status": "COMPLETED",
+  "gates": {
+    "every_planned_model_trained": true,
+    "validation_fpr_at_tau5_le_0.05": true,
+    "seal_lists_every_model": true,
+    "tfidf_models_sealed": true
+  },
+  "models": 8,
+  "format_audit": {},
+  "input_sha256": {
+    "01": "70efc17975c102fdc1a0c37ce734e7c4d150bd9c1493c198320c37b910fb7e48",
+    "qwen2.5-7b": "ef0b74a2cdb5591196fc08f11e59519ff3bd23defae13492a3ddc236cd7bf059",
+    "phi-3.5-mini": "f848f37a3eb6d5e9dd1cea93c3ae0b6f903c7c11f034957f13f28637ac5c258a",
+    "olmo-2-7b": "faec1da48b525529941a59c7a420355b6c87612e62d8c5de84f13cfc3f41f7ae",
+    "records_ext3": "0b05a0abe3bf4fe960518ec56783d54b1edf3903f0294c16603ed1c577621cbb",
+    "generated_qwen2.5-7b__ext3": "6d1d9ff4ab719baf1c6d74fe575bb81a2eeafdf25227aa5724c2cde0cf3f9413",
+    "generated_phi-3.5-mini__ext3": "d82061d1eed146b363a23084b05432dfccfb7b4902bdf18ede6239fc2ec34992",
+    "generated_qwen2.5-14b": "a8cfa529bbb170c76b3a0c21487770b3de9db722c74ad2f15c7bd62c6258423a",
+    "mistral-7b": "5faec062a9cec39a7b510b518387ab2970bb305dd77017f306393ca8eeb498fb"
+  },
+  "params": {
+    "REPO_URL": "https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git",
+    "CODE_COMMIT": "abf1e825a1d5c118a502fd7265b43666fc245690",
+    "PART": "gen3",
+    "SEED": 2026,
+    "SEEDS": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030
+    ],
+    "EXPECTED_VERSIONS": {
+      "sklearn": "1.6.1",
+      "transformers": "5.20.2"
+    },
+    "TEST_GENERATORS": [
+      "qwen2.5-7b",
+      "phi-3.5-mini"
+    ],
+    "TRAIN_GENERATOR": "olmo-2-7b",
+    "EXTENSION_INPUTS": [
+      "records_ext3",
+      "generated_qwen2.5-7b__ext3",
+      "generated_phi-3.5-mini__ext3",
+      "generated_qwen2.5-14b"
+    ],
+    "FPR_TARGETS": {
+      "tau5": 0.05,
+      "tau1": 0.01
+    },
+    "D1_C_GRID": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "D3_ALPHA_GRID": [
+      0.1,
+      0.5,
+      1.0
+    ],
+    "M2_LAMBDA": 0.2,
+    "TRANSFORMERS": {
+      "D4": {
+        "repo": "distilbert/distilbert-base-uncased",
+        "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+        "max_epochs": 2
+      },
+      "D5": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "max_epochs": 4
+      }
+    },
+    "TRANSFORMER_PLAN": {
+      "D4": [
+        [
+          "R1",
+          "M0"
+        ],
+        [
+          "R2",
+          "M0"
+        ]
+      ],
+      "D5": [
+        [
+          "R1",
+          "M0"
+        ],
+        [
+          "R2",
+          "M0"
+        ],
+        [
+          "R1",
+          "M1"
+        ],
+        [
+          "R1",
+          "M2"
+        ],
+        [
+          "R1",
+          "M4"
+        ],
+        [
+          "R1",
+          "M5"
+        ]
+      ]
+    },
+    "TRANSFORMER_SHARDS": {
+      "transformers-a": {
+        "D4": [
+          [
+            "R1",
+            "M0"
+          ],
+          [
+            "R2",
+            "M0"
+          ]
+        ],
+        "D5": [
+          [
+            "R1",
+            "M0"
+          ],
+          [
+            "R2",
+            "M0"
+          ]
+        ]
+      },
+      "transformers-b": {
+        "D5": [
+          [
+            "R1",
+            "M1"
+          ],
+          [
+            "R1",
+            "M2"
+          ],
+          [
+            "R1",
+            "M4"
+          ],
+          [
+            "R1",
+            "M5"
+          ]
+        ]
+      }
+    },
+    "FORMAT_PLAN": {
+      "classical": [
+        [
+          "R1",
+          "M0"
+        ],
+        [
+          "R2",
+          "M0"
+        ]
+      ],
+      "transformers": {
+        "D4": [
+          [
+            "R1",
+            "M0"
+          ]
+        ],
+        "D5": [
+          [
+            "R1",
+            "M0"
+          ],
+          [
+            "R2",
+            "M0"
+          ]
+        ]
+      }
+    },
+    "GEN3_PLAN": {
+      "classical": [
+        [
+          "R1",
+          "M0"
+        ]
+      ],
+      "transformers": {
+        "D5": [
+          [
+            "R1",
+            "M0"
+          ]
+        ]
+      }
+    },
+    "GEN3_GENERATOR": "mistral-7b",
+    "H4_MODELS": [
+      "D1|R1|M0",
+      "D2|R1|M0",
+      "D3|R1|M0",
+      "D5|R1|M0"
+    ],
+    "INPUT_ROOT": "/kaggle/input"
+  },
+  "environment": {
+    "utc": "2026-12-09T22:19:36.819346+00:00",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "pkg_numpy": "2.1.3",
+    "pkg_pandas": "2.3.3",
+    "pkg_sklearn": "1.6.1",
+    "pkg_torch": "2.11.0+cu130",
+    "pkg_transformers": "5.20.2",
+    "pkg_vllm": null,
+    "pkg_langdetect": "present",
+    "git_commit": "abf1e825a1d5c118a502fd7265b43666fc245690",
+    "kaggle_docker_image": "gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "phishbench": "2.1.0",
+    "cuda_devices": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  },
+  "selftest": "Ran 57 tests in 5.261s",
+  "runtime_seconds": 634.8,
+  "files": {
+    "cv_scores.csv": "c4d74b89bdd11c8aba11fe36abfa039411f9e2ddc9f5d547a70203bd30145d13",
+    "model_registry.csv": "927da14b19cfc2d68efb60400466936710f6bf3279fcded54f829bb1aea7bce8",
+    "replication_check.csv": "b46012e00bba61f968d9bf73b24432ce3485c36934317d71f84cda14072de84d",
+    "seal_manifest.json": "84b439809bc31abca66a2b87eb51744c45be77b621dadf10a2c321aa62dd0ab8",
+    "training_history.csv": "2072261c7beaf6cc5ec466e058651e4d55ed3de69e5b8dde63416af2430e4e31"
+  }
+}
