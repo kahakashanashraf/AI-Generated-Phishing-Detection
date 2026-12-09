@@ -466,3 +466,8 @@ None of these may be scored before N20.
 - **Agreement before adjudication:** (c) 380/395, kappa 0.93; (a) 379/395, kappa 0.31; (b) 370/395, kappa 0.20; DN 76/100, kappa −0.04 (rater B yes 98, rater A yes 78). Kappa is low where one category dominates; Gwet's AC1 is reported beside it (deviation 9).
 - **Next:** 80 disagreements in `results/04_human_validation/ratings/adjudication.csv`; the raters resolve them (coordinator decides what remains), each rater signs the independence statement, then 04-score runs.
 
+## D053 — 2026-12-09 — Adjudication committed; 04-score and 07 released
+- **Adjudication** (`results/04_human_validation/ratings/adjudication.csv`): all 80 disagreements resolved; 79 by the two raters together, 1 by the coordinator without the key (RW-006, resolved "unsure"). In one item (RW-256, rater A "legitimate", rater B "unsure") the raters agreed on a third answer, "phishing". The `note` column records who decided. No item text was changed in the adjudication workbook.
+- **Owner's instruction (2026-12-09):** commit now. The raters' written independence statements (deviation 10) had not yet been received; the owner collects them and they are recorded here when they arrive.
+- **Consequence:** this commit starts 04-score; 07 then opens the sealed scores once, as pre-registered.
+
