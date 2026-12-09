@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import code, env_cell, header, md, params_cell, selftest_cell, write_notebook  # noqa: E402
 
 OUT, COMMIT, PART = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
-assert PART in ("classical", "transformers-a", "transformers-b", "format")
+assert PART in ("classical", "transformers-a", "transformers-b", "format", "gen3")
 
 PARAMS = {
     "REPO_URL": "https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git",
@@ -33,6 +33,10 @@ PARAMS = {
     # deviation 22: the unmodified detectors are trained again (same data, seeds and weights) and score the original and the
     # format-matched versions of the cells in textnorm.fm_base_cells; model ids carry the tag M0fm
     "FORMAT_PLAN": {"classical": [["R1", "M0"], ["R2", "M0"]], "transformers": {"D4": [["R1", "M0"]], "D5": [["R1", "M0"], ["R2", "M0"]]}},
+    # deviation 24: detectors trained again (tag M0g3) score the G3 generator (Mistral-7B) cells, as written and format-matched;
+    # the fitted TF-IDF models D1 and D2 are sealed too, for the feature analysis X4 in 07
+    "GEN3_PLAN": {"classical": [["R1", "M0"]], "transformers": {"D5": [["R1", "M0"]]}},
+    "GEN3_GENERATOR": "mistral-7b",
     "H4_MODELS": ["D1|R1|M0", "D2|R1|M0", "D3|R1|M0", "D5|R1|M0"],
     "INPUT_ROOT": "/kaggle/input",
 }
@@ -66,6 +70,8 @@ for g in TEST_GENERATORS + [TRAIN_GENERATOR]:
     INPUTS[g] = manifest.find_artifact(INPUT_ROOT, f"generated_{g}")
 for stem in EXTENSION_INPUTS:   # deviation 15: extension cells are scored in the same sealed run
     INPUTS[stem] = manifest.find_artifact(INPUT_ROOT, stem)
+if PART == "gen3":   # deviation 24
+    INPUTS[GEN3_GENERATOR] = manifest.find_artifact(INPUT_ROOT, f"generated_{GEN3_GENERATOR}")
 INPUT_SHA256 = {k: manifest.content_sha256(v) for k, v in INPUTS.items()}
 by_cell = defaultdict(list)
 for k, p in INPUTS.items():
@@ -86,6 +92,14 @@ if PART == "format":   # deviation 22
     _o, _f = by_cell["EXT-legit-L0"], by_cell[textnorm.FM_PREFIX + "EXT-legit-L0"]
     _flat = lambda s: "".join(s.split())
     FM_AUDIT = {"n": len(_o), "body_identical_ignoring_white_space": sum(_flat(a["body"]) == _flat(b["body"]) for a, b in zip(_o, _f)) / len(_o)}
+if PART == "gen3":   # deviation 24
+    MODEL_TAG = "g3"
+    G3_BASE = ["EXT-legit-L0"] + [f"EXT-legit-{lv}-{GEN3_GENERATOR}" for lv in ("L1", "L2", "L3", "L4")]
+    absent = [c for c in G3_BASE if not by_cell.get(c)]
+    assert not absent, f"cells missing for G3: {absent}"
+    for c in G3_BASE:
+        by_cell[textnorm.FM_PREFIX + c] = [textnorm.fm_record(r) for r in by_cell[c]]
+    SCORE_CELLS = sorted(G3_BASE + [textnorm.FM_PREFIX + c for c in G3_BASE])
 log("inputs", {k: v[:12] for k, v in INPUT_SHA256.items()}, "| cells to score", len(SCORE_CELLS), "| format audit", FM_AUDIT)
 
 # H4 intervention cells (legitimate only): EXT-legit-L0 and EXT-legit-L4 from each test generator
@@ -153,12 +167,14 @@ def finish(model_id, detector, regime, mit, seed, val_rows, val_scores, score_fn
 """),
 ]
 
-if PART in ("classical", "format"):
+if PART in ("classical", "format", "gen3"):
     cells += [md("## 3. Classical detectors D1–D3 and D2 mitigations (validation-only selection; sealed scoring)"),
               code("""
 CV_SCORES = []
 for (regime, mit), (tr, w, va, norm, pairs) in TRAINSETS.items():
     if PART == "format" and [regime, mit] not in FORMAT_PLAN["classical"]:
+        continue
+    if PART == "gen3" and [regime, mit] not in GEN3_PLAN["classical"]:
         continue
     t = time.time()
     vec = models.make_vectorizer().fit([text(r, norm) for r in tr])
@@ -189,6 +205,11 @@ for (regime, mit), (tr, w, va, norm, pairs) in TRAINSETS.items():
             clf = models.fit_d2_svm(X, y, ww, SEED); hp = {"C": 1.0, "calibration": "sigmoid cv=3"}
         finish(f"{det}|{regime}|{mit}{MODEL_TAG}|s{SEED}", det, regime, mit + MODEL_TAG, SEED, va, clf.predict_proba(Xv)[:, 1],
                lambda txts, c=clf: c.predict_proba(vec.transform(txts))[:, 1], hp, time.time() - t1, norm)
+        if PART == "gen3" and det in ("D1", "D2"):   # deviation 24 (X4): seal the fitted vectorizer and model; only 07 opens them
+            import joblib
+            mp = SCORES / (f"{det}|{regime}|{mit}{MODEL_TAG}|s{SEED}".replace("|", "__") + ".joblib")
+            joblib.dump({"vectorizer": vec, "model": clf}, mp)
+            SEAL[mp.name] = manifest.sha256_file(mp)
     log(regime, mit, "done in", round(time.time() - t, 1), "s")
 with (SAFE / "cv_scores.csv").open("w", newline="", encoding="utf-8") as f:
     wr = csv.DictWriter(f, fieldnames=["model", "value", "cv_ap"], lineterminator="\\n"); wr.writeheader(); wr.writerows(CV_SCORES)
@@ -201,7 +222,7 @@ from transformers import AutoTokenizer
 from huggingface_hub import HfApi, snapshot_download
 from phishbench import transformer_train as tt
 api = HfApi()
-PLAN = FORMAT_PLAN["transformers"] if PART == "format" else TRANSFORMER_SHARDS[PART]
+PLAN = FORMAT_PLAN["transformers"] if PART == "format" else GEN3_PLAN["transformers"] if PART == "gen3" else TRANSFORMER_SHARDS[PART]
 _union = sorted((d, tuple(c)) for sh in TRANSFORMER_SHARDS.values() for d, cs in sh.items() for c in cs)
 assert _union == sorted((d, tuple(c)) for d, cs in TRANSFORMER_PLAN.items() for c in cs), "shards must cover the plan exactly once"
 RESOLVED = {}
@@ -245,26 +266,30 @@ with (SAFE / "model_registry.csv").open("w", newline="", encoding="utf-8") as f:
     wr = csv.DictWriter(f, fieldnames=list(REGISTRY[0].keys()), lineterminator="\\n"); wr.writeheader(); wr.writerows(REGISTRY)
 expected = (sum(3 if m == "M0" else (2 if m == "M2" else 1) for (_, m) in TRAINSETS) if PART == "classical"
             else 3 * len(FORMAT_PLAN["classical"]) + sum(len(p) * len(SEEDS) for p in FORMAT_PLAN["transformers"].values()) if PART == "format"
+            else 3 * len(GEN3_PLAN["classical"]) + sum(len(p) * len(SEEDS) for p in GEN3_PLAN["transformers"].values()) if PART == "gen3"
             else sum(len(p) * len(SEEDS) for p in TRANSFORMER_SHARDS[PART].values()))
 manifest.write_json(SAFE / "seal_manifest.json", {"part": PART, "rule": "deviation 7: per-model score files are opened only by 07",
                                                   "files": SEAL, "combined_sha256": manifest.sha256_of_ids(f"{k}:{v}" for k, v in SEAL.items())})
 GATES = {"every_planned_model_trained": len(REGISTRY) == expected,
          "validation_fpr_at_tau5_le_0.05": all(r["val_fpr_at_tau5"] <= 0.05 + 1e-12 for r in REGISTRY),
-         "seal_lists_every_model": len(SEAL) == len(REGISTRY)}
-if PART == "format":   # deviation 22: does the retraining reproduce the sealed models? Validation numbers only.
+         "seal_lists_every_model": sum(k.endswith(".csv.gz") for k in SEAL) == len(REGISTRY)}
+if PART in ("format", "gen3"):   # deviations 22 and 24: does the retraining reproduce the sealed models? Validation numbers only.
     REP = []
     for part in ("classical", "transformers-a"):
         rp = REPO / "results" / "05_training" / part / "model_registry.csv"
         old = {r["model_id"]: r for r in csv.DictReader(rp.open(encoding="utf-8"))} if rp.exists() else {}
         for r in REGISTRY:
-            o = old.get(r["model_id"].replace("M0fm", "M0"))
+            o = old.get(r["model_id"].replace("M0" + MODEL_TAG, "M0"))
             if o:
                 REP.append({"model_id": r["model_id"], "sealed_model_id": o["model_id"],
                             **{f"{k}_{w}": v for k in ("val_ap", "tau5", "tau1") for w, v in (("sealed", float(o[k])), ("retrained", r[k]),
                                                                                               ("abs_diff", abs(float(o[k]) - r[k])))}})
     with (SAFE / "replication_check.csv").open("w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(REP[0].keys()) if REP else ["model_id"], lineterminator="\\n"); wr.writeheader(); wr.writerows(REP)
-    GATES["format_function_only_changes_white_space_of_originals"] = FM_AUDIT["body_identical_ignoring_white_space"] == 1.0
+    if PART == "format":
+        GATES["format_function_only_changes_white_space_of_originals"] = FM_AUDIT["body_identical_ignoring_white_space"] == 1.0
+    if PART == "gen3":   # the sealed TF-IDF models for X4 are listed in the seal manifest
+        GATES["tfidf_models_sealed"] = sum(k.endswith(".joblib") for k in SEAL) == 2
     log("replication of the sealed models: max |tau5 difference|", max((r["tau5_abs_diff"] for r in REP), default=None), "| compared", len(REP))
 STATUS = "COMPLETED" if all(GATES.values()) else "COMPLETED_WITH_GATE_FAILURES"
 manifest.write_json(SAFE / "run_manifest.json", {"notebook": f"05_Detector_Training_and_Sealed_Scoring[{PART}]", "status": STATUS, "gates": GATES,

@@ -115,8 +115,17 @@ STEPS["05-format"] = dict(builder=["build_05.py", "format"], nb="05_Detector_Tra
                           safe="safe_05/format", results="results/05_training/format")
 STEPS["07"]["deps"] = STEPS["07"]["deps"] + ["05-format"]
 STEPS["07"]["sources"] = STEPS["07"]["sources"] + [K05F]
+# Deviation 24: a third model family (G3, Mistral-7B; exploratory) and its sealed scoring run
+K03G3, K05G3 = f"{OWNER}/03-g3-generation-mistral-7b", f"{OWNER}/05-training-gen3"
+STEPS["03-g3-mistral-7b"] = dict(builder=["build_03.py", "mistral-7b", "g3"], nb="03_Graded_AI_Assistance_Generation.ipynb",
+                                 slug=K03G3, deps=[], sources=[K01], safe="safe_03/mistral-7b", results="results/03_generation/mistral-7b")
+STEPS["05-gen3"] = dict(builder=["build_05.py", "gen3"], nb="05_Detector_Training_and_Sealed_Scoring.ipynb", slug=K05G3,
+                        deps=list(GEN_STEP.values()) + ["03-g3-mistral-7b"], sources=[K01, *GEN_SRC.values(), K03G3], datasets=[QWEN_DS],
+                        safe="safe_05/gen3", results="results/05_training/gen3")
+STEPS["07"]["deps"] = STEPS["07"]["deps"] + ["05-gen3"]
+STEPS["07"]["sources"] = STEPS["07"]["sources"] + [K05G3, K03G3]
 EXT_SRC = [K01B, *EXT_KERNELS.values()]
-for _n in ("05-classical", "05-transformers-a", "05-transformers-b", "05-format", "06"):   # one sealed scoring run covers the extension cells
+for _n in ("05-classical", "05-transformers-a", "05-transformers-b", "05-format", "05-gen3", "06"):   # one sealed scoring run covers the extension cells
     STEPS[_n]["deps"] = STEPS[_n]["deps"] + ["01b-ext3", *EXT_KERNELS]
     STEPS[_n]["sources"] = STEPS[_n]["sources"] + EXT_SRC
 STEPS["07"]["sources"] = STEPS["07"]["sources"] + EXT_SRC
@@ -124,7 +133,7 @@ STEPS["03-phi-3.5-mini-cont"] = dict(
     builder=["build_03.py", "phi-3.5-mini", "cont"], nb="03_Graded_AI_Assistance_Generation.ipynb", slug=PHI_CONT, deps=[],
     sources=[K01, GEN["phi-3.5-mini"]], safe="safe_03/phi-3.5-mini", results="results/03_generation/phi-3.5-mini")
 ORDER = ["02", "03-qwen2.5-7b", "03-phi-3.5-mini", "03-phi-3.5-mini-cont", "03-olmo-2-7b",
-         "01b-ext3", "03-ext3-qwen2.5-7b", "03-ext3-phi-3.5-mini", "03-e2-qwen2.5-14b", "04-kit", "06", "05-classical", "05-transformers-a", "05-transformers-b", "05-format", "07",
+         "01b-ext3", "03-ext3-qwen2.5-7b", "03-ext3-phi-3.5-mini", "03-e2-qwen2.5-14b", "04-kit", "06", "05-classical", "05-transformers-a", "05-transformers-b", "05-format", "03-g3-mistral-7b", "05-gen3", "07",
          "04-score", "08"]
 
 

@@ -39,6 +39,17 @@ PARAMS = {
     # deviation 22: detectors trained again (tag M0fm) and scored on the original and the format-matched versions of the same cells
     "FM_MODELS": {"R1": {"D2": "D2|R1|M0fm|s2026", "D5": "D5|R1|M0fm|ens"}, "R2": {"D2": "D2|R2|M0fm|s2026", "D5": "D5|R2|M0fm|ens"}},
     "FM_DESCRIPTIVE_MODELS": {"D1": "D1|R1|M0fm|s2026", "D3": "D3|R1|M0fm|s2026", "D4": "D4|R1|M0fm|ens", "D6": "D6|zero-shot|M0|s0"},
+    # deviation 24 (fixed before any result was seen; both sections EXPLORATORY, never in the claims or the Holm families)
+    "GEN3_GENERATOR": "mistral-7b",
+    "G3_MODELS": {"D2": "D2|R1|M0g3|s2026", "D5": "D5|R1|M0g3|ens"},
+    "X4_LINEAR": {"D1": "D1|R1|M0g3|s2026", "D2": "D2|R1|M0g3|s2026"},
+    "X4_MIN_DOCS": 20, "X4_TOP": 20,
+    "X4_CUES": {"link": r"(?i)\bhttps?\s*:\s*/\s*/|\bwww\s*\.",
+                "credential_or_account": r"(?i)\b(password|passcode|log\s?in|sign\s?in|verify|verification|account|username|user\s?id)\b",
+                "money_or_payment": r"(?i)(\$\s?\d|\b(payment|pay|invoice|wire|transfer|refund|bank|credit card|billing)\b)",
+                "urgency_or_deadline": r"(?i)\b(urgent|urgently|immediately|asap|as soon as possible|deadline|today|within \d+ (hours|days)|expire[sd]?|suspend(ed)?)\b",
+                "action_request": r"(?i)\bplease\s+(click|send|confirm|reply|call|review|sign|complete|update|provide|submit)\b",
+                "attachment": r"(?i)\b(attach(ed|ment|ments)?|enclosed)\b"},
 }
 
 cells = [
@@ -78,12 +89,13 @@ def read_gz(p):
         return [json.loads(l) for l in f]
 meta = {}
 for p in ([manifest.find_artifact(root, "records")] + [manifest.find_artifact(root, f"generated_{g}") for g in TEST_GENERATORS]
-          + [manifest.find_artifact(root, stem) for stem in EXTENSION_INPUTS]):
+          + [manifest.find_artifact(root, stem) for stem in EXTENSION_INPUTS]
+          + [manifest.find_artifact(root, f"generated_{GEN3_GENERATOR}")]):   # deviation 24
     for r in read_gz(p):
         meta[r["sample_id"]] = {"label": r["label"], "parent_id": r["parent_id"], "level": r.get("level") or "L0",
                                 "generator": r.get("generator"), "source": r["source"]}
 reg = pd.concat([pd.read_csv(p) for p in sorted(root.rglob("model_registry.csv"))], ignore_index=True)
-scores = pd.concat([pd.read_csv(v["path"]) for v in SEALS.values()], ignore_index=True)
+scores = pd.concat([pd.read_csv(v["path"]) for v in SEALS.values() if v["path"].endswith(".csv.gz")], ignore_index=True)   # .joblib: X4 models
 base_id = scores["sample_id"].str.rsplit("|", n=1).str[0].where(scores["cell"].str.startswith("H4|"), scores["sample_id"])
 scores["label"] = base_id.map(lambda s: meta.get(s, {}).get("label"))
 scores["parent_id"] = base_id.map(lambda s: meta.get(s, {}).get("parent_id", s))
@@ -292,7 +304,7 @@ print(pd.DataFrame(PE3)[["analysis", "detector", "mitigation", "ai_legit_delta",
     code("""
 from sklearn.metrics import roc_auc_score
 SEC = []
-for (m, c), d in LOCK[~LOCK["cell"].str.startswith(("H4|", "FM|")) & ~LOCK["model_id"].str.contains("M0fm")].groupby(["model_id", "cell"]):
+for (m, c), d in LOCK[~LOCK["cell"].str.startswith(("H4|", "FM|")) & ~LOCK["model_id"].str.contains("M0fm|M0g3")].groupby(["model_id", "cell"]):
     lab = d["label"].iloc[0] if d["label"].nunique() == 1 else None
     for tau in ("dec5", "dec1"):
         k, n = int(d[tau].sum()), len(d)
@@ -301,7 +313,7 @@ for (m, c), d in LOCK[~LOCK["cell"].str.startswith(("H4|", "FM|")) & ~LOCK["mode
                     "rate": k / n, "metric": "FPR" if lab == 0 else "recall" if lab == 1 else "flag_rate", "wilson95": (lo, hi)})
 sec = pd.DataFrame(SEC); sec.to_csv(SAFE / "secondary_cell_metrics.csv", index=False, lineterminator="\\n")
 H2 = []
-for m in sorted(x for x in LOCK["model_id"].unique() if "M0fm" not in x):
+for m in sorted(x for x in LOCK["model_id"].unique() if "M0fm" not in x and "M0g3" not in x):
     base = rows(m, "IN-legit-L0")["dec5"]
     for c in ("EXT-legit-L0", "EXT2-legit-L0"):
         x = rows(m, c)["dec5"]
@@ -729,6 +741,114 @@ pd.DataFrame(FM).to_csv(SAFE / "format_matched.csv", index=False, lineterminator
 FM_COUNTS = _Counter(r["endpoint"] for r in FM)
 log("format-matched analysis (deviation 22)", dict(FM_COUNTS))
 """),
+    md("## 5d. Deviation 24: EXPLORATORY X5 (a third model family) and X4 (what drives false alarms)"),
+    code("""
+# Fixed before any result was seen (07 run 1 was cancelled before completion and nothing of it was viewed; D054).
+# Never in the section 7 claims or the Holm families.
+# X5: Mistral-7B rewrote the same 1,000 EXT parents at L1-L4. Retrained detectors (tag M0g3) scored them as written and
+# format-matched; the estimands are those of PE0-PE2, computed descriptively.
+X5 = []
+for det, model in G3_MODELS.items():
+    for fmt, src in FMT_SRC:
+        base = {"analysis": "exploratory_X5", "regime": "R1", "detector": det, "model": model, "text_format": fmt, "generator": GEN3_GENERATOR}
+        long = long_table(model, [GEN3_GENERATOR], src)
+        g = stats.gee_trend(long["dec"], long["level"].map(LEVEL_SCORE), long["generator"], long["parent"])
+        X5.append({**base, "endpoint": "X5_PE0", "status": g["status"], "gee_coef": g.get("coef"), "gee_p": g.get("p"),
+                   "n_parents": int(long["parent"].nunique()) if len(long) else 0,
+                   **{f"fpr_{L}": (float(long.loc[long["level"] == L, "dec"].mean()) if (long["level"] == L).any() else None) for L in LEVEL_SCORE}})
+        for L in ("L1", "L2", "L3", "L4"):
+            X5.append(fm_paired(pair_table(model, L, [GEN3_GENERATOR], src), L, {**base, "endpoint": f"X5_{L}_vs_L0"}))
+    a = rows(PRIMARY[det], "EXT-legit-L0").set_index("sample_id")["dec5"]
+    b = rows(model, "EXT-legit-L0").set_index("sample_id")["dec5"]
+    j = pd.concat([a.rename("sealed"), b.rename("retrained")], axis=1).dropna()
+    X5.append({"analysis": "exploratory_X5", "endpoint": "X5_replication_on_EXT_L0", "regime": "R1", "detector": det, "model": model,
+               "status": "ok" if len(j) else "not_estimable_no_rows", "n_pairs": int(len(j)),
+               "decision_agreement": float((j["sealed"] == j["retrained"]).mean()) if len(j) else None})
+pd.DataFrame(X5).to_csv(SAFE / "exploratory_model_family.csv", index=False, lineterminator="\\n")
+X5_COUNTS = _Counter(r["endpoint"] for r in X5)
+log("X5 model family (deviation 24)", dict(X5_COUNTS))
+
+# X4a: which word features of the linear detectors push legitimate email over the threshold, and how AI versions change them.
+# The TF-IDF models are the sealed copies trained again in 05-gen3 (they reproduce the sealed R1 models). Only features that
+# occur in at least X4_MIN_DOCS EXT legitimate originals and contain no digit are reported, so no rare string leaves this run.
+import joblib
+import scipy.sparse as _sp
+X4 = []
+def coef_of(m):
+    if hasattr(m, "coef_"):
+        return np.asarray(m.coef_).ravel()
+    return np.mean([np.asarray(c.estimator.coef_).ravel() for c in m.calibrated_classifiers_], axis=0)   # calibrated LinearSVC
+L0_IDS = sorted(i for i in TXT if "|" not in i)
+for det, model in X4_LINEAR.items():
+    path = next((v["path"] for k, v in SEALS.items() if k == model.replace("|", "__") + ".joblib"), None)
+    if path is None:
+        X4.append({"endpoint": "X4a_linear_features", "detector": det, "model": model, "status": "not_estimable_no_model"}); continue
+    bundle = joblib.load(path); vec, w = bundle["vectorizer"], coef_of(bundle["model"])
+    names = np.asarray(vec.get_feature_names_out())
+    ok = np.array([not any(ch.isdigit() for ch in n) for n in names])
+    X0 = vec.transform([TXT[i] for i in L0_IDS])
+    docs = np.asarray((X0 > 0).sum(axis=0)).ravel()
+    keep = ok & (docs >= X4_MIN_DOCS)
+    flag = rows(PRIMARY["D2"] if det == "D2" else model.replace("M0g3", "M0"), "EXT-legit-L0").set_index("sample_id")["dec5"].reindex(L0_IDS).fillna(0).values.astype(bool)
+    C0 = X0.multiply(w).tocsr()
+    mf = np.asarray(C0[flag].mean(axis=0)).ravel() if flag.any() else np.zeros(len(names))
+    mn = np.asarray(C0[~flag].mean(axis=0)).ravel() if (~flag).any() else np.zeros(len(names))
+    diff = np.where(keep, mf - mn, -np.inf)
+    for r_, k in enumerate(np.argsort(-diff)[:X4_TOP]):
+        if np.isfinite(diff[k]):
+            X4.append({"endpoint": "X4a_features_of_false_alarms", "detector": det, "model": model, "status": "ok", "rank": r_ + 1,
+                       "feature": names[k], "weight": float(w[k]), "docs": int(docs[k]), "n_flagged": int(flag.sum()),
+                       "mean_contribution_flagged": float(mf[k]), "mean_contribution_not_flagged": float(mn[k])})
+    for L in ("L1", "L2", "L3", "L4"):   # paired change in each feature's contribution, AI version minus its own original
+        gens = TEST_GENERATORS if L == "L4" else RW_GENS
+        kids = [i for i in TXT if i.endswith(tuple(f"|{L}|{g}" for g in gens))]
+        if not kids:
+            continue
+        par = [i.split("|")[0] for i in kids]
+        CK = vec.transform([TXT[i] for i in kids]).multiply(w).tocsr()
+        CP = vec.transform([TXT[i] for i in par]).multiply(w).tocsr()
+        d = np.asarray((CK - CP).mean(axis=0)).ravel()
+        d = np.where(keep, d, np.nan)
+        order = np.argsort(np.nan_to_num(d, nan=0.0))
+        for direction, idx in (("toward_phishing", order[::-1][:X4_TOP // 2]), ("toward_legitimate", order[:X4_TOP // 2])):
+            for k in idx:
+                if np.isfinite(d[k]) and d[k] != 0:
+                    X4.append({"endpoint": f"X4b_feature_change_{L}", "detector": det, "model": model, "status": "ok", "direction": direction,
+                               "feature": names[k], "weight": float(w[k]), "docs": int(docs[k]), "n_pairs": len(kids),
+                               "mean_change_in_contribution": float(d[k]), "mean_score_change_total": float(np.asarray((CK - CP).sum(axis=1)).mean())})
+
+# X4c: a fixed cue lexicon (any detector). False-alarm rate of the human originals with and without each cue, and how often an
+# AI version adds or removes the cue, with the false-alarm change in those pairs.
+import re as _re4
+CUE_RE = {k: _re4.compile(v) for k, v in X4_CUES.items()}
+has = {i: {k: bool(rx.search(t)) for k, rx in CUE_RE.items()} for i, t in TXT.items()}
+for det, model in PRIMARY.items():
+    d0 = rows(model, "EXT-legit-L0").set_index("sample_id")["dec5"]
+    for cue in CUE_RE:
+        for present in (True, False):
+            ids = [i for i in d0.index if i in has and has[i][cue] == present]
+            k_, n_ = int(d0[ids].sum()), len(ids)
+            lo, hi = stats.wilson_ci(k_, n_) if n_ else (None, None)
+            X4.append({"endpoint": "X4c_cue_false_alarm_rate_L0", "detector": det, "model": model, "status": "ok" if n_ else "not_estimable_no_rows",
+                       "cue": cue, "cue_present": present, "n": n_, "fpr": k_ / n_ if n_ else None, "ci95": (lo, hi)})
+    for L in ("L1", "L2", "L3", "L4"):
+        gens = TEST_GENERATORS if L == "L4" else RW_GENS
+        t = pair_table(model, L, gens)
+        if not len(t):
+            continue
+        sid = [f"{p_}|{L}|{g_}" for p_, g_ in zip(t["parent"], t["generator"])]
+        for cue in CUE_RE:
+            a_ = np.array([has.get(p_, {}).get(cue, False) for p_ in t["parent"]])
+            b_ = np.array([has.get(s_, {}).get(cue, False) for s_ in sid])
+            for change, m_ in (("added", ~a_ & b_), ("removed", a_ & ~b_), ("unchanged", a_ == b_)):
+                n_ = int(m_.sum())
+                X4.append({"endpoint": f"X4c_cue_change_{L}", "detector": det, "model": model, "status": "ok", "cue": cue, "change": change,
+                           "n_pairs": n_, "share_of_pairs": n_ / len(t),
+                           "fpr_L0": float(t["L0"].values[m_].mean()) if n_ else None, "fpr_level": float(t[L].values[m_].mean()) if n_ else None})
+pd.DataFrame(X4).to_csv(SAFE / "exploratory_false_alarm_features.csv", index=False, lineterminator="\\n")
+X4_COUNTS = _Counter(r["endpoint"][:4] for r in X4)
+log("X4 false-alarm features (deviation 24)", dict(_Counter(r["endpoint"] for r in X4)))
+"""),
     md("## 6. Per-row predictions (D009: IDs only), claims (§7) and manifest"),
     code("""
 pred = ALL.merge(pd.Series({k: v["level"] for k, v in meta.items()}, name="level"), left_on="sample_id", right_index=True, how="left")
@@ -791,7 +911,9 @@ GATES = {"all_seals_verified": SEAL_OK, "human_validation_decisions_applied": Tr
          "per_generator_endpoints_computed": len(PEG) == 2 * len(TEST_GENERATORS) * len(PRIMARY),
          "format_matched_computed": (all(FM_COUNTS[e] == 8 * len(ANALYSES) for e in ("FM_PE0", "FM_PE1", "FM_PE2"))
                                      and FM_COUNTS["FM_difference_L3"] == FM_COUNTS["FM_difference_L4"] == 4 * len(ANALYSES)
-                                     and FM_COUNTS["FM_replication_of_sealed_models"] == 4 and FM_COUNTS["FM_format_alone"] == 18)}
+                                     and FM_COUNTS["FM_replication_of_sealed_models"] == 4 and FM_COUNTS["FM_format_alone"] == 18),
+         "x5_model_family_computed": X5_COUNTS["X5_PE0"] == 2 * len(G3_MODELS) and X5_COUNTS["X5_replication_on_EXT_L0"] == len(G3_MODELS),
+         "x4_false_alarm_features_computed": X4_COUNTS["X4a_"] > 0 and X4_COUNTS["X4c_"] > 0}
 manifest.write_json(SAFE / "run_manifest.json", {"notebook": "07_Confirmatory_Evaluation", "status": "COMPLETED" if all(GATES.values()) else "COMPLETED_WITH_GATE_FAILURES",
                     "gates": GATES, "seals": {k: v["found"] for k, v in SEALS.items()}, "claims": CLAIMS, "params": PARAMS, "environment": ENV,
                     "selftest": SELFTEST, "runtime_seconds": round(time.time() - T0, 1), "files": manifest.file_hashes(SAFE)})

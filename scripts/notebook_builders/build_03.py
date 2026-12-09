@@ -7,11 +7,12 @@ from common import code, env_cell, header, md, params_cell, selftest_cell, write
 
 OUT, COMMIT, GEN = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 MODE = sys.argv[4] if len(sys.argv) > 4 else "main"
-assert MODE in ("main", "cont", "ext3", "e2", "ext3-cont", "e2-cont"), MODE
+assert MODE in ("main", "cont", "ext3", "e2", "ext3-cont", "e2-cont", "g3", "g3-cont"), MODE
 CONT = MODE == "cont" or MODE.endswith("-cont")         # deviation 14 (and 17: also for the extension task sets)
 _BASE = MODE.removesuffix("-cont")
-TASK_SET = _BASE if _BASE in ("ext3", "e2") else "main"   # deviation 15: exploratory extensions E1 (ext3) and E2 (e2)
+TASK_SET = _BASE if _BASE in ("ext3", "e2", "g3") else "main"   # deviation 15: E1 (ext3), E2 (e2); deviation 24: G3 (g3)
 assert TASK_SET != "e2" or GEN == "qwen2.5-14b", "E2 is defined for Qwen2.5-14B only"
+assert TASK_SET != "g3" or GEN == "mistral-7b", "G3 is defined for Mistral-7B only"
 OUTSTEM = f"{GEN}__ext3" if TASK_SET == "ext3" else GEN
 PARAMS = {
     "REPO_URL": "https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git",
@@ -28,6 +29,8 @@ PARAMS = {
         # deviation 15 (E2): scale within the Qwen family; 4-bit NF4 so that it fits 2xT4 (bitsandbytes is not in the pinned image)
         "qwen2.5-14b": {"repo": "Qwen/Qwen2.5-14B-Instruct", "role": "scale", "kv_budget_gb": 6.0, "dtype": "float16",
                         "quantization": "nf4", "pip": "bitsandbytes==0.50.2"},
+        # deviation 24 (G3): a third, ungated model family; exploratory, EXT legitimate L1-L4 only
+        "mistral-7b": {"repo": "mistralai/Mistral-7B-Instruct-v0.3", "role": "family", "kv_budget_gb": 4.5, "dtype": "float16"},
     },
     "EMBED_REPO": "sentence-transformers/all-MiniLM-L6-v2",
     "COSINE_THRESHOLD": 0.70,
@@ -46,7 +49,7 @@ PARAMS = {
 
 cells = [
     header("03", f"Graded AI-assistance generation ({GEN}{', continuation' if CONT else ''}"
-                 f"{', extension E1: EXT3' if TASK_SET == 'ext3' else ''}{', extension E2: scale' if TASK_SET == 'e2' else ''})",
+                 f"{', extension E1: EXT3' if TASK_SET == 'ext3' else ''}{', extension E2: scale' if TASK_SET == 'e2' else ''}{', extension G3: model family' if TASK_SET == 'g3' else ''})",
            "Produce paired, placeholder-locked AI-assisted versions of real emails. Test-only generators write L1 proofread, "
            "L2 polish, L3 rewrite and L4 compose-from-subject for EXT and IN legitimate parents, and L3 for EXT and IN phishing parents. "
            "The train-only generator writes L3 and L4 for R1 training legitimate parents and L3 for R1 training phishing parents "
@@ -94,6 +97,10 @@ elif TASK_SET == "e2":   # E2: a seeded 400 of the 1,000 EXT parents, independen
     from phishbench.freeze import seeded_order
     for p in seeded_order(by_cell["EXT-legit-L0"], SEED)[:E2_N_PARENTS]:
         for lv in EXTENSION_LEVELS:
+            tasks.append((p, lv, f"EXT-legit-{lv}-{GENERATOR}"))
+elif TASK_SET == "g3":   # deviation 24 (G3): L1-L4 of the 1,000 EXT legitimate parents
+    for p in by_cell["EXT-legit-L0"]:
+        for lv in ("L1", "L2", "L3", "L4"):
             tasks.append((p, lv, f"EXT-legit-{lv}-{GENERATOR}"))
 elif CFG["role"] == "test":
     for cell in ("EXT-legit-L0", "IN-legit-L0"):
