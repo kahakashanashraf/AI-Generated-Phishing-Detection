@@ -154,7 +154,7 @@
     "finished": "2026-11-30T08:18:30.358477+00:00"
   },
   "03-g3-mistral-7b": {
-    "state": "running",
+    "state": "done",
     "note": "run 1 ERROR after 9,163 s with no output and no traceback; rerun unchanged (D058)",
     "previous": {
       "state": "failed",
@@ -163,9 +163,12 @@
       "finished": "2026-12-09T08:44:05.241949+00:00"
     },
     "pushed": "2026-12-09T12:34:06.951447+00:00",
-    "commit": "de29b22c184cc7b1a79d479c3faaa601100ac04b"
+    "commit": "de29b22c184cc7b1a79d479c3faaa601100ac04b",
+    "finished": "2026-12-09T22:19:11.945178+00:00"
   },
   "05-gen3": {
-    "state": "pending"
+    "state": "running",
+    "pushed": "2026-12-09T22:19:16.052383+00:00",
+    "commit": "b677c7e039c0f4628e2c8d326f09d8fa114e8d24"
   }
 }
