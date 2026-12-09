@@ -79,3 +79,5 @@
 2026-12-09 22:19:11Z 03-g3-mistral-7b: COMPLETED -> results/03_generation/mistral-7b committed at abf1e825
 2026-12-09 22:19:11Z 03-g3-mistral-7b: kernel COMPLETE -> done
 2026-12-09 22:19:16Z 05-gen3: pushed (Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/cod)
+2026-12-09 22:34:24Z 05-gen3: COMPLETED -> results/05_training/gen3 committed at 4db1bfdd
+2026-12-09 22:34:24Z 05-gen3: kernel COMPLETE -> done
