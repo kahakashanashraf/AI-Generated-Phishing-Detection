@@ -489,3 +489,10 @@ None of these may be scored before N20.
 - **Timing.** No result has been seen: 07 run 1 was cancelled unseen (D054); 03-g3 is running; 05-gen3 and 07 run 2 follow.
 - **Snapshots:** v0.1 24627573, v0.2 24629702, v0.3 24653349, v0.4 24654756, v0.5 24654993, v0.6 24783153, v0.7 24995763 (all 10.5281/zenodo.*). Next: v1.0 at submission.
 
+## D057 — 2026-12-09 — Human check of the Mistral-7B outputs (X5), fixed before the outputs exist
+- **Decided by the owner** before 03-g3 has finished and before any result: the two raters rate a sample of the Mistral-7B outputs, like the main human validation.
+- **Sample:** 100 L3 rewrites and 25 L4 composed emails of EXT legitimate parents, drawn with a fixed seed (2026) from the outputs that pass the §3.4 filters; parents disjoint between the two parts where possible. Both raters get the same 125 items in their own seeded order, with opaque item IDs and the key kept private, as in deviations 9–11.
+- **Why 100 rewrites:** with 50, a single changed label would put the lower bound of the 95% Wilson interval below 90% (49/50: 89.5%); with 100, 99/100 gives 94.6–99.8%, close to the main generators (Qwen2.5-7B 196/198: 96.4–99.7%).
+- **Questions, rules and adjudication:** as in the main validation (rating guide unchanged), with the independence statement on return.
+- **Role:** descriptive only. Label preservation, intent and security-element rates and DN plausibility are reported with Wilson intervals beside X5; no decision of 07 depends on them, and X5 stays exploratory whatever the result.
+
