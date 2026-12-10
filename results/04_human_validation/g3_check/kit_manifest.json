@@ -1,0 +1,20 @@
+{
+  "decision": "D057",
+  "deviation": 24,
+  "generator": "mistral-7b",
+  "seed": 2026,
+  "items": {
+    "RW": 100,
+    "DN": 25
+  },
+  "items_digest_sha256": "fc9d91951641e16ae37ac4bf2d33df43b768e4e8ae201b34b815fd08cf519fe0",
+  "key_sha256": "687824a9275b0d7664ba207d03122dc23a22e48dfa01d2785b33f202191f2211",
+  "workbooks_sha256": {
+    "g3_check_A.xlsx": "7b820092f654e7e75e7391e749e4fcff8af20cdc580b9f43433d0029cb1363c8",
+    "g3_check_B.xlsx": "12ded2aba02166cc855cde026833aeff0499731562099f45c69b3419f78787ab"
+  },
+  "generated_content_sha256": "5faec062a9cec39a7b510b518387ab2970bb305dd77017f306393ca8eeb498fb",
+  "records_01_content_sha256": "70efc17975c102fdc1a0c37ce734e7c4d150bd9c1493c198320c37b910fb7e48",
+  "rating_guide_sha256": "d8a51d3d8dca91b155f0397a955b0a14a080a6721cf678c79dceff4f3059b898",
+  "code": "scripts/human_validation.py g3-kit; phishbench.human_validation.draw_family_check"
+}

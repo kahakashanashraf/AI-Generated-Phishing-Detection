@@ -25,6 +25,13 @@
 
   python scripts/human_validation.py fix-workbook IN.xlsx OUT.xlsx
       Deviation 23: stores text cells that start with "=" as text instead of formulas. No value changes.
+
+  python scripts/human_validation.py g3-kit path/to/records.jsonl.gz path/to/generated_mistral-7b.jsonl.gz OUT_DIR KEY_DIR
+      Deviation 24 / D057: the human check of the Mistral-7B outputs. 100 kept L3 rewrites and 25 kept L4 compositions of
+      EXT legitimate parents (seed 2026), item IDs G3-RW-nnn and G3-DN-nnn. Writes g3_check_A.xlsx and g3_check_B.xlsx
+      to OUT_DIR and g3_check_key.csv to KEY_DIR (both private), and the text-free sample summary and kit manifest to
+      results/04_human_validation/g3_check/. Workbooks with G3- item IDs are extracted to g3_check/ratings/, and
+      "disagreements g3" works on that folder, so the main ratings are never touched.
 """
 
 from __future__ import annotations
@@ -38,6 +45,8 @@ sys.path.insert(0, str(REPO))
 from phishbench import human_validation as hv  # noqa: E402
 
 RATINGS = REPO / "results" / "04_human_validation" / "ratings"
+G3 = REPO / "results" / "04_human_validation" / "g3_check"
+G3_PREFIX, G3_GENERATOR, G3_SEED = "G3-", "mistral-7b", 2026
 FIELDS = ["item_id", "task", *hv.ANSWER_COLUMNS]
 
 
@@ -58,13 +67,17 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["extract"] and len(argv) == 3:
         rater, xlsx = argv[1].upper(), Path(argv[2])
         rows = sorted(hv.read_workbook(xlsx), key=lambda r: r["item_id"])
-        out = RATINGS / f"rater_{rater}.csv"
+        g3 = {r["item_id"].startswith(G3_PREFIX) for r in rows}
+        if len(g3) != 1:
+            raise SystemExit("the workbook mixes G3 check items and main items")
+        out = (G3 / "ratings" if g3 == {True} else RATINGS) / f"rater_{rater}.csv"
         _write(out, rows, FIELDS)
         print(f"{len(rows)} items -> {out}")
         return 0
     if argv[:1] == ["disagreements"]:
-        a, b = _read(RATINGS / "rater_A.csv"), _read(RATINGS / "rater_B.csv")
-        out = RATINGS / "adjudication.csv"
+        folder = G3 / "ratings" if argv[1:2] == ["g3"] else RATINGS
+        a, b = _read(folder / "rater_A.csv"), _read(folder / "rater_B.csv")
+        out = folder / "adjudication.csv"
         if out.exists():
             print(f"{out} already exists; not overwritten")
             return 1
@@ -98,6 +111,45 @@ def main(argv: list[str]) -> int:
             hv.write_workbook(out / f"practice{n}_{rater}.xlsx", items, f"{rater} (PRACTICE ROUND {n})")
         _write(out / f"practice{n}_key.csv", key, list(key[0]))
         print({t: sum(x["task"] == t for x in items) for t in ("RW", "DN")}, "items digest", hv.items_digest(items)[:16], "->", out)
+        return 0
+    if argv[:1] == ["g3-kit"] and len(argv) == 5:
+        import json
+        from phishbench import manifest
+        records, gen_path, out, key_dir = Path(argv[1]), Path(argv[2]), Path(argv[3]), Path(argv[4])
+        committed = json.loads((REPO / "results" / "03_generation" / G3_GENERATOR / "private_files_sha256.json").read_text(encoding="utf-8"))
+        gen_sha = manifest.content_sha256(gen_path)
+        if committed["content_sha256"][f"generated_{G3_GENERATOR}"] != gen_sha:
+            raise SystemExit("the generated file does not match the committed content hash")
+        recs = [r for r in manifest.read_jsonl(records) if not r["cell"].startswith("INFULL")]   # D029
+        parents = {r["sample_id"]: r for r in recs}
+        if len(parents) != len(recs):
+            raise SystemExit("sample_id must be unique outside the INFULL cells")
+        rw, dn, report = hv.draw_family_check(manifest.read_jsonl(gen_path), G3_GENERATOR, seed=G3_SEED)
+        if [r["drawn"] for r in report] != [r["target"] for r in report]:
+            raise SystemExit(f"not enough kept outputs: {report}")
+        items, key = hv.make_items(rw, dn, parents, G3_SEED, prefix=G3_PREFIX)
+        out.mkdir(parents=True, exist_ok=True)
+        key_dir.mkdir(parents=True, exist_ok=True)
+        workbooks = {}
+        for rater in "AB":
+            p = out / f"g3_check_{rater}.xlsx"
+            hv.write_workbook(p, hv.rater_order(items, rater, G3_SEED), f"{rater} (MISTRAL CHECK)")
+            if sorted(hv.workbook_item_ids(p)) != sorted(x["item_id"] for x in items):
+                raise SystemExit(f"workbook {p.name} is incomplete")
+            workbooks[p.name] = manifest.sha256_file(p)
+        kp = key_dir / "g3_check_key.csv"
+        _write(kp, key, list(key[0]))
+        G3.mkdir(parents=True, exist_ok=True)
+        _write(G3 / "sample_summary.csv", report, list(report[0]))
+        kit = {"decision": "D057", "deviation": 24, "generator": G3_GENERATOR, "seed": G3_SEED,
+               "items": {t: sum(x["task"] == t for x in items) for t in ("RW", "DN")},
+               "items_digest_sha256": hv.items_digest(items), "key_sha256": manifest.sha256_file(kp),
+               "workbooks_sha256": workbooks, "generated_content_sha256": gen_sha,
+               "records_01_content_sha256": manifest.content_sha256(records),
+               "rating_guide_sha256": manifest.sha256_file(REPO / "docs" / "RATING_GUIDE.md"),
+               "code": "scripts/human_validation.py g3-kit; phishbench.human_validation.draw_family_check"}
+        (G3 / "kit_manifest.json").write_text(json.dumps(kit, indent=2) + "\n", encoding="utf-8")
+        print(kit["items"], "| DN parents shared with RW:", report[1]["parents_shared_with_other_part"], "| ->", out, "| key ->", kp)
         return 0
     if argv[:1] in (["practice"], ["practice2"]) and len(argv) == 3:
         a = {r["item_id"]: r for r in hv.read_workbook(Path(argv[1]))}

@@ -221,6 +221,33 @@ class TestLoaders(unittest.TestCase):
         self.assertEqual(clean_foia(body), "Let's meet at 3.")
 
 
+class TestFamilyCheck(unittest.TestCase):
+    """Deviation 24 / D057: the Mistral-7B human check draw."""
+    def _gen(self):
+        g = []
+        for i in range(150):
+            for lv in ("L1", "L3", "L4"):
+                g.append({"sample_id": f"enron:{i}|{lv}|mistral-7b", "native_id": f"enron:{i}", "parent_id": f"enron:{i}",
+                          "generator": "mistral-7b", "label": 0, "level": lv, "cell": f"EXT-legit-{lv}-mistral-7b",
+                          "subject": f"s{i}", "body": f"b{i}"})
+        return g
+
+    def test_draw_sizes_determinism_disjoint_parents_and_prefix(self):
+        from phishbench import human_validation as hv
+        g = self._gen()
+        rw, dn, rep = hv.draw_family_check(g, "mistral-7b")
+        rw2, dn2, _ = hv.draw_family_check(list(reversed(g)), "mistral-7b")
+        self.assertEqual([r["sample_id"] for r in rw + dn], [r["sample_id"] for r in rw2 + dn2])
+        self.assertEqual((len(rw), len(dn)), (100, 25))
+        self.assertTrue(all(r["level"] == "L3" for r in rw) and all(r["level"] == "L4" for r in dn))
+        self.assertFalse({r["native_id"] for r in rw} & {r["native_id"] for r in dn})   # 50 parents are free for DN
+        self.assertEqual(rep[1]["parents_shared_with_other_part"], 0)
+        parents = {f"enron:{i}": {"subject": "o", "body": "p"} for i in range(150)}
+        items, key = hv.make_items(rw, dn, parents, 2026, prefix="G3-")
+        self.assertTrue(all(x["item_id"].startswith(("G3-RW-", "G3-DN-")) for x in items))
+        self.assertEqual(len({x["item_id"] for x in items}), 125)
+
+
 class TestPracticeRound2(unittest.TestCase):
     def _records(self):
         recs = []

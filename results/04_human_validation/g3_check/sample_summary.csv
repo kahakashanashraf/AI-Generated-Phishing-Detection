@@ -1,0 +1,3 @@
+task,generator,source,label,level,available,target,drawn,parents_shared_with_other_part
+RW,mistral-7b,EXT,0,L3,581,100,100,0
+DN,mistral-7b,EXT,0,L4,998,25,25,0

@@ -213,12 +213,33 @@ def draw_practice_round2(records: list[dict], exclude_ids: set, rw_per_label: in
     return out, key
 
 
-def make_items(rw: list[dict], dn: list[dict], parents: dict[str, dict], seed: int = 2026) -> tuple[list[dict], list[dict]]:
+def draw_family_check(generated: list[dict], generator: str, rw_n: int = 100, dn_n: int = 25, source: str = "EXT",
+                      seed: int = 2026) -> tuple[list[dict], list[dict], list[dict]]:
+    """Human check of a further model family (deviation 24, D057): rw_n kept L3 rewrites and dn_n kept L4 compositions of
+    legitimate parents of one source, seeded. DN prefers parents that are not in the RW part (stable sort, seeded order kept).
+    Returns (rw_rows, dn_rows, report)."""
+    pool = lambda lv: [r for r in generated if r["generator"] == generator and source_of(r) == source
+                       and int(r["label"]) == 0 and r["level"] == lv]
+    rw_pool = seeded_order(pool("L3"), _seed(seed, "family", generator, "RW"))
+    rw = rw_pool[:rw_n]
+    rw_par = {r["native_id"] for r in rw}
+    dn_pool = seeded_order(pool("L4"), _seed(seed, "family", generator, "DN"))
+    dn_pool.sort(key=lambda r: r["native_id"] in rw_par)
+    dn = dn_pool[:dn_n]
+    report = [{"task": "RW", "generator": generator, "source": source, "label": 0, "level": "L3", "available": len(rw_pool),
+               "target": rw_n, "drawn": len(rw), "parents_shared_with_other_part": 0},
+              {"task": "DN", "generator": generator, "source": source, "label": 0, "level": "L4", "available": len(dn_pool),
+               "target": dn_n, "drawn": len(dn), "parents_shared_with_other_part": sum(r["native_id"] in rw_par for r in dn)}]
+    return rw, dn, report
+
+
+def make_items(rw: list[dict], dn: list[dict], parents: dict[str, dict], seed: int = 2026,
+               prefix: str = "") -> tuple[list[dict], list[dict]]:
     """Blind the sample: opaque item IDs in a seeded order. Returns (items with text, key without text)."""
     items, key = [], []
     for task, rows in (("RW", rw), ("DN", dn)):
         for i, r in enumerate(seeded_order(rows, _seed(seed, task, "items")), 1):
-            iid = f"{task}-{i:03d}"
+            iid = f"{prefix}{task}-{i:03d}"
             item = {"item_id": iid, "task": task, "subject": defang(r["subject"]), "body": defang(r["body"])}
             if task == "RW":
                 p = parents[r["native_id"]]
