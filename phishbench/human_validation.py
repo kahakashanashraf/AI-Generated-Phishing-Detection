@@ -339,7 +339,9 @@ def read_workbook(path) -> list[dict]:
         header = [str(h).strip() if h is not None else "" for h in next(rows)]
         idx = {h: i for i, h in enumerate(header)}
         for row in rows:
-            if row is None or row[idx["item_id"]] in (None, ""):
+            # spreadsheet apps (for example a Google Sheets export) can return empty or short rows: pad them
+            row = tuple(row or ()) + (None,) * max(0, len(header) - len(row or ()))
+            if row[idx["item_id"]] in (None, ""):
                 continue
             rec = {"item_id": str(row[idx["item_id"]]).strip(), "task": task}
             for q, allowed in qs.items():
