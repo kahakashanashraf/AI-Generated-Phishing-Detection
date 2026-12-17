@@ -511,3 +511,8 @@ None of these may be scored before N20.
 - **Owner's instruction (2026-12-17):** run 07.
 - **Inputs:** all sealed runs complete (05-classical, 05-transformers-a/-b, 05-format, 05-gen3, 06), 04-score decisions applied, deviation 24 timestamped (Zenodo v0.7-prescoring, D056). Code under `phishbench/` and `scripts/` changed since the 07 dry runs only in the human-validation helpers (`phishbench/human_validation.py`, `scripts/human_validation.py`), which 07 does not call; 07 reads the committed `results/04_human_validation/score/decisions.json`.
 - **Run 1:** cancelled before completion and unseen (D054); reported in the paper.
+
+## D061 — 2026-12-17 — 08 audit: Study 1 files restored to their original bytes
+- **What happened.** 08 run 1 failed one gate, `result_files_match_manifests`: 55 manifest entries (31 files, all in `results/02_study1`, the exploratory Study 1) did not match their recorded SHA-256. Every file of the confirmatory study (01, 03-07) matched.
+- **Cause.** The Study 1 notebooks wrote CSV files with CRLF line endings, and the manifests hash those bytes; the commit of 26 November 2026 (f36cbed) stored them with LF line endings. With CRLF restored, all 55 hashes match exactly, so no value, row or column differs.
+- **Handling.** The 31 files were rewritten with their original CRLF bytes (`.gitattributes` keeps `results/**` byte-exact) and 08 is run again unchanged.
