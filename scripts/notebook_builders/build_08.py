@@ -250,17 +250,19 @@ if len(pe1):
 
 if len(pe3):
     p3 = pe3[pe3["analysis"] == "primary"]
-    fig, axes = plt.subplots(1, p3["detector"].nunique(), figsize=(FIG_WIDTH_IN["full"], 3.0), sharey=True)
+    fig, axes = plt.subplots(1, p3["detector"].nunique(), figsize=(FIG_WIDTH_IN["full"], 3.4), sharey=True)
     for ax, (det, d) in zip(np.atleast_1d(axes), p3.groupby("detector")):
         ax.axvline(-10, ls="--", color="0.5", lw=0.8); ax.axhline(-2, ls="--", color="0.5", lw=0.8); ax.axvline(0, color="0.8", lw=0.6)
-        for k, r in enumerate(d.itertuples()):
+        for r in d.sort_values("mitigation").itertuples():   # one colour and marker per mitigation, the same in both panels; a legend replaces point labels, which overlapped
+            k = int(str(r.mitigation)[1:]) - 1
             a, b = tup(r.ai_legit_ci95)
             ax.errorbar(100 * r.ai_legit_delta, 100 * r.recall_pool_lower95, xerr=[[100 * (r.ai_legit_delta - a)], [100 * (b - r.ai_legit_delta)]],
-                        fmt="o" if bool(r.passes_all) else "o", mfc=OKABE[k % 8] if bool(r.passes_all) else "white", color=OKABE[k % 8], capsize=2, ms=5)
-            ax.annotate(r.mitigation, (100 * r.ai_legit_delta, 100 * r.recall_pool_lower95), textcoords="offset points", xytext=(4, 4), fontsize=8)
+                        fmt="osD^vP"[k % 6], mfc=OKABE[k % 8] if bool(r.passes_all) else "white", color=OKABE[k % 8], capsize=2, ms=6, label=r.mitigation)
         ax.set_title(det); ax.set_xlabel("Δ AI-legitimate FPR (pp, 95% CI)")
-    np.atleast_1d(axes)[0].set_ylabel("Δ recall, one-sided 95% lower bound (pp)")
-    fig.tight_layout(); save_fig(fig, "Fig6_mitigation_tradeoffs")
+    np.atleast_1d(axes)[0].set_ylabel("Δ recall, lower 95% bound (pp)")
+    _h, _l = np.atleast_1d(axes)[0].get_legend_handles_labels()
+    fig.legend(_h, _l, loc="lower center", ncol=6, frameon=False, title="Mitigation (filled marker: passes all three criteria)", title_fontsize=8)
+    fig.tight_layout(rect=(0, 0.14, 1, 1)); save_fig(fig, "Fig6_mitigation_tradeoffs")
 
 figures.set_style()   # Fig 2-3 and S1-S2 Fig: text-free aggregates of 01 and 03, the same code as scripts/make_data_figures.py
 for _name, _fig in figures.draw_all(RES).items():
@@ -278,8 +280,11 @@ if len(h4):
             ax.errorbar(xs, dd["mean_delta_logit"], yerr=[dd["mean_delta_logit"] - ci[:, 0], ci[:, 1] - dd["mean_delta_logit"]],
                         fmt="o", ms=3, capsize=2, color=OKABE[k], label=src)
         ax.axhline(0, color="0.5", lw=0.6); ax.set_title(m, fontsize=8); ax.set_xticks(range(6)); ax.set_xticklabels([f"I{i}" for i in range(1, 7)])
-    np.atleast_1d(axes)[0].legend(frameon=False, fontsize=7); np.atleast_1d(axes)[-1].set_xlabel("Intervention")
-    fig.supylabel("Mean Δ logit (95% CI)"); fig.tight_layout(); save_fig(fig, "Fig7_cue_interventions")
+    np.atleast_1d(axes)[-1].set_xlabel("Intervention")
+    _h, _l = np.atleast_1d(axes)[0].get_legend_handles_labels()   # legend below the panels, so it covers no data
+    _l = [s.replace("EXT-legit-L0", "Enron original").replace("EXT-legit-L4-", "Composed, ") for s in _l]
+    fig.legend(_h, _l, loc="lower center", ncol=3, frameon=False, fontsize=7)
+    fig.supylabel("Mean Δ logit (95% CI)"); fig.tight_layout(rect=(0, 0.05, 1, 1)); save_fig(fig, "Fig7_cue_interventions")
 log("figures", FIGS)
 """),
     md("## 4. Attrition analysis (deviation 12): kept versus excluded generation tasks, aggregates only"),

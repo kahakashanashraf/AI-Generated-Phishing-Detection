@@ -517,3 +517,8 @@ None of these may be scored before N20.
 - **Cause.** The Study 1 notebooks wrote CSV files with CRLF line endings, and the manifests hash those bytes; the commit of 26 November 2026 (f36cbed) stored them with LF line endings. With CRLF restored, all 55 hashes match exactly, so no value, row or column differs.
 - **Handling.** The 31 files were rewritten with their original CRLF bytes (`.gitattributes` keeps `results/**` byte-exact) and 08 is run again unchanged.
 - **08 run 2 (same day).** All result files matched; one gate failed, `notebooks_rebuild_identically`, only for the step `08` itself: after run 1, its own notebook is committed under `kaggle_kernels/08`, and the audit had no builder mapping for it. The mapping `08 -> build_08.py` was added; a local check rebuilt the committed 08 notebook byte-identically at its pinned commit. 08 is run a third time.
+
+## D062 — 2026-12-17 — 08 run 4: figure layout only
+- **What:** in Fig 6 the point labels of mitigations overlapped (M1/M2, M4/M5); they are replaced by one colour and marker per mitigation and a legend below the panels, and the axis label is shortened. In Fig 7 the legend covered data; it moves below the panels with plain names (Enron original, Composed, generator).
+- **Why:** readability for the journal. No number, table or statistical code changes; the plotting code reads the same committed 07 files.
+- **Run:** 08 is run again from the new commit; its gates must pass as before.
