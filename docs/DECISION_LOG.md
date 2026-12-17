@@ -506,3 +506,8 @@ None of these may be scored before N20.
 - **G3 run 2.** 03-g3-mistral-7b completed (runtime 30,629 s, all gates pass). Kept of 1,000 requested: L1 940, L2 773, L3 581, L4 998. The main exclusion at L3 is changed placeholders (317). 05-gen3 completed with all gates pass (634.8 s).
 - **Kit.** `scripts/human_validation.py g3-kit` drew, exactly as fixed in D057, 100 kept L3 rewrites (of 581) and 25 kept L4 compositions (of 998) of EXT legitimate parents, seed 2026; no DN parent is also an RW parent. Item IDs are G3-RW-nnn and G3-DN-nnn, so the answers are extracted to `results/04_human_validation/g3_check/ratings/` and never mix with the main ratings. The text-free sample summary and the kit manifest (item digest, key and workbook hashes, input hashes, rating-guide hash) are in `results/04_human_validation/g3_check/`; the key and the workbooks stay private.
 - **Nobody has read any Mistral output.** The kit was built and checked by script (counts, item IDs, no formula cells, different order per rater) without opening the email text.
+
+## D060 — 2026-12-17 — 07 run 2 started
+- **Owner's instruction (2026-12-17):** run 07.
+- **Inputs:** all sealed runs complete (05-classical, 05-transformers-a/-b, 05-format, 05-gen3, 06), 04-score decisions applied, deviation 24 timestamped (Zenodo v0.7-prescoring, D056). Code under `phishbench/` and `scripts/` changed since the 07 dry runs only in the human-validation helpers (`phishbench/human_validation.py`, `scripts/human_validation.py`), which 07 does not call; 07 reads the committed `results/04_human_validation/score/decisions.json`.
+- **Run 1:** cancelled before completion and unseen (D054); reported in the paper.
