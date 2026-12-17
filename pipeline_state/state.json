@@ -44,13 +44,15 @@
     "finished": "2026-11-29T14:14:33.112283+00:00"
   },
   "07": {
-    "state": "pending",
+    "state": "running",
     "note": "run 2 on the owner's instruction (D060); run 1 cancelled unseen (D054)",
     "previous": {
       "state": "running",
       "pushed": "2026-12-09T05:29:09.569350+00:00",
       "commit": "50363edb25ea3ba5b777cb661aa872325f54124d"
-    }
+    },
+    "pushed": "2026-12-17T14:05:03.638531+00:00",
+    "commit": "4fef88ff072d8b7db7fc8bcb8939f59461ef7d2c"
   },
   "04-kit": {
     "state": "done",
