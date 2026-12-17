@@ -1,0 +1,19 @@
+\begin{table}[!ht]
+\centering
+\caption{Human validation: preservation and plausibility rates (Wilson 95\% CI)}
+\label{tab:T3_human_validation}
+\begin{tabular}{lllllll}
+\hline
+generator & measure & n & k & rate\_pct & ci95\_pct & rw\_results\_role \\
+\hline
+phi-3.5-mini & label\_preserved & 197 & 197 & 100.0 & [98.1, 100.0] & primary \\
+phi-3.5-mini & intent\_preserved & 197 & 191 & 97.0 & [93.5, 98.6] & primary \\
+phi-3.5-mini & security\_element\_changed & 197 & 9 & 4.6 & [2.4, 8.5] & primary \\
+phi-3.5-mini & dn\_plausible\_legitimate & 50 & 39 & 78.0 & [64.8, 87.2] & primary \\
+qwen2.5-7b & label\_preserved & 198 & 196 & 99.0 & [96.4, 99.7] & primary \\
+qwen2.5-7b & intent\_preserved & 198 & 195 & 98.5 & [95.6, 99.5] & primary \\
+qwen2.5-7b & security\_element\_changed & 198 & 9 & 4.5 & [2.4, 8.4] & primary \\
+qwen2.5-7b & dn\_plausible\_legitimate & 50 & 48 & 96.0 & [86.5, 98.9] & primary \\
+\hline
+\end{tabular}
+\end{table}

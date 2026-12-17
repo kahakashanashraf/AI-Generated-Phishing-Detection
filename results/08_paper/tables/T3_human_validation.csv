@@ -1,0 +1,9 @@
+generator,measure,n,k,rate_pct,ci95_pct,rw_results_role
+phi-3.5-mini,label_preserved,197,197,100.0,"[98.1, 100.0]",primary
+phi-3.5-mini,intent_preserved,197,191,97.0,"[93.5, 98.6]",primary
+phi-3.5-mini,security_element_changed,197,9,4.6,"[2.4, 8.5]",primary
+phi-3.5-mini,dn_plausible_legitimate,50,39,78.0,"[64.8, 87.2]",primary
+qwen2.5-7b,label_preserved,198,196,99.0,"[96.4, 99.7]",primary
+qwen2.5-7b,intent_preserved,198,195,98.5,"[95.6, 99.5]",primary
+qwen2.5-7b,security_element_changed,198,9,4.5,"[2.4, 8.4]",primary
+qwen2.5-7b,dn_plausible_legitimate,50,48,96.0,"[86.5, 98.9]",primary

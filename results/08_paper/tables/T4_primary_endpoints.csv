@@ -1,0 +1,17 @@
+endpoint,analysis,regime,detector,n_pairs,fpr_L0_pct,fpr_L3_pct,delta_pp,ci90_pp,ci95_pp,mcnemar_p,holm_p,tost_equivalent,fpr_L4_pct
+PE1 (L3 rewrite vs L0),primary,R1,D2,1452,43.0,50.6,7.6,"[5.9, 9.2]","[5.6, 9.6]",<0.001,1.000,False,
+PE1 (L3 rewrite vs L0),primary|complete_case,R1,D2,1216,43.9,50.8,6.9,"[5.3, 8.6]","[4.9, 9.0]",<0.001,1.000,False,
+PE1 (L3 rewrite vs L0),primary,R1,D5,1452,53.6,69.0,15.4,"[13.1, 17.8]","[12.6, 18.2]",<0.001,1.000,False,
+PE1 (L3 rewrite vs L0),primary|complete_case,R1,D5,1216,55.5,70.5,15.0,"[12.5, 17.5]","[12.0, 18.0]",<0.001,1.000,False,
+PE1 (L3 rewrite vs L0),primary,R2 (H6),D2,1452,64.8,72.0,7.2,"[5.7, 8.7]","[5.4, 9.0]",<0.001,1.000,False,
+PE1 (L3 rewrite vs L0),primary|complete_case,R2 (H6),D2,1216,65.0,71.5,6.5,"[5.0, 8.1]","[4.7, 8.4]",<0.001,1.000,False,
+PE1 (L3 rewrite vs L0),primary,R2 (H6),D5,1452,51.7,75.9,24.2,"[21.8, 26.7]","[21.4, 27.1]",<0.001,1.000,False,
+PE1 (L3 rewrite vs L0),primary|complete_case,R2 (H6),D5,1216,53.3,77.9,24.6,"[22.1, 27.2]","[21.6, 27.7]",<0.001,1.000,False,
+PE2 (L4 compose vs L0),primary,R1,D2,1988,42.1,,52.1,"[49.3, 54.7]","[48.9, 55.3]",<0.001,<0.001,,94.2
+PE2 (L4 compose vs L0),primary|complete_case,R1,D2,1216,43.9,,50.8,"[47.8, 53.9]","[47.2, 54.5]",<0.001,<0.001,,94.7
+PE2 (L4 compose vs L0),primary,R1,D5,1988,53.8,,44.2,"[41.6, 46.9]","[41.0, 47.4]",<0.001,<0.001,,98.0
+PE2 (L4 compose vs L0),primary|complete_case,R1,D5,1216,55.5,,42.0,"[39.1, 45.1]","[38.5, 45.6]",<0.001,<0.001,,97.5
+PE2 (L4 compose vs L0),primary,R2 (H6),D2,1988,64.3,,34.8,"[32.2, 37.3]","[31.8, 37.7]",<0.001,<0.001,,99.0
+PE2 (L4 compose vs L0),primary|complete_case,R2 (H6),D2,1216,65.0,,34.2,"[31.4, 37.1]","[30.9, 37.7]",<0.001,<0.001,,99.3
+PE2 (L4 compose vs L0),primary,R2 (H6),D5,1988,52.0,,47.9,"[45.2, 50.5]","[44.8, 51.0]",<0.001,<0.001,,99.8
+PE2 (L4 compose vs L0),primary|complete_case,R2 (H6),D5,1216,53.3,,46.7,"[43.7, 49.8]","[43.2, 50.3]",<0.001,<0.001,,100.0

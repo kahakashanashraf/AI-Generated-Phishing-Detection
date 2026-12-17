@@ -1,0 +1,24 @@
+generator,cell,requested,kept,kept_pct,main_exclusions
+qwen2.5-7b,EXT-legit-L1-qwen2.5-7b,1000,968,96.8,placeholders_changed 11; low_similarity 8; refusal 8
+qwen2.5-7b,EXT-legit-L2-qwen2.5-7b,1000,911,91.1,placeholders_changed 33; length_ratio 30; low_similarity 22
+qwen2.5-7b,EXT-legit-L3-qwen2.5-7b,1000,866,86.6,placeholders_changed 66; length_ratio 38; low_similarity 22
+qwen2.5-7b,EXT-legit-L4-qwen2.5-7b,1000,999,99.9,not_english 1
+qwen2.5-7b,EXT-phish-L3-qwen2.5-7b,142,110,77.5,placeholders_changed 24; length_ratio 7; low_similarity 1
+qwen2.5-7b,IN-legit-L1-qwen2.5-7b,139,120,86.3,placeholders_changed 16; not_english 2; refusal 1
+qwen2.5-7b,IN-legit-L2-qwen2.5-7b,139,103,74.1,placeholders_changed 30; length_ratio 5; low_similarity 1
+qwen2.5-7b,IN-legit-L3-qwen2.5-7b,139,102,73.4,placeholders_changed 30; identical_to_input 4; length_ratio 2
+qwen2.5-7b,IN-legit-L4-qwen2.5-7b,139,137,98.6,not_english 2
+qwen2.5-7b,IN-phish-L3-qwen2.5-7b,147,48,32.6,length_ratio 51; placeholders_changed 46; low_similarity 1
+phi-3.5-mini,EXT-legit-L1-phi-3.5-mini,1000,911,91.1,placeholders_changed 41; length_ratio 33; refusal 10
+phi-3.5-mini,EXT-legit-L2-phi-3.5-mini,1000,644,64.4,length_ratio 252; low_similarity 53; placeholders_changed 51
+phi-3.5-mini,EXT-legit-L3-phi-3.5-mini,1000,586,58.6,placeholders_changed 363; length_ratio 33; low_similarity 13
+phi-3.5-mini,EXT-legit-L4-phi-3.5-mini,1000,989,98.9,length_out_of_bounds 11
+phi-3.5-mini,EXT-phish-L3-phi-3.5-mini,142,80,56.3,placeholders_changed 43; identical_to_input 11; length_ratio 5
+phi-3.5-mini,IN-legit-L1-phi-3.5-mini,139,111,79.9,placeholders_changed 23; not_english 2; length_ratio 1
+phi-3.5-mini,IN-legit-L2-phi-3.5-mini,139,77,55.4,length_ratio 30; placeholders_changed 29; low_similarity 2
+phi-3.5-mini,IN-legit-L3-phi-3.5-mini,139,83,59.7,placeholders_changed 40; identical_to_input 10; length_ratio 5
+phi-3.5-mini,IN-legit-L4-phi-3.5-mini,139,135,97.1,length_out_of_bounds 2; not_english 2
+phi-3.5-mini,IN-phish-L3-phi-3.5-mini,147,47,32.0,placeholders_changed 75; length_ratio 19; not_english 5
+olmo-2-7b,train_r1-legit-L3-olmo-2-7b,665,172,25.9,placeholders_changed 429; length_ratio 39; low_similarity 13
+olmo-2-7b,train_r1-legit-L4-olmo-2-7b,665,660,99.2,not_english 4; refusal 1
+olmo-2-7b,train_r1-phish-L3-olmo-2-7b,753,148,19.7,placeholders_changed 557; length_ratio 30; low_similarity 14

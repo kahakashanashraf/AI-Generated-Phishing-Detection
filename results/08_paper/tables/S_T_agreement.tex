@@ -1,0 +1,17 @@
+\begin{table}[!ht]
+\centering
+\caption{Inter-rater agreement (Cohen's kappa with bootstrap CI; Gwet's AC1)}
+\label{tab:S_T_agreement}
+\begin{tabular}{lllllllll}
+\hline
+task & question & subset & n & raw\_agreement & kappa & kappa\_ci95\_low & kappa\_ci95\_high & gwet\_ac1 \\
+\hline
+RW & intent\_preserved & all & 395 & 0.9595 & 0.3124 & 0.0554 & 0.5465 & 0.957 \\
+RW & security\_element\_changed & all & 395 & 0.9367 & 0.1963 & 0.0204 & 0.3851 & 0.935 \\
+RW & rewrite\_label & all & 395 & 0.962 & 0.926 & 0.888 & 0.9596 & 0.9489 \\
+RW & rewrite\_label & original\_legitimate & 200 & 1.0 & nan & nan & nan & 1.0 \\
+RW & rewrite\_label & original\_phishing & 195 & 0.9231 & 0.192 & -0.0055 & 0.3899 & 0.9193 \\
+DN & plausible\_legitimate & all & 100 & 0.76 & -0.0381 & -0.0887 & 0.0 & 0.6957 \\
+\hline
+\end{tabular}
+\end{table}

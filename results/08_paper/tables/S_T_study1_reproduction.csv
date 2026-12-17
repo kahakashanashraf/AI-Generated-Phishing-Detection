@@ -1,0 +1,10 @@
+notebook,status,tables
+10_Paper_Tables_Figures_and_Manifest.ipynb,IDENTICAL,6
+10_Paper_Tables_Figures_and_Manifest.ipynb,SHAPE_OR_COLUMNS_DIFFER,7
+10_Paper_Tables_Figures_and_Manifest.ipynb,WITHIN_TOLERANCE,6
+11_Parent_Safe_LLM_Rewrite_Augmentation.ipynb,DIFFERENT,3
+12_DistilBERT_Fine_Tune_External_Reliability.ipynb,DIFFERENT,2
+13_False_Alarm_Mechanism_and_Source_Shift.ipynb,IDENTICAL,1
+13_False_Alarm_Mechanism_and_Source_Shift.ipynb,WITHIN_TOLERANCE,3
+14_Parent_Paired_Consistency_Training.ipynb,DIFFERENT,1
+14_Parent_Paired_Consistency_Training.ipynb,WITHIN_TOLERANCE,2

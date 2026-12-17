@@ -1,0 +1,17 @@
+cell,n,n_legit,n_phish,sources,authorship,median_words
+IN-legit-L0,139,139,0,d2,human,180
+IN-phish-H,147,0,147,d2,human,161
+IN-legit-L3-gpt4o,139,139,0,d2_gpt4o,ai,162
+IN-phish-L3-gpt4o,147,0,147,d2_gpt4o,ai,116
+IN-legit-L3-deepseek,139,139,0,d2_deepseek,ai,177
+IN-phish-L3-deepseek,147,0,147,d2_deepseek,ai,136
+IN-legit-L3-randomapi,139,139,0,d2_randomapi,ai,177
+IN-phish-L3-randomapi,147,0,147,d2_randomapi,ai,127
+EXT-legit-L0,1000,1000,0,enron,human,146
+EXT2-legit-L0,500,500,0,clinton,human,43
+EXT-phish-H,142,0,142,nazario2022,human,67
+MODERN-phish,970,0,970,nazario2023;nazario2024;nazario2025,unknown,81
+LLMGen-legit,1269,1269,0,llmgen,ai,236
+LLMGen-phish,2477,0,2477,llmgen,ai,244
+Greco24-legit,974,974,0,greco24,ai,96
+Greco24-phish,994,0,994,greco24,ai,97

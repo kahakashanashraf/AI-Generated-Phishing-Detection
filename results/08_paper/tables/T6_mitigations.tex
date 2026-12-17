@@ -1,0 +1,23 @@
+\begin{table}[!ht]
+\centering
+\caption{PE3 mitigations against M0: criteria (a) AI-legitimate FPR, (b) recall, (c) in-source FPR}
+\label{tab:T6_mitigations}
+\begin{tabular}{lllllllllllll}
+\hline
+analysis & detector & mitigation & ai\_legit\_fpr\_delta\_pp & ai\_legit\_ci95\_pp & recall\_pool\_lower95\_pp & recall\_modern\_lower95\_pp & in\_fpr\_upper95\_pp & holm\_p\_a & crit\_a & crit\_b & crit\_c & passes\_all \\
+\hline
+primary & D2 & M1 & -26.0 & [-27.3, -24.6] & -0.1 & -0.7 & 2.2 & <0.001 & True & True & False & False \\
+primary & D2 & M2 & -29.9 & [-31.4, -28.5] & 0.0 & -0.8 & 2.2 & <0.001 & True & True & False & False \\
+primary & D2 & M3 & 10.3 & [9.4, 11.2] & 0.0 & 0.3 & 3.6 & <0.001 & False & True & False & False \\
+primary & D2 & M4 & -12.6 & [-13.7, -11.5] & -0.2 & -1.1 & 7.9 & <0.001 & True & True & False & False \\
+primary & D2 & M5 & -13.4 & [-14.7, -12.2] & 0.0 & 0.2 & 2.2 & <0.001 & True & True & False & False \\
+primary & D2 & M6 & -74.0 & [-75.3, -72.7] & -18.7 & -16.6 & -1.4 & <0.001 & True & False & True & False \\
+primary & D5 & M1 & -35.4 & [-36.9, -33.8] & -2.2 & -2.3 & 0.0 & <0.001 & True & False & True & False \\
+primary & D5 & M2 & -25.5 & [-27.0, -24.1] & -1.1 & -1.5 & -1.4 & <0.001 & True & True & True & True \\
+primary & D5 & M3 & 3.3 & [2.5, 4.1] & 0.0 & 0.3 & 3.6 & <0.001 & False & True & False & False \\
+primary & D5 & M4 & -13.2 & [-14.3, -12.1] & -0.3 & -1.8 & 4.3 & <0.001 & True & True & False & False \\
+primary & D5 & M5 & -26.2 & [-27.5, -24.9] & -0.8 & 0.2 & -0.7 & <0.001 & True & True & True & True \\
+primary & D5 & M6 & -81.2 & [-82.5, -80.0] & -51.0 & -28.6 & -2.2 & <0.001 & True & False & True & False \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[!ht]
+\centering
+\caption{PE1 and PE2 by generator (deviation 19, secondary, not multiplicity-adjusted; exact McNemar is valid within one generator)}
+\label{tab:S_T_pe_per_generator}
+\begin{tabular}{lllllllllllllll}
+\hline
+endpoint & basis & generator & detector & model & n\_pairs & rw\_results\_role & status & fpr\_L0 & fpr\_level & delta & ci90 & ci95 & mcnemar\_exact\_p & tost\_equivalent\_3pp \\
+\hline
+PE1\_by\_generator & available\_pairs & qwen2.5-7b & D2 & D2\textbar{}R1\textbar{}M0\textbar{}s2026 & 866 & primary & ok & 0.4480369515011547 & 0.4884526558891455 & 0.0404157043879907 & (0.023094688221709014, 0.057736720554272536) & (0.02078521939953809, 0.06120092378752884) & 0.0001545594107832 & False \\
+PE2\_by\_generator & available\_pairs & qwen2.5-7b & D2 & D2\textbar{}R1\textbar{}M0\textbar{}s2026 & 999 & not\_applicable & ok & 0.4204204204204204 & 0.93993993993994 & 0.5195195195195195 & (0.4914914914914915, 0.5465465465465467) & (0.48648648648648646, 0.5525525525525525) & 6.497691106991397e-135 & False \\
+PE1\_by\_generator & available\_pairs & phi-3.5-mini & D2 & D2\textbar{}R1\textbar{}M0\textbar{}s2026 & 586 & primary & ok & 0.4044368600682594 & 0.5324232081911263 & 0.1279863481228669 & (0.10238907849829354, 0.15358361774744028) & (0.09897610921501704, 0.15870307167235492) & 7.576841438713431e-17 & False \\
+PE2\_by\_generator & available\_pairs & phi-3.5-mini & D2 & D2\textbar{}R1\textbar{}M0\textbar{}s2026 & 989 & not\_applicable & ok & 0.4216380182002022 & 0.9433771486349848 & 0.5217391304347825 & (0.493427704752275, 0.5500505561172901) & (0.4883720930232558, 0.5551061678463094) & 3.649468489925765e-128 & False \\
+PE1\_by\_generator & available\_pairs & qwen2.5-7b & D5 & D5\textbar{}R1\textbar{}M0\textbar{}ens & 866 & primary & ok & 0.546189376443418 & 0.6836027713625866 & 0.1374133949191686 & (0.11316397228637409, 0.16281755196304848) & (0.10854503464203236, 0.16743648960739033) & 1.0995273889183848e-19 & False \\
+PE2\_by\_generator & available\_pairs & qwen2.5-7b & D5 & D5\textbar{}R1\textbar{}M0\textbar{}ens & 999 & not\_applicable & ok & 0.5385385385385385 & 0.960960960960961 & 0.4224224224224224 & (0.39539539539539537, 0.4504504504504504) & (0.39039039039039036, 0.4554554554554554) & 5.3167913790559834e-108 & False \\
+PE1\_by\_generator & available\_pairs & phi-3.5-mini & D5 & D5\textbar{}R1\textbar{}M0\textbar{}ens & 586 & primary & ok & 0.5204778156996587 & 0.6996587030716723 & 0.1791808873720136 & (0.14846416382252559, 0.20989761092150172) & (0.14334470989761094, 0.2167235494880546) & 2.04499149606254e-20 & False \\
+PE2\_by\_generator & available\_pairs & phi-3.5-mini & D5 & D5\textbar{}R1\textbar{}M0\textbar{}ens & 989 & not\_applicable & ok & 0.537917087967644 & 1.0 & 0.4620829120323559 & (0.43680485338725983, 0.4883720930232558) & (0.4317492416582407, 0.49342770475227504) & 5.374300886053671e-138 & False \\
+\hline
+\end{tabular}
+\end{table}
