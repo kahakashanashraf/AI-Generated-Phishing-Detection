@@ -19,3 +19,4 @@ results/05_training/transformers-a/run_manifest.json,gcr.io/kaggle-gpu-images/py
 results/05_training/transformers-b/run_manifest.json,gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf
 results/06_judge/run_manifest.json,gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf
 results/07_confirmatory/run_manifest.json,gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf
+results/08_paper/run_manifest.json,gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf

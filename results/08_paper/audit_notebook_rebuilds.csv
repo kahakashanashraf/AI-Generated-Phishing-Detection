@@ -19,4 +19,4 @@ step,notebook,builder,args,commit,rebuild_identical,note
 05-transformers-b,05_Detector_Training_and_Sealed_Scoring.ipynb,build_05.py,transformers-b,bd7d3db192f7648fe5c96bf7bef438339cbd2c6c,True,
 06,06_Zero_Shot_LLM_Judge.ipynb,build_06.py,,d152bf8e8e865a75d1b9ccf2cd5a34f0ddb10ae3,True,
 07,07_Confirmatory_Evaluation.ipynb,build_07.py,,fd237ddc17230cd54d86c2d330d285f51070873c,True,
-08,08_Paper_Tables_Figures_and_Reproducibility.ipynb,build_08.py,,ae622505930e957b471caa97844dbc308fcdade0,True,
+08,08_Paper_Tables_Figures_and_Reproducibility.ipynb,build_08.py,,4fb628e0c08316e8cdf1cf71fdcbca79397bfa38,True,

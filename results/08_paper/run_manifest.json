@@ -70,11 +70,11 @@
     "Fig6_mitigation_tradeoffs": {
       "inches": [
         7.5,
-        3.0
+        3.4
       ],
       "pixels": [
         2250,
-        900
+        1020
       ]
     },
     "Fig1_study_design": {
@@ -157,11 +157,11 @@
     "notebooks": 21,
     "rebuild_mismatches": 0
   },
-  "phishbench_commit": "4fb628e0c08316e8cdf1cf71fdcbca79397bfa38",
-  "runtime_seconds": 28.5,
+  "phishbench_commit": "998d21e81301f2b6f633e3af3c31a1c615d8a924",
+  "runtime_seconds": 34.1,
   "params": {
     "REPO_URL": "https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git",
-    "CODE_COMMIT": "4fb628e0c08316e8cdf1cf71fdcbca79397bfa38",
+    "CODE_COMMIT": "998d21e81301f2b6f633e3af3c31a1c615d8a924",
     "SEED": 2026,
     "EXPECTED_VERSIONS": {
       "sklearn": "1.6.1"
@@ -198,7 +198,7 @@
     ]
   },
   "environment": {
-    "utc": "2026-12-17T14:50:21.334408+00:00",
+    "utc": "2026-12-17T15:08:09.781429+00:00",
     "python": "3.13.16",
     "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
     "pkg_numpy": "2.1.3",
@@ -208,17 +208,17 @@
     "pkg_transformers": "5.20.2",
     "pkg_vllm": null,
     "pkg_langdetect": "present",
-    "git_commit": "4fb628e0c08316e8cdf1cf71fdcbca79397bfa38",
+    "git_commit": "998d21e81301f2b6f633e3af3c31a1c615d8a924",
     "kaggle_docker_image": "gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
     "phishbench": "2.1.0",
     "cuda_devices": [],
     "figure_font": "Liberation Sans"
   },
-  "selftest": "Ran 58 tests in 5.954s",
+  "selftest": "Ran 58 tests in 8.196s",
   "files": {
     "RESULTS_SUMMARY.md": "dde9bd3be49937f5a6cf0c206351b0a8aeee9c4fc7e7815aa8f48a7fa19141d4",
-    "audit_images.csv": "04d6cf9b8e5cbb97b96b523cf54ad9c139a0a6bd745a45eeba04ecfb79bd4ab1",
-    "audit_notebook_rebuilds.csv": "952189ad6e4dd1c87e69c6c4f28a1beb6ab5da464a66228e9623f83f6a01f0d0",
+    "audit_images.csv": "ce3c349ee35c8af79c9b4773fd09a84b949165286d3a1558eba88f723c513f86",
+    "audit_notebook_rebuilds.csv": "385f731e8e8bd7065dcabe7a214964809d313935fe2b82a117962710f9d6dacd",
     "audit_result_files.csv": "a69f7b31364ae27acc3d27c7541bbd5c03f5be753b0965e39c0acaf8dfcf5dd4",
     "figures/Fig1_study_design.png": "58baa97e6a616f0769dfe152d640df440f9541255c27efd9d1d26a70452a6093",
     "figures/Fig1_study_design.tif": "741201e145c61fdce9f820916261bd70257538623f92e2cc1a5e499bfc8d0593",
@@ -230,10 +230,10 @@
     "figures/Fig4_fpr_by_assistance_level.tif": "521fe8f6abeacd0cac7f3914c978651f1d45b307ecf88af0aff4d5e8567ad452",
     "figures/Fig5_paired_effects_forest.png": "fb64ab41b3c77671f80dfefdfba4d3b87e180605ccf3512ef22aa20894a47320",
     "figures/Fig5_paired_effects_forest.tif": "ab642dc6100dad0b0dbd8bc6211d221093c958aa6f7bff744a0464fac205a9c4",
-    "figures/Fig6_mitigation_tradeoffs.png": "4f7fd46c810c8ca7355823ff48a1dc5f090012769b4b89dcd78f293108ea4530",
-    "figures/Fig6_mitigation_tradeoffs.tif": "3e71bff9abbbaabd62e223df6d2dbba145f1ca8dda9a4e14839feabae957e5d1",
-    "figures/Fig7_cue_interventions.png": "868ae3d55c13a286e170add1d3a9cb5e99822281f94976fbbb1e0c868175a18f",
-    "figures/Fig7_cue_interventions.tif": "b1320ac6bb9718f1e89f54f5cade2934b66c6c68a6fafb81a13b0b8058b82c25",
+    "figures/Fig6_mitigation_tradeoffs.png": "0f562ca9d3e3a0ae1d4e2ce93d709bb5fd2ff24ddae14abfb6dc36047acbe147",
+    "figures/Fig6_mitigation_tradeoffs.tif": "171580a4c2e542ddd268862eefc7684c43b4a4d85a64b0a2980495877be8353c",
+    "figures/Fig7_cue_interventions.png": "08ffbb58aeedf6096b4c1e28ad11fc1998fd3c801b3d841c9a965598212374e6",
+    "figures/Fig7_cue_interventions.tif": "5d4018f3f17537192cf4e112fb7ac287b3f8deae8384a5f6c4997e365ea10a23",
     "figures/S1_Fig_design_precision.png": "0f2fd8660cae50ce50a0032454ec6adbe45c515fecd0342e43ea0811f3d071d3",
     "figures/S1_Fig_design_precision.tif": "ef5fc7018a6c19d050befa46d00ffe48cf63da54330d013d846599521e848ff0",
     "figures/S2_Fig_email_length.png": "5d0f0a7b1897d57bae057c4a5b9b7cfcdfa79dcb45cbf7d25ea6ea2e8d5aa75e",
@@ -287,6 +287,6 @@
     "tables/T6_mitigations.tex": "c686579af5ae529813237ef602cb7828671352a469dd2a09209f237d7072d151",
     "tables/T7_claims.csv": "e093cadabc24d84f5ed644b85245b700bcf6461dc41112be707228e5956bd26a",
     "tables/T7_claims.tex": "e15febec14071551970acc973a13365aafc581ee1becabe12495e0cef4c63cf0",
-    "zenodo_file_manifest.csv": "748060c4d09d94d9b5c781bf30b5ae1ee25c60e266723e099f20b9508ea7ab91"
+    "zenodo_file_manifest.csv": "25b551e4de99ed40f119bef0c4efc04109b4a410bc799afaee3a4bb1862d2e0e"
   }
 }
