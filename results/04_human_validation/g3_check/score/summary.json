@@ -1,0 +1,18 @@
+{
+  "decision": "D057",
+  "role": "descriptive; no decision of 07 depends on it",
+  "generator": "mistral-7b",
+  "n_items": 125,
+  "n_disagreements": 27,
+  "resolved_by": {
+    "raters": 19,
+    "coordinator": 8
+  },
+  "kappa_rewrite_label": null,
+  "label_preservation": 1.0,
+  "label_preservation_ci95": [
+    0.963,
+    1.0
+  ],
+  "key_sha256": "687824a9275b0d7664ba207d03122dc23a22e48dfa01d2785b33f202191f2211"
+}

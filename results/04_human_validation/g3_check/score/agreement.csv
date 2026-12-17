@@ -1,0 +1,6 @@
+task,question,subset,n,raw_agreement,kappa,kappa_ci95_low,kappa_ci95_high,gwet_ac1
+RW,intent_preserved,all,100,0.83,0.5641,0.3689,0.7451,0.7215
+RW,security_element_changed,all,100,0.93,0.347,0.0,0.6993,0.9275
+RW,rewrite_label,all,100,1.0,,,,1.0
+RW,rewrite_label,original_legitimate,100,1.0,,,,1.0
+DN,plausible_legitimate,all,25,0.88,0.5033,-0.0684,1.0,0.8419

@@ -463,6 +463,8 @@ def summarize(key: list[dict], ratings_a: list[dict], ratings_b: list[dict], adj
                 for lab in (0, 1):
                     groups[f"original_{LABEL_NAME[lab]}"] = [i for i in groups["all"] if meta[i]["label"] == lab]
             for gname, ids in groups.items():
+                if not ids:   # a check with legitimate parents only (D057) has no phishing subset
+                    continue
                 xa, xb = [a[i][q] for i in ids], [b[i][q] for i in ids]
                 k = cohen_kappa(xa, xb, cats)
                 lo, hi = kappa_bootstrap_ci(xa, xb, cats, iterations, _seed(seed, "kappa", q, gname))

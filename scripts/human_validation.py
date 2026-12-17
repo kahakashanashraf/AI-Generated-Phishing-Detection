@@ -32,6 +32,11 @@
       to OUT_DIR and g3_check_key.csv to KEY_DIR (both private), and the text-free sample summary and kit manifest to
       results/04_human_validation/g3_check/. Workbooks with G3- item IDs are extracted to g3_check/ratings/, and
       "disagreements g3" works on that folder, so the main ratings are never touched.
+
+  python scripts/human_validation.py g3-score path/to/g3_check_key.csv
+      Final statistics of the Mistral-7B check from g3_check/ratings (rater_A, rater_B, resolved adjudication) and the
+      private key (IDs and labels only). Writes agreement.csv, rates.csv, items.csv and summary.json (no text) to
+      results/04_human_validation/g3_check/score/. Descriptive only (D057): no decision depends on it.
 """
 
 from __future__ import annotations
@@ -150,6 +155,31 @@ def main(argv: list[str]) -> int:
                "code": "scripts/human_validation.py g3-kit; phishbench.human_validation.draw_family_check"}
         (G3 / "kit_manifest.json").write_text(json.dumps(kit, indent=2) + "\n", encoding="utf-8")
         print(kit["items"], "| DN parents shared with RW:", report[1]["parents_shared_with_other_part"], "| ->", out, "| key ->", kp)
+        return 0
+    if argv[:1] == ["g3-score"] and len(argv) == 2:
+        import json
+        from phishbench import manifest
+        key = _read(Path(argv[1]))
+        for k in key:
+            k["label"] = int(k["label"])
+        folder = G3 / "ratings"
+        S = hv.summarize(key, _read(folder / "rater_A.csv"), _read(folder / "rater_B.csv"), _read(folder / "adjudication.csv"),
+                         seed=G3_SEED)
+        out = G3 / "score"
+        for name in ("agreement", "rates"):
+            _write(out / f"{name}.csv", S[name], list(S[name][0]))
+        cols = sorted({c for y in S["items"] for c in y}, key=lambda c: (c.startswith(("A_", "B_", "final_")), c))
+        _write(out / "items.csv", S["items"], cols)
+        adj = _read(folder / "adjudication.csv")
+        summary = {"decision": "D057", "role": "descriptive; no decision of 07 depends on it", "generator": G3_GENERATOR,
+                   "n_items": len(key), "n_disagreements": S["n_disagreements"],
+                   "resolved_by": {w: sum(r["note"] == f"decided by {w}" for r in adj) for w in ("raters", "coordinator")},
+                   "kappa_rewrite_label": S["kappa_rewrite_label"],
+                   "label_preservation": S["decisions"][G3_GENERATOR]["label_preservation"],
+                   "label_preservation_ci95": S["decisions"][G3_GENERATOR]["ci95"],
+                   "key_sha256": manifest.sha256_file(Path(argv[1]))}
+        (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(summary, indent=1))
         return 0
     if argv[:1] in (["practice"], ["practice2"]) and len(argv) == 3:
         a = {r["item_id"]: r for r in hv.read_workbook(Path(argv[1]))}

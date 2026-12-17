@@ -1,0 +1,15 @@
+generator,measure,subset,n,k,rate,ci95_low,ci95_high,unsure
+mistral-7b,label_preserved,all,100,100,1.0,0.963,1.0,0
+mistral-7b,intent_preserved,all,100,75,0.75,0.657,0.8245,
+mistral-7b,security_element_changed,all,100,8,0.08,0.0411,0.15,
+mistral-7b,label_preserved,original_legitimate,100,100,1.0,0.963,1.0,0
+mistral-7b,intent_preserved,original_legitimate,100,75,0.75,0.657,0.8245,
+mistral-7b,security_element_changed,original_legitimate,100,8,0.08,0.0411,0.15,
+mistral-7b,label_preserved,original_phishing,0,0,,nan,nan,0
+mistral-7b,intent_preserved,original_phishing,0,0,,nan,nan,
+mistral-7b,security_element_changed,original_phishing,0,0,,nan,nan,
+mistral-7b,label_preserved,source_EXT,100,100,1.0,0.963,1.0,0
+mistral-7b,intent_preserved,source_EXT,100,75,0.75,0.657,0.8245,
+mistral-7b,security_element_changed,source_EXT,100,8,0.08,0.0411,0.15,
+mistral-7b,dn_plausible_legitimate,all,25,23,0.92,0.7503,0.9778,
+mistral-7b,dn_plausible_legitimate,source_EXT,25,23,0.92,0.7503,0.9778,
