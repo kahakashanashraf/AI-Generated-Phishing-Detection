@@ -122,6 +122,8 @@ CC & Does the analysis basis matter? & Complete case: parents with outputs at al
 X1 & Is the result specific to old email? & Paired effects of L3 and L4 on Apache mailing-list emails, 2019--2022, and the difference between Apache and Enron originals \\ \hline
 X2 & Does generator size matter? & Paired effects for Qwen2.5-14B (4-bit) and its contrast with the 7B model on shared parents \\ \hline
 X3 & Does the measured change matter more than the instruction? & PE0 model with $1 - {}$cosine similarity in place of the level, with and without L4; paired change by quintile of measured change \\ \hline
+X4 & Which words and cues go with false alarms? & TF-IDF word contributions (D1, D2) that separate flagged from unflagged external originals and that change most from original to AI version; false-alarm rates of D2 and D5 with and without six fixed cues, and in pairs where an AI version adds or removes a cue (deviation 24) \\ \hline
+X5 & Does the result hold for another model family? & PE0 trend and paired change of each level against L0 for D2 and D5 on Mistral-7B versions of the external legitimate emails, as written and format-matched; agreement of the retrained detectors with the sealed ones (deviation 24) \\ \hline
 \end{tabular}
 \label{tabsens}
 \end{table}
