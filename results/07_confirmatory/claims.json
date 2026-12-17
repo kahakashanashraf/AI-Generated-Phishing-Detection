@@ -1,0 +1,43 @@
+{
+  "D2": {
+    "PE0": "rising",
+    "PE1": "increase",
+    "PE2": "increase",
+    "claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs",
+    "format_matched": {
+      "PE0": "rising",
+      "PE1": "increase",
+      "PE2": "increase",
+      "claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs"
+    },
+    "format_matched_agrees": true,
+    "reported_claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs",
+    "rw_primary_generators": [
+      "qwen2.5-7b",
+      "phi-3.5-mini"
+    ],
+    "mitigations_passing_all": []
+  },
+  "D5": {
+    "PE0": "rising",
+    "PE1": "increase",
+    "PE2": "increase",
+    "claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs",
+    "format_matched": {
+      "PE0": "rising",
+      "PE1": "increase",
+      "PE2": "increase",
+      "claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs"
+    },
+    "format_matched_agrees": true,
+    "reported_claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs",
+    "rw_primary_generators": [
+      "qwen2.5-7b",
+      "phi-3.5-mini"
+    ],
+    "mitigations_passing_all": [
+      "M2",
+      "M5"
+    ]
+  }
+}

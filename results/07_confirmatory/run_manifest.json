@@ -1,0 +1,311 @@
+{
+  "notebook": "07_Confirmatory_Evaluation",
+  "status": "COMPLETED",
+  "gates": {
+    "all_seals_verified": true,
+    "human_validation_decisions_applied": true,
+    "primary_endpoints_present": true,
+    "per_row_file_has_no_text_columns": true,
+    "exploratory_extensions_computed": true,
+    "exploratory_change_dose_computed": true,
+    "deviation19_sensitivity_computed": true,
+    "per_generator_endpoints_computed": true,
+    "format_matched_computed": true,
+    "x5_model_family_computed": true,
+    "x4_false_alarm_features_computed": true
+  },
+  "seals": {
+    "D1__R1__M0g3__s2026.csv.gz": "2cfff4a2dad9ab3494dd2fec47efed9bdefc9e543e6c5a804118cc6bbbe5cf17",
+    "D1__R1__M0g3__s2026.joblib": "b048235a6210fcf7f4ad14739e968ac032aedba4c8aa2688d3313a7fd2647afb",
+    "D2__R1__M0g3__s2026.csv.gz": "ffdb3c0950835a778633a7b728310bf78dead56009fc8ba232d9698f8db377f6",
+    "D2__R1__M0g3__s2026.joblib": "8b8f8403c1fd9e12df7d75260597dec36cde9f69faba2ac514409cc1e1d15c8d",
+    "D3__R1__M0g3__s2026.csv.gz": "e22a1b43079eb32e2216b7bf2542fc003cb6c74d5e4e44732b086f6083691d2a",
+    "D5__R1__M0g3__s2026.csv.gz": "38387a21685a293e77045ec514e759859a3176220db9310f955bf3d6d6ab9fb1",
+    "D5__R1__M0g3__s2027.csv.gz": "326588a5fa1e50c5ac1b35d5b54c43959f8fdab1dd468373759a77702b0cbd6e",
+    "D5__R1__M0g3__s2028.csv.gz": "0b680ae34b68d3283c7d9caa884d128ee5dde18f9b26f08d1d56b4d06363c081",
+    "D5__R1__M0g3__s2029.csv.gz": "c5fe531a28125eb76d83171c23d6bc3271ebfdd60054b3540b763fa9a271dc60",
+    "D5__R1__M0g3__s2030.csv.gz": "9b7b74195d5fafcf4b13522ad5085cace8ef900465acb2231fea77bb0fbc3399",
+    "D1__R1__M0__s2026.csv.gz": "2b67f5fb49d2b3c1fb0e420fad3d418a4a1bc6a243cae38baedb9819c9aacffe",
+    "D2__R1__M0__s2026.csv.gz": "ad19903851c080a9c83e076b0ef6420b5d27ff91e0558776a79960746fa50283",
+    "D3__R1__M0__s2026.csv.gz": "148e14ce448d955899f5173ab67bfd8a09d9dd34a7d4d707b81d3878c80cc1ed",
+    "D1__R2__M0__s2026.csv.gz": "ffdcb14a3d557243c13639998a7116c1b31acdd5e7ed44acadce844cb5b1efb2",
+    "D2__R2__M0__s2026.csv.gz": "2546cf6f8a724bacb083ab8ea9a3fead8af65792911a61f808ca07939eb1e725",
+    "D3__R2__M0__s2026.csv.gz": "20f44786f4781dd2a51889a46071ea35ff9beacdec6e1651a8a5087b3b97a08c",
+    "D1__R2S__M0__s2026.csv.gz": "97341dbf8b42ea696944d794395469b15a1447b776a6862b4ccd1b842e88b1c4",
+    "D2__R2S__M0__s2026.csv.gz": "bca24fd74b32ff3c01ce6435cd760002f21c5ecbac69d3373ffc581f6d195d98",
+    "D3__R2S__M0__s2026.csv.gz": "66734d10312f337c57aa64ce9998d4e374bc34aa9b1d6edc59a85b34b001b0d3",
+    "D2__R1__M4__s2026.csv.gz": "bf6be564435ccb961c64732ea77b98ca77371c1466537063fc7eade8c1899d35",
+    "D2__R1__M5__s2026.csv.gz": "d7ba7bb2e20ef0efae5b95b0bdcfcee7ac006c15293b30d39b431934f922c6b2",
+    "D2__R1__M1__s2026.csv.gz": "329ffd953e03edbdfb201225e8c1f5ffff45df902aa9e2fd4026bb45a5265f2b",
+    "D2__R1__M2__s2026.csv.gz": "fb9d2f99c294ac8206244fad120ef82581fdc53b4b9de542b26df96a10254116",
+    "D2__R1__M2ctrl__s2026.csv.gz": "c0f1ebc1321fd12f954e495d15bef05c653fa494f9c8ec4ea0c7700387a0b0c0",
+    "D1__R1__M0fm__s2026.csv.gz": "310f9243b8a34c1bbe3578c68294983c297352c458f72ff0ed6094e33ba17f9e",
+    "D2__R1__M0fm__s2026.csv.gz": "ee368a0200bb7300ec9e132275b6f0fded4bb7a5700197353534d243d1c7c987",
+    "D3__R1__M0fm__s2026.csv.gz": "9adb7a3f9c3c4b3ec2ecd57c24560499a7fbbd33c8f76d3e9cbd6b8da58310dc",
+    "D1__R2__M0fm__s2026.csv.gz": "e05919d74be2414f8478339db02f86ea08136da471b287390a3e5524fd6a76e7",
+    "D2__R2__M0fm__s2026.csv.gz": "a92a1cdf62b95d5f829627a5f55bac52e236c2b1c877aa04f700dab6cbc8ee10",
+    "D3__R2__M0fm__s2026.csv.gz": "3f094aa2e26ffd0a59a5743941fd91bef3bba89f7ec24b95e574313494b2cb17",
+    "D4__R1__M0fm__s2026.csv.gz": "897582140cb7a1b1a4718d5cc28fbeb198b8890209ea50b52364245163623826",
+    "D4__R1__M0fm__s2027.csv.gz": "dab80edb2cf2fef8007030ebff70a27f9c8a963833f4996b3f015a0dd8106628",
+    "D4__R1__M0fm__s2028.csv.gz": "0a1118e575e6dac6589f0a6d476c2cdc17d7aa226d3f548632f0cdcf9bdf7c47",
+    "D4__R1__M0fm__s2029.csv.gz": "b7aa53ef3009efdbdf9036e2d5907afb5c7645da3667e12e86986bdda13d148d",
+    "D4__R1__M0fm__s2030.csv.gz": "576a145b297cb3f334c0f03e81fa24805b86a20efbaee96132803f6799ec4edd",
+    "D5__R1__M0fm__s2026.csv.gz": "4cc55af16c5be9806180a020ff108c6f7c46d77974090abf88e50200401596e1",
+    "D5__R1__M0fm__s2027.csv.gz": "e0bcd7fea79d404442c4b3b58bc6749d777d1cdce78a1edc080e8aabe3ff742f",
+    "D5__R1__M0fm__s2028.csv.gz": "b67d12b94f02da953b020d6d7266713b447e19647ee41c8dbc90de144193857f",
+    "D5__R1__M0fm__s2029.csv.gz": "d36855a8d60dfdc8bb3be442332ea50f3f87628f3988185d1063f8c18d4b6f9f",
+    "D5__R1__M0fm__s2030.csv.gz": "99cc73df3cb581aca829722de9c8f361a8e497566799d4b8b60cfd09d0d05d67",
+    "D5__R2__M0fm__s2026.csv.gz": "3bf25cf9f564e848bc284f499ae04e125a92ff966ca8a8d5d99b697024bef2aa",
+    "D5__R2__M0fm__s2027.csv.gz": "5e9ce9b080ba6569af7ef65f2c4255e3d35bda126e91da6b4edddcb1ff9b0bc7",
+    "D5__R2__M0fm__s2028.csv.gz": "40bbcaa28f7e976fdc1e0798d19f965b86efccbf16e58cc0cdac0ef4f6881d1c",
+    "D5__R2__M0fm__s2029.csv.gz": "35db45a64b6caf3586d7926f33d13e9f24ba14bc4f19a956631ebb8abe764fe6",
+    "D5__R2__M0fm__s2030.csv.gz": "bb447c959057957873f42d92314e9173291b2f757140eb324d0521a26de1fa2c",
+    "D4__R1__M0__s2026.csv.gz": "2dc56b18da7c32c76a02973c3de41937b4ccdb44b96c6512ed8ce3f972ad2e5c",
+    "D4__R1__M0__s2027.csv.gz": "037bbb9f5544a1bf82a17d4de3386640d7acb062ffcea68d22fa32a7fb466050",
+    "D4__R1__M0__s2028.csv.gz": "f2aa2094586220eaa5ce61b94007353b886f323589ffb34c5d56709569c043ba",
+    "D4__R1__M0__s2029.csv.gz": "1df49dc79cba261f1acaf9b8b62fff2626c877253a51d9edaa67a2df6083079d",
+    "D4__R1__M0__s2030.csv.gz": "6b9a76224b14f7a06f8529a166b06a0845eba1d6cc3837cc4ba026f35f74091a",
+    "D4__R2__M0__s2026.csv.gz": "f7c5f330340ef9773a34a35d393cd564ba9a900aff00be1d9cf9ee89fc2cac45",
+    "D4__R2__M0__s2027.csv.gz": "a36724047514a0832ed59b377a7e63fc0e5d88c963eea8edb88903efa364f074",
+    "D4__R2__M0__s2028.csv.gz": "14b1095ab621ffc2db27ab7a7b67ce9254a0402977f96cbab2f4ff72712f466c",
+    "D4__R2__M0__s2029.csv.gz": "bb34784b4a588d5e41aea7ceb98da6f3d7748526b06ed2716c07658472ba79e9",
+    "D4__R2__M0__s2030.csv.gz": "de68d1ef8e835b52493fbc4e647f79251d025a2cfafe0cc4c3fa22d9453cf266",
+    "D5__R1__M0__s2026.csv.gz": "bbd9fd8bb451865f359065fe74b0cb5c0ff32631ab605deaa78dc2429a5e1641",
+    "D5__R1__M0__s2027.csv.gz": "b6b439908c2830b072d6e5dc2ec3ea52cafe793d6afba75bef8ad7ba40d73b78",
+    "D5__R1__M0__s2028.csv.gz": "5d183e3814e8191a25a5f7ff900939706d0b52aeb6ddeac0624ff3ebac9365d4",
+    "D5__R1__M0__s2029.csv.gz": "f6353f7bf1c952ec99a99cecb2e4033528159407b2db2cf75de23d4ab87457a7",
+    "D5__R1__M0__s2030.csv.gz": "d4da0332a842879095f7f41b44d7c03455652a7432827f256fe3eef0e449671b",
+    "D5__R2__M0__s2026.csv.gz": "b8b6f561c3c9b872b5a8165c80fa3364d568552fa1b4dad41db139be0f6a1222",
+    "D5__R2__M0__s2027.csv.gz": "3ec64d4263da0d63092ad4a36a8f08b6597cf41e22c6e0e02ab00e94d311afd0",
+    "D5__R2__M0__s2028.csv.gz": "42f8b0bb438a83aa844f80454fec162dbdc9809e42cf01c712e9d9063eae4e02",
+    "D5__R2__M0__s2029.csv.gz": "a6dac3924149b003041f2ae4add74a1bfbde4da438ab144e250058300445240c",
+    "D5__R2__M0__s2030.csv.gz": "605cd2db55a8bbed15cad6625fee26288e10418b2eb177479b09acd8e3220cdb",
+    "D5__R1__M1__s2026.csv.gz": "7c06135d0e6bed47ea525c9c6af5cecd5faac6418797ad3de0c1a7f044a3e482",
+    "D5__R1__M1__s2027.csv.gz": "beaf3e981a4d1500d83e47459f0bbad2ce8e5cecbd2d7d5b3819670337b3edd5",
+    "D5__R1__M1__s2028.csv.gz": "9f458e1d44763e07bf755a078105ce2e0da6a58488f7fbe6996b7f5b15f7fe05",
+    "D5__R1__M1__s2029.csv.gz": "93c0234d9a6285281152608648bad81e8ac6156a680ca06c269f684b97817d3d",
+    "D5__R1__M1__s2030.csv.gz": "d45e6cca20eebf42c1ea18fdbd8fda225ba964de0f14325b6baf53295c36c8c2",
+    "D5__R1__M2__s2026.csv.gz": "82717497c7e85323c2274c973386ffd8d6542238e3fe45a0c67994286fc4f071",
+    "D5__R1__M2__s2027.csv.gz": "92dffa450d3024f1b95f8fa507f1793df1756956225cc2ca945689926ebcd7d5",
+    "D5__R1__M2__s2028.csv.gz": "f2e487c2747125867818e9b0883bba25778d99c93eda65b56f80aa36659a4e9b",
+    "D5__R1__M2__s2029.csv.gz": "cd45ca58fd99b003388c200dcf1865f1265f22ca742f0b6b4ef067c00a9312de",
+    "D5__R1__M2__s2030.csv.gz": "2f6ca946df8549b20cc6ff15a60fc003680c1ed21172738562991d80ed7282b3",
+    "D5__R1__M4__s2026.csv.gz": "47af180d6d108c84421d4a658214c19b8bc6af93d00e7a5c670c685bd4c7dff6",
+    "D5__R1__M4__s2027.csv.gz": "9853cd63ba46d134833a8cdee1cef90f06d7b890d527b533e83b7448fdab1097",
+    "D5__R1__M4__s2028.csv.gz": "a1c2be82e6492a16fd7795c16769c9ebfce5c0c1e5425a5026a0f069342ee9aa",
+    "D5__R1__M4__s2029.csv.gz": "d7acfde478e9ca1e3685e6224bcd02197c79398634c2fdc1e73c65a71175789d",
+    "D5__R1__M4__s2030.csv.gz": "0d06401b144059097a6ff57d43cb3b57b950ede7f49c2eaba22be09651674f14",
+    "D5__R1__M5__s2026.csv.gz": "fc7a9bd0c9e3831ed9351a65bfe83e1e9aeec76d25e076bf06b5f087d8386757",
+    "D5__R1__M5__s2027.csv.gz": "11acc72aeacee50b5cf6f7c22f089f77578c3c7f62dca2eba170a7000e9aabdf",
+    "D5__R1__M5__s2028.csv.gz": "ad36507414183c48c73dbb2e4fef15bad2e991cc89ec94a358ded4e18e6748a0",
+    "D5__R1__M5__s2029.csv.gz": "d28281b8443c7a00702859fffe7be85e9db758a526a18d186e45ce9ab282c8a1",
+    "D5__R1__M5__s2030.csv.gz": "1d8ec6b3739f565217187de8096de638387389a0205630a867e7f2d265e7aaba",
+    "D6__zero-shot__M0__s0.csv.gz": "ec63a4291fcc57c49e661e1b1eae773c47c97f1c37df854ba54111910297cf3b"
+  },
+  "claims": {
+    "D2": {
+      "PE0": "rising",
+      "PE1": "increase",
+      "PE2": "increase",
+      "claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs",
+      "format_matched": {
+        "PE0": "rising",
+        "PE1": "increase",
+        "PE2": "increase",
+        "claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs"
+      },
+      "format_matched_agrees": true,
+      "reported_claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs",
+      "rw_primary_generators": [
+        "qwen2.5-7b",
+        "phi-3.5-mini"
+      ],
+      "mitigations_passing_all": []
+    },
+    "D5": {
+      "PE0": "rising",
+      "PE1": "increase",
+      "PE2": "increase",
+      "claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs",
+      "format_matched": {
+        "PE0": "rising",
+        "PE1": "increase",
+        "PE2": "increase",
+        "claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs"
+      },
+      "format_matched_agrees": true,
+      "reported_claim": "equivalence not established and rewriting raises false alarms (90% CI above 0, clustered McNemar); composition also raises them; conditional on quality-filtered AI outputs",
+      "rw_primary_generators": [
+        "qwen2.5-7b",
+        "phi-3.5-mini"
+      ],
+      "mitigations_passing_all": [
+        "M2",
+        "M5"
+      ]
+    }
+  },
+  "params": {
+    "REPO_URL": "https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git",
+    "CODE_COMMIT": "fd237ddc17230cd54d86c2d330d285f51070873c",
+    "SEED": 2026,
+    "EXPECTED_VERSIONS": {
+      "sklearn": "1.6.1"
+    },
+    "INPUT_ROOT": "/kaggle/input",
+    "TEST_GENERATORS": [
+      "qwen2.5-7b",
+      "phi-3.5-mini"
+    ],
+    "EXTENSION_INPUTS": [
+      "records_ext3",
+      "generated_qwen2.5-7b__ext3",
+      "generated_phi-3.5-mini__ext3",
+      "generated_qwen2.5-14b"
+    ],
+    "BOOTSTRAP_B": 10000,
+    "TOST_MARGIN": 0.03,
+    "PRIMARY": {
+      "D2": "D2|R1|M0|s2026",
+      "D5": "D5|R1|M0|ens"
+    },
+    "R2_MODELS": {
+      "D2": "D2|R2|M0|s2026",
+      "D5": "D5|R2|M0|ens"
+    },
+    "MITIGATIONS": {
+      "D2": {
+        "M1": "D2|R1|M1|s2026",
+        "M2": "D2|R1|M2|s2026",
+        "M3": "D2|R2|M0|s2026",
+        "M4": "D2|R1|M4|s2026",
+        "M5": "D2|R1|M5|s2026",
+        "M6": "D2|R1|M0|s2026"
+      },
+      "D5": {
+        "M1": "D5|R1|M1|ens",
+        "M2": "D5|R1|M2|ens",
+        "M3": "D5|R2|M0|ens",
+        "M4": "D5|R1|M4|ens",
+        "M5": "D5|R1|M5|ens",
+        "M6": "D5|R1|M0|ens"
+      }
+    },
+    "M6_PREVALENCE": 0.05,
+    "M6_BUDGET": 0.1,
+    "PE3_MIN_FPR_REDUCTION": 0.1,
+    "PE3_RECALL_MARGIN": -0.02,
+    "PE3_IN_FPR_MARGIN": 0.02,
+    "H4_MODELS": [
+      "D1|R1|M0|s2026",
+      "D2|R1|M0|s2026",
+      "D3|R1|M0|s2026",
+      "D5|R1|M0|ens"
+    ],
+    "LEVEL_SCORE": {
+      "L0": 0,
+      "L1": 1,
+      "L2": 2,
+      "L3": 3,
+      "L4": 4
+    },
+    "DECISIONS_PATH": "results/04_human_validation/score/decisions.json",
+    "CHANGE_EMBEDDER": {
+      "repo": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "MCNEMAR_METHOD": "parent-clustered McNemar (Durkalski et al. 2003); pairs pooled over generators share parents",
+    "TOST_SENSITIVITY_MARGINS": [
+      0.01,
+      0.02
+    ],
+    "TRAIN_CELLS": [
+      "train_r1",
+      "val_r1",
+      "train_r1_rw",
+      "val_r1_rw",
+      "train_r2_extra",
+      "val_r2_extra",
+      "train_r2_sens_nigerian"
+    ],
+    "CONTAINMENT_THRESHOLD": 0.8,
+    "CONTAINMENT_MAX_POSTING": 500,
+    "CONTAINMENT_MIN_SHINGLES": 10,
+    "NAZARIO_DATES_PATH": "docs/nazario2022_dates.json",
+    "FM_MODELS": {
+      "R1": {
+        "D2": "D2|R1|M0fm|s2026",
+        "D5": "D5|R1|M0fm|ens"
+      },
+      "R2": {
+        "D2": "D2|R2|M0fm|s2026",
+        "D5": "D5|R2|M0fm|ens"
+      }
+    },
+    "FM_DESCRIPTIVE_MODELS": {
+      "D1": "D1|R1|M0fm|s2026",
+      "D3": "D3|R1|M0fm|s2026",
+      "D4": "D4|R1|M0fm|ens",
+      "D6": "D6|zero-shot|M0|s0"
+    },
+    "GEN3_GENERATOR": "mistral-7b",
+    "G3_MODELS": {
+      "D2": "D2|R1|M0g3|s2026",
+      "D5": "D5|R1|M0g3|ens"
+    },
+    "X4_LINEAR": {
+      "D1": "D1|R1|M0g3|s2026",
+      "D2": "D2|R1|M0g3|s2026"
+    },
+    "X4_MIN_DOCS": 20,
+    "X4_TOP": 20,
+    "X4_CUES": {
+      "link": "(?i)\\bhttps?\\s*:\\s*/\\s*/|\\bwww\\s*\\.",
+      "credential_or_account": "(?i)\\b(password|passcode|log\\s?in|sign\\s?in|verify|verification|account|username|user\\s?id)\\b",
+      "money_or_payment": "(?i)(\\$\\s?\\d|\\b(payment|pay|invoice|wire|transfer|refund|bank|credit card|billing)\\b)",
+      "urgency_or_deadline": "(?i)\\b(urgent|urgently|immediately|asap|as soon as possible|deadline|today|within \\d+ (hours|days)|expire[sd]?|suspend(ed)?)\\b",
+      "action_request": "(?i)\\bplease\\s+(click|send|confirm|reply|call|review|sign|complete|update|provide|submit)\\b",
+      "attachment": "(?i)\\b(attach(ed|ment|ments)?|enclosed)\\b"
+    }
+  },
+  "environment": {
+    "utc": "2026-12-17T14:05:31.708843+00:00",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "pkg_numpy": "2.1.3",
+    "pkg_pandas": "2.3.3",
+    "pkg_sklearn": "1.6.1",
+    "pkg_torch": "2.11.0+cu130",
+    "pkg_transformers": "5.20.2",
+    "pkg_vllm": null,
+    "pkg_langdetect": "present",
+    "git_commit": "fd237ddc17230cd54d86c2d330d285f51070873c",
+    "kaggle_docker_image": "gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "phishbench": "2.1.0",
+    "cuda_devices": []
+  },
+  "selftest": "Ran 58 tests in 7.049s",
+  "runtime_seconds": 1434.9,
+  "files": {
+    "calibration_reliability.csv": "41718720c004689b5835eee8faa0ca73ce1eff7d639a10654e1c5130e2307695",
+    "claims.json": "84698c80b5115c2bdbf75e0886004edf9376e26ab2f5351a0991edf4db8054b3",
+    "deviation19_sensitivity.csv": "abdf07fb57fc49b34db4493ba2cd5c6dafb8a65d3701e0490f57e1d573ef09b5",
+    "exploratory_change_dose.csv": "27893d6069d026d6274496a49782188aac86283af818fd96536d24940fbd7136",
+    "exploratory_extensions.csv": "fb20e33dc4dbeb65537404b700e2bf407b9f31e50ed87a0724e95651c4a4ee4c",
+    "exploratory_false_alarm_features.csv": "563cb5cac823e1c9124673f8c9a3daaa188d6eecbb5eeed8582b328ea811bc41",
+    "exploratory_model_family.csv": "abd6fbab3149327821eef6b205296c67ef048e39557753a2cdf12410ac423fde",
+    "format_matched.csv": "a6d2527bf2a0348e456a3b7d8c5134208e1be6561e39d053f7105fa2731da666",
+    "h1_in_replication.csv": "3dd7b79916ffbb690980d23a852d293b4428ad9d4bea83214c941780284fcb04",
+    "h2_source_effect.csv": "6f2239f59bf5cd0d9ec860b1ab2e3d4d52118380d021e15a67e3c92838064bad",
+    "h4_interventions.csv": "bb9e0ce95a2ccb5a8afd1a5541415bfdc21711442bbfa4537ba22ee0a7f76311",
+    "h4b_failure_decomposition.csv": "ae86d1ea4b38310cea3ebfb04ee8b8b774d571f793ca0d83545271c670f5709a",
+    "pe0_dose_response.csv": "873660a1cbc377a340bdbe577e6e1560b47d5cb5694c83cd30dae7ed979206d3",
+    "pe1_rewrite_equivalence.csv": "94831ffd19429d6d919268debee6fe05c01cbb1af6191002fede89a1e7b202a3",
+    "pe2_compose_effect.csv": "737bd309faac78df8f7ecc68b749be2f952b2bed9ef9127d9675d68af9ffe679",
+    "pe3_mitigations.csv": "2834a5e9dfe4bdaad206859e818e82085c312d00d3d8d569fecf59c4c3283aa3",
+    "pe_per_generator.csv": "77032fa517b9a0dde04a887d03276123f5e74ed4823fb47beb5e166b30909f1b",
+    "per_row_predictions.csv.gz": "8211013a1fc5a19a8ccaed8324a884368428e7ebced189d014a3709d9335e359",
+    "secondary_cell_metrics.csv": "5ea713da46a971704bbfc10cae4698aee3ddb7cb8aff0769a2e4762fead05946",
+    "thresholds.json": "e70d42d3af2793dfc798bde5d8f81361dac662fedf8cfe3943411a18365f30fe"
+  }
+}
