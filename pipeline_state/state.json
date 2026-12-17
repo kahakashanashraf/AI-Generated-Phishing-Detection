@@ -96,7 +96,7 @@
     "finished": "2026-11-30T07:03:17.540323+00:00"
   },
   "08": {
-    "state": "pending",
+    "state": "running",
     "note": "run 4: figure layout only (D062)",
     "previous": {
       "state": "done",
@@ -117,7 +117,9 @@
       "pushed": "2026-12-17T14:49:58.045535+00:00",
       "commit": "c8f03281d769c1449b42612a14aa18e94bee0d49",
       "finished": "2026-12-17T14:54:02.467747+00:00"
-    }
+    },
+    "pushed": "2026-12-17T15:07:30.625255+00:00",
+    "commit": "f3840cc9193f00a811c3b3a4e4253090fefed667"
   },
   "03-phi-3.5-mini-cont": {
     "state": "done",
