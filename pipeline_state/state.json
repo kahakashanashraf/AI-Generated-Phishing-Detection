@@ -96,14 +96,16 @@
     "finished": "2026-11-30T07:03:17.540323+00:00"
   },
   "08": {
-    "state": "pending",
+    "state": "running",
     "note": "run 2 after restoring Study 1 CRLF bytes (D061)",
     "previous": {
       "state": "failed",
       "pushed": "2026-12-17T14:34:41.956149+00:00",
       "commit": "0c21eab8df4dd7bfb72b103c4403f12780d5f789",
       "finished": "2026-12-17T14:40:52.967465+00:00"
-    }
+    },
+    "pushed": "2026-12-17T14:43:24.115985+00:00",
+    "commit": "4011c45bbe8bdeba2d5db67d85705ddb799a9481"
   },
   "03-phi-3.5-mini-cont": {
     "state": "done",
