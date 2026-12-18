@@ -359,6 +359,26 @@ class TestLlmLora(unittest.TestCase):
         self.assertAlmostEqual(h, 2.0)   # two rounds of one hour
 
     @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "torch not installed")
+    def test_gptoss_blockwise_attention_matches_the_full_formula(self):
+        from types import SimpleNamespace
+        import torch
+        from phishbench.gptoss_experts import blockwise_attention
+        g = torch.Generator().manual_seed(4)
+        B, H, KV, Q, D = 2, 8, 2, 23, 6
+        mod = SimpleNamespace(num_key_value_groups=H // KV, sinks=torch.randn(H, generator=g))
+        q, k, v = torch.randn(B, H, Q, D, generator=g), torch.randn(B, KV, Q, D, generator=g), torch.randn(B, KV, Q, D, generator=g)
+        low = torch.finfo(torch.float32).min
+        mask = torch.triu(torch.full((Q, Q), low), 1)[None, None].repeat(B, 1, 1, 1)
+        mask[1, :, 5:, :5] = low       # padding on the left of the second text
+        K, V = (x[:, :, None].expand(B, KV, H // KV, Q, D).reshape(B, H, Q, D) for x in (k, v))
+        full = torch.cat([q @ K.transpose(2, 3) * 0.4 + mask, mod.sinks.reshape(1, -1, 1, 1).expand(B, H, Q, 1)], -1)
+        want = (torch.softmax(full, -1)[..., :-1] @ V).transpose(1, 2)
+        for block in (1, 3 * B * H * Q, 2 ** 26):      # one position, three positions, all positions at a time
+            got, _ = blockwise_attention(mod, q, k, v, mask, 0.4, block=block, sliding_window=None)
+            self.assertEqual(got.shape, want.shape)
+            self.assertLess(float((got - want).abs().max()), 1e-5)
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "torch not installed")
     def test_gptoss_fast_experts_match_dense_weights(self):
         import torch
         from phishbench import gptoss_experts as G

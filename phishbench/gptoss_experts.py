@@ -1,4 +1,4 @@
-"""Plain PyTorch expert layer for gpt-oss on GPUs without bf16 hardware (T4); used by D10 only (D069).
+"""Plain PyTorch expert layer and blockwise attention for gpt-oss on GPUs without bf16 hardware (T4); used by D10 only (D069).
 
 The released MXFP4 weights stay packed on the GPU. Each expert is unpacked exactly (4-bit value times a power of two) to fp16 when it
 is needed, so the weights are the same as in the reference kernel. The rest of the model runs in fp32. The formulas are those of
@@ -68,9 +68,34 @@ def mlp_forward(self, hidden_states):
         return self.experts(x, idx, w).reshape(shape), w
 
 
+def blockwise_attention(module, query, key, value, attention_mask, scaling, dropout=0.0, block=2 ** 26, **kwargs):
+    """eager_attention_forward of gpt-oss in transformers 5.20.2, computed for a block of query positions at a time (less memory)."""
+    n = module.num_key_value_groups
+    key, value = key.repeat_interleave(n, dim=1), value.repeat_interleave(n, dim=1)
+    b, h, q, _ = query.shape
+    step = max(1, block // (b * h * key.shape[2]))
+    sinks, out = module.sinks.reshape(1, -1, 1, 1), []
+    for i in range(0, q, step):
+        a = torch.matmul(query[:, :, i:i + step], key.transpose(2, 3)) * scaling
+        if attention_mask is not None:
+            a = a + attention_mask[:, :, i:i + step]
+        a = torch.cat([a, sinks.expand(b, -1, a.shape[2], -1)], dim=-1)
+        a = torch.softmax(a - a.max(dim=-1, keepdim=True).values, dim=-1)
+        out.append(torch.matmul(a[..., :-1].to(value.dtype), value))
+    return torch.cat(out, dim=2).transpose(1, 2).contiguous(), None
+
+
 def install(model, path) -> None:
-    """Replace the expert layers of a loaded gpt-oss model by FastExperts with the weights of the same files."""
+    """Replace the expert layers of a loaded gpt-oss model by FastExperts with the weights of the same files.
+
+    Attention uses the same formula in blocks, because the eager version does not fit two long emails in fp32 on a T4.
+    """
     from types import MethodType
+
+    from transformers.models.gpt_oss import modeling_gpt_oss
+
+    assert model.config._attn_implementation == "eager"
+    modeling_gpt_oss.eager_attention_forward = blockwise_attention
 
     from safetensors import safe_open
 
