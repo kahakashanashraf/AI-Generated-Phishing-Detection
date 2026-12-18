@@ -1,0 +1,49 @@
+endpoint,detector,regime,text,weighting,n_pairs,n_parents,parents_with_one_output,delta,ci90_low,ci90_high,ci95_low,ci95_high
+PE1,D2,R1,as written,every output equal (published),1452,932,412,0.0757576,0.0592287,0.0922975,0.0563187,0.095671
+PE1,D2,R1,as written,every generator equal,1452,932,412,0.084201,0.0669761,0.101522,0.0636005,0.105034
+PE1,D2,R1,as written,every parent equal,1452,932,412,0.0724249,0.055794,0.0890558,0.0525751,0.0922747
+PE2,D2,R1,as written,every output equal (published),1988,1000,12,0.520624,0.494456,0.547464,0.488922,0.55287
+PE2,D2,R1,as written,every generator equal,1988,1000,12,0.520629,0.494458,0.547475,0.488922,0.552875
+PE2,D2,R1,as written,every parent equal,1988,1000,12,0.522,0.4955,0.5485,0.4905,0.554
+PE1,D2,R1,format-matched,every output equal (published),1452,932,412,0.0757576,0.0594333,0.0922475,0.0565121,0.0955639
+PE1,D2,R1,format-matched,every generator equal,1452,932,412,0.084201,0.0671802,0.101315,0.0637238,0.104835
+PE1,D2,R1,format-matched,every parent equal,1452,932,412,0.0718884,0.0552575,0.0885193,0.0525751,0.0917382
+PE2,D2,R1,format-matched,every output equal (published),1988,1000,12,0.521127,0.494949,0.547787,0.489672,0.55332
+PE2,D2,R1,format-matched,every generator equal,1988,1000,12,0.521135,0.494924,0.547769,0.489667,0.553309
+PE2,D2,R1,format-matched,every parent equal,1988,1000,12,0.5225,0.496,0.549,0.491,0.5545
+PE1,D2,R2,as written,every output equal (published),1452,932,412,0.0716253,0.0570219,0.0864983,0.0542206,0.0896648
+PE1,D2,R2,as written,every generator equal,1452,932,412,0.0788057,0.0635004,0.0945092,0.0602845,0.0977848
+PE1,D2,R2,as written,every parent equal,1452,932,412,0.0675966,0.0536481,0.0820815,0.0509523,0.0847639
+PE2,D2,R2,as written,every output equal (published),1988,1000,12,0.347586,0.322922,0.372108,0.31809,0.376697
+PE2,D2,R2,as written,every generator equal,1988,1000,12,0.347592,0.322934,0.372106,0.318091,0.376691
+PE2,D2,R2,as written,every parent equal,1988,1000,12,0.3475,0.322975,0.372,0.318488,0.3765
+PE1,D2,R2,format-matched,every output equal (published),1452,932,412,0.0730028,0.0586629,0.0878529,0.0560166,0.0906593
+PE1,D2,R2,format-matched,every generator equal,1452,932,412,0.0802363,0.0649275,0.0960065,0.0620227,0.0989868
+PE1,D2,R2,format-matched,every parent equal,1452,932,412,0.069206,0.0552575,0.083691,0.0525751,0.0863868
+PE2,D2,R2,format-matched,every output equal (published),1988,1000,12,0.349598,0.324786,0.374184,0.320222,0.378773
+PE2,D2,R2,format-matched,every generator equal,1988,1000,12,0.349604,0.324785,0.374187,0.320219,0.378785
+PE2,D2,R2,format-matched,every parent equal,1988,1000,12,0.3495,0.3245,0.374,0.32,0.379
+PE1,D5,R1,as written,every output equal (published),1452,932,412,0.15427,0.130646,0.178197,0.126389,0.182446
+PE1,D5,R1,as written,every generator equal,1452,932,412,0.158297,0.134096,0.182698,0.129741,0.187656
+PE1,D5,R1,as written,every parent equal,1452,932,412,0.148605,0.126073,0.170601,0.121781,0.175429
+PE2,D5,R1,as written,every output equal (published),1988,1000,12,0.442153,0.416709,0.468106,0.411379,0.473367
+PE2,D5,R1,as written,every generator equal,1988,1000,12,0.442253,0.416774,0.468174,0.411449,0.473427
+PE2,D5,R1,as written,every parent equal,1988,1000,12,0.4425,0.417,0.4685,0.412,0.474
+PE1,D5,R1,format-matched,every output equal (published),1452,932,412,0.035124,0.0178082,0.0522399,0.0146334,0.0555937
+PE1,D5,R1,format-matched,every generator equal,1452,932,412,0.0440671,0.0263782,0.0619652,0.0229704,0.0655057
+PE1,D5,R1,format-matched,every parent equal,1452,932,412,0.0252146,0.00751073,0.042382,0.00429185,0.0456009
+PE2,D5,R1,format-matched,every output equal (published),1988,1000,12,0.42505,0.4,0.450656,0.395279,0.455964
+PE2,D5,R1,format-matched,every generator equal,1988,1000,12,0.425271,0.400144,0.450928,0.395476,0.456148
+PE2,D5,R1,format-matched,every parent equal,1988,1000,12,0.4255,0.4005,0.451,0.3955,0.456
+PE1,D5,R2,as written,every output equal (published),1452,932,412,0.242424,0.218295,0.267548,0.213585,0.272542
+PE1,D5,R2,as written,every generator equal,1452,932,412,0.240752,0.216079,0.266515,0.210984,0.271643
+PE1,D5,R2,as written,every parent equal,1452,932,412,0.236588,0.214029,0.26073,0.209764,0.265021
+PE2,D5,R2,as written,every output equal (published),1988,1000,12,0.478873,0.452989,0.504523,0.448396,0.509548
+PE2,D5,R2,as written,every generator equal,1988,1000,12,0.47888,0.452988,0.504527,0.448396,0.509556
+PE2,D5,R2,as written,every parent equal,1988,1000,12,0.4785,0.4525,0.504,0.448,0.509
+PE1,D5,R2,format-matched,every output equal (published),1452,932,412,0.0867769,0.0698297,0.104169,0.0667135,0.106996
+PE1,D5,R2,format-matched,every generator equal,1452,932,412,0.0901284,0.0725256,0.108032,0.0692192,0.111235
+PE1,D5,R2,format-matched,every parent equal,1452,932,412,0.0831545,0.0654506,0.100858,0.0622318,0.104077
+PE2,D5,R2,format-matched,every output equal (published),1988,1000,12,0.528672,0.502771,0.554553,0.497988,0.559578
+PE2,D5,R2,format-matched,every generator equal,1988,1000,12,0.528698,0.502805,0.554583,0.498008,0.559587
+PE2,D5,R2,format-matched,every parent equal,1988,1000,12,0.529,0.503,0.555,0.4985,0.56

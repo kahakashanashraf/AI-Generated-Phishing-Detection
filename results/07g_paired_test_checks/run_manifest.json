@@ -1,0 +1,7 @@
+{
+  "script": "scripts/paired_test_checks.py",
+  "seed": 2026,
+  "bootstrap": 10000,
+  "simulations": 10000,
+  "per_row_sha256": "8211013a1fc5a19a8ccaed8324a884368428e7ebced189d014a3709d9335e359"
+}

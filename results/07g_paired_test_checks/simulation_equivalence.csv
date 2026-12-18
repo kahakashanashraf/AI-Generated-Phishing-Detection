@@ -1,0 +1,7 @@
+structure,false_positive_rate,correlation,true_difference,simulations,bootstrap,wrong_equivalence,coverage_of_90pct_interval
+PE1,0.1,0.6,0.03,2000,1000,0.053,0.8995
+PE1,0.1,0.9,0.03,2000,1000,0.0575,0.8895
+PE1,0.42,0.6,0.03,2000,1000,0.0285,0.9075
+PE1,0.42,0.9,0.03,2000,1000,0.0505,0.9005
+PE1,0.54,0.6,0.03,2000,1000,0.0265,0.897
+PE1,0.54,0.9,0.03,2000,1000,0.0515,0.8995

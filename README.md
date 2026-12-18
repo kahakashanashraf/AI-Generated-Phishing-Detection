@@ -21,6 +21,7 @@
 - **Deviation 28** (a threshold set on local human email; exploratory, existing scores only), made **after the results were seen and before any value of this analysis was computed** (2026-12-18); it enters Zenodo with `v1.0`.
 - **Deviation 29** (one combined detector; exploratory, existing scores only), made **after the results were seen and before any value of this analysis was computed** (2026-12-18); it enters Zenodo with `v1.0`.
 - **Deviation 30** (checks asked for in a pre-submission review; descriptive, existing data only), made **after the results were seen and before any value of these analyses was computed** (2026-12-18); it enters Zenodo with `v1.0`.
+- **Deviation 31** (checks of the clustered paired test and of the pooled estimates, asked for in a second pre-submission review; it also corrects the name of the test; descriptive, existing data only), made **after the results were seen and before any value of these analyses was computed** (2026-12-18); it enters Zenodo with `v1.0`.
 - **All versions:** concept DOI [10.5281/zenodo.24627572](https://doi.org/10.5281/zenodo.24627572).
 
 ## START HERE (v2 plan, 2026-11-26)

@@ -33,7 +33,7 @@ The kit is the test used in our pre-registered study (`docs/PREREGISTRATION_V2.m
 
 ## 3. Reading the result
 
-The claim for each pattern of outcomes is fixed in Table 7 of the paper (pre-registration §7, reworded in deviation 19): equivalence is not "no effect", an undetected composition effect is not proof of absence, and every effect is conditional on quality-filtered AI outputs.
+The claim for each pattern of outcomes is fixed in Table 8 of the paper (pre-registration §7, reworded in deviation 19): equivalence is not "no effect", an undetected composition effect is not proof of absence, and every effect is conditional on quality-filtered AI outputs.
 
 ## 4. Citing
 

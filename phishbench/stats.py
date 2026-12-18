@@ -46,12 +46,16 @@ def mcnemar_exact(n01: int, n10: int) -> float:
 
 
 def mcnemar_clustered(clusters, a, b) -> dict:
-    """Cluster-adjusted McNemar test (Durkalski, Palesch, Lipsitz and Rust 2003, Stat Med 22:2417-2428).
+    """Parent-clustered McNemar test: the statistic of Obuchowski (1998, Stat Med 17:1495-1507) without (K - 1)/K.
 
     Deviation 19: when pairs pooled over generators share a parent, they are not independent, so the exact McNemar
     test is anti-conservative. With b_k (a=0, b=1) and c_k (a=1, b=0) counted per cluster k:
     X2 = (sum b_k - sum c_k)^2 / sum (b_k - c_k)^2 ~ chi2(1). With one pair per cluster it equals the uncorrected
     McNemar statistic.
+
+    Correction (deviation 31): deviation 19 and earlier versions of this comment named the test of Durkalski et al. (2003,
+    Stat Med 22:2417-2428), which divides b_k - c_k by the number of pairs of the cluster first. The computation was
+    never changed. scripts/paired_test_checks.py compares the two and simulates the type I error.
     """
     from scipy.stats import chi2
     clusters = np.asarray(clusters)

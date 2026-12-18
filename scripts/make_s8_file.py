@@ -44,6 +44,10 @@ SHEETS = [
     ("PE1 re-weighted", REPO / "results/07f_review_checks/r4_reweighted_effect.csv", "Rewriting effect re-weighted to all 1,000 parents"),
     ("AI-written corpora", REPO / "results/07f_review_checks/r5_ai_written_corpora.csv", "LLMGen and Greco24 for every detector and mitigation"),
     ("Prevalence", REPO / "results/07f_review_checks/r6_prevalence.csv", "Precision and false alerts at 0.1%, 1% and 5% phishing"),
+    ("Weighting of pairs", REPO / "results/07g_paired_test_checks/estimands.csv", "PE1 and PE2 with every output, every generator or every parent weighted equally (deviation 31)"),
+    ("Clustered tests compared", REPO / "results/07g_paired_test_checks/other_tests.csv", "p values of every pooled comparison with four tests for clustered pairs"),
+    ("Simulation, type I error", REPO / "results/07g_paired_test_checks/simulation_type_I.csv", "Share of false rejections at the 5% level when there is no effect"),
+    ("Simulation, equivalence", REPO / "results/07g_paired_test_checks/simulation_equivalence.csv", "How often equivalence is declared at a true difference of exactly 3 points"),
 ]
 out = REPO / "paper/plos/supporting/S8_File_supplementary_results.xlsx"
 with pd.ExcelWriter(out, engine="openpyxl") as w:

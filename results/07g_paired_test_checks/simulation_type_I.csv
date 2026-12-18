@@ -1,0 +1,73 @@
+structure,n_parents,n_pairs,false_positive_rate,correlation,test,simulations,type_I_error
+PE1,932,1452,0.1,0.3,Eq 6 (used),10000,0.0532
+PE1,932,1452,0.1,0.3,Obuchowski 1998,10000,0.0532
+PE1,932,1452,0.1,0.3,Durkalski 2003,10000,0.054
+PE1,932,1452,0.1,0.3,"pooled McNemar, pairs treated as independent",10000,0.0977
+PE1,932,1452,0.1,0.6,Eq 6 (used),10000,0.0534
+PE1,932,1452,0.1,0.6,Obuchowski 1998,10000,0.0534
+PE1,932,1452,0.1,0.6,Durkalski 2003,10000,0.0517
+PE1,932,1452,0.1,0.6,"pooled McNemar, pairs treated as independent",10000,0.0969
+PE1,932,1452,0.1,0.9,Eq 6 (used),10000,0.0478
+PE1,932,1452,0.1,0.9,Obuchowski 1998,10000,0.0478
+PE1,932,1452,0.1,0.9,Durkalski 2003,10000,0.0507
+PE1,932,1452,0.1,0.9,"pooled McNemar, pairs treated as independent",10000,0.0946
+PE1,932,1452,0.42,0.3,Eq 6 (used),10000,0.0494
+PE1,932,1452,0.42,0.3,Obuchowski 1998,10000,0.0494
+PE1,932,1452,0.42,0.3,Durkalski 2003,10000,0.0487
+PE1,932,1452,0.42,0.3,"pooled McNemar, pairs treated as independent",10000,0.0926
+PE1,932,1452,0.42,0.6,Eq 6 (used),10000,0.047
+PE1,932,1452,0.42,0.6,Obuchowski 1998,10000,0.0465
+PE1,932,1452,0.42,0.6,Durkalski 2003,10000,0.0469
+PE1,932,1452,0.42,0.6,"pooled McNemar, pairs treated as independent",10000,0.0905
+PE1,932,1452,0.42,0.9,Eq 6 (used),10000,0.0498
+PE1,932,1452,0.42,0.9,Obuchowski 1998,10000,0.0498
+PE1,932,1452,0.42,0.9,Durkalski 2003,10000,0.0509
+PE1,932,1452,0.42,0.9,"pooled McNemar, pairs treated as independent",10000,0.0941
+PE1,932,1452,0.54,0.3,Eq 6 (used),10000,0.0499
+PE1,932,1452,0.54,0.3,Obuchowski 1998,10000,0.0497
+PE1,932,1452,0.54,0.3,Durkalski 2003,10000,0.049
+PE1,932,1452,0.54,0.3,"pooled McNemar, pairs treated as independent",10000,0.0941
+PE1,932,1452,0.54,0.6,Eq 6 (used),10000,0.0507
+PE1,932,1452,0.54,0.6,Obuchowski 1998,10000,0.0505
+PE1,932,1452,0.54,0.6,Durkalski 2003,10000,0.0538
+PE1,932,1452,0.54,0.6,"pooled McNemar, pairs treated as independent",10000,0.0956
+PE1,932,1452,0.54,0.9,Eq 6 (used),10000,0.0497
+PE1,932,1452,0.54,0.9,Obuchowski 1998,10000,0.0497
+PE1,932,1452,0.54,0.9,Durkalski 2003,10000,0.053
+PE1,932,1452,0.54,0.9,"pooled McNemar, pairs treated as independent",10000,0.0933
+PE2,1000,1988,0.1,0.3,Eq 6 (used),10000,0.0493
+PE2,1000,1988,0.1,0.3,Obuchowski 1998,10000,0.0491
+PE2,1000,1988,0.1,0.3,Durkalski 2003,10000,0.0491
+PE2,1000,1988,0.1,0.3,"pooled McNemar, pairs treated as independent",10000,0.1091
+PE2,1000,1988,0.1,0.6,Eq 6 (used),10000,0.052
+PE2,1000,1988,0.1,0.6,Obuchowski 1998,10000,0.052
+PE2,1000,1988,0.1,0.6,Durkalski 2003,10000,0.0517
+PE2,1000,1988,0.1,0.6,"pooled McNemar, pairs treated as independent",10000,0.1118
+PE2,1000,1988,0.1,0.9,Eq 6 (used),10000,0.0489
+PE2,1000,1988,0.1,0.9,Obuchowski 1998,10000,0.0488
+PE2,1000,1988,0.1,0.9,Durkalski 2003,10000,0.0487
+PE2,1000,1988,0.1,0.9,"pooled McNemar, pairs treated as independent",10000,0.1106
+PE2,1000,1988,0.42,0.3,Eq 6 (used),10000,0.0545
+PE2,1000,1988,0.42,0.3,Obuchowski 1998,10000,0.0544
+PE2,1000,1988,0.42,0.3,Durkalski 2003,10000,0.054
+PE2,1000,1988,0.42,0.3,"pooled McNemar, pairs treated as independent",10000,0.114
+PE2,1000,1988,0.42,0.6,Eq 6 (used),10000,0.047
+PE2,1000,1988,0.42,0.6,Obuchowski 1998,10000,0.0469
+PE2,1000,1988,0.42,0.6,Durkalski 2003,10000,0.046
+PE2,1000,1988,0.42,0.6,"pooled McNemar, pairs treated as independent",10000,0.1043
+PE2,1000,1988,0.42,0.9,Eq 6 (used),10000,0.052
+PE2,1000,1988,0.42,0.9,Obuchowski 1998,10000,0.052
+PE2,1000,1988,0.42,0.9,Durkalski 2003,10000,0.0516
+PE2,1000,1988,0.42,0.9,"pooled McNemar, pairs treated as independent",10000,0.1093
+PE2,1000,1988,0.54,0.3,Eq 6 (used),10000,0.0475
+PE2,1000,1988,0.54,0.3,Obuchowski 1998,10000,0.0475
+PE2,1000,1988,0.54,0.3,Durkalski 2003,10000,0.0468
+PE2,1000,1988,0.54,0.3,"pooled McNemar, pairs treated as independent",10000,0.1056
+PE2,1000,1988,0.54,0.6,Eq 6 (used),10000,0.0522
+PE2,1000,1988,0.54,0.6,Obuchowski 1998,10000,0.052
+PE2,1000,1988,0.54,0.6,Durkalski 2003,10000,0.0521
+PE2,1000,1988,0.54,0.6,"pooled McNemar, pairs treated as independent",10000,0.1082
+PE2,1000,1988,0.54,0.9,Eq 6 (used),10000,0.0482
+PE2,1000,1988,0.54,0.9,Obuchowski 1998,10000,0.0482
+PE2,1000,1988,0.54,0.9,Durkalski 2003,10000,0.0471
+PE2,1000,1988,0.54,0.9,"pooled McNemar, pairs treated as independent",10000,0.1079
