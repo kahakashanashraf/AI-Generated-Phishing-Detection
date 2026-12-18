@@ -102,7 +102,7 @@ huggingface_hub.constants.HF_HUB_USER_AGENT_ORIGIN = "kaggle"
 REV = JUDGE_REVISION
 """ if GPTOSS else """
 REV = HfApi().model_info(JUDGE_REPO).sha
-""") + """path = snapshot_download(JUDGE_REPO, revision=REV, allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model"])
+""") + """path = snapshot_download(JUDGE_REPO, revision=REV, allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model""" + ('", "*.jinja"])' if GPTOSS else '"])') + """
 tok = AutoTokenizer.from_pretrained(path); tok.padding_side = "left"
 if tok.pad_token is None: tok.pad_token = tok.eos_token
 """ + ("""model = AutoModelForCausalLM.from_pretrained(path, dtype="auto", device_map="auto").eval()   # MXFP4 weights as released

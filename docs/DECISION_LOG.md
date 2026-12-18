@@ -544,3 +544,11 @@ None of these may be scored before N20.
 - **What happened.** Run 1 stopped while the model was being loaded, before any email was scored. The `kernels` package checks on the Hugging Face Hub that the publisher of the MXFP4 code is trusted. With telemetry off, version 0.17.2 sends a malformed User-Agent header, so the request failed and the check could not run.
 - **Fix.** The notebook sets a generic origin ("kaggle") in the header. The publisher check stays on (the Hub lists `kernels-community` as a trusted kernel publisher), and telemetry stays off. No setting of deviation 27 changes.
 - **What had been seen.** The results of D7 and D8 were opened on the same day, before run 2. No score of D9 or D10 exists outside Kaggle or was seen.
+
+## D067 — 2026-12-18 — 06-gptoss run 2 failed before any scoring; rerun with the chat template
+- **What happened.** Run 2 loaded the model, but stopped at the first prompt: the model keeps its chat template in a separate file (`chat_template.jinja`), which the list of files to download left out. No email was scored.
+- **Fix.** The file is added to the list. The prompt format was then checked with the tokenizer alone. No setting of deviation 27 changes.
+
+## D068 — 2026-12-18 — Threshold set on local human email (deviation 28)
+- **Owner decision.** Test the paper's main recommendation with the existing scores: how far does a threshold set on local human email repair the false alarms?
+- **Order.** Deviation 28, the script and the reading rule are committed before the first value is computed. Only a self-test of the threshold rule on random numbers was run.
