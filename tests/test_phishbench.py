@@ -341,6 +341,24 @@ class TestFigures(unittest.TestCase):
         self.assertAlmostEqual(sh["other"], 10.0)
 
 
+class TestLlmLora(unittest.TestCase):
+    """Pure helpers of D9 (deviation 26); the training itself needs a GPU."""
+
+    def test_token_batches_cover_everything_once_within_budget(self):
+        from phishbench.llm_lora import token_batches
+        lengths = [5, 900, 30, 30, 400, 7, 1200]
+        bs = token_batches(lengths, token_budget=1000, max_batch=3)
+        self.assertEqual(sorted(i for b in bs for i in b), list(range(len(lengths))))
+        for b in bs:
+            self.assertLessEqual(len(b), 3)
+            self.assertTrue(len(b) == 1 or len(b) * max(lengths[i] for i in b) <= 1000)
+
+    def test_estimated_hours_counts_rounds_of_seeds(self):
+        from phishbench.llm_lora import estimated_hours
+        h = estimated_hours(0.01, 0.001, 360_000, 0, 0, 1, seeds=3, gpus=2)
+        self.assertAlmostEqual(h, 2.0)   # two rounds of one hour
+
+
 if __name__ == "__main__":
     unittest.main()
 

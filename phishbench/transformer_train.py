@@ -78,8 +78,11 @@ def predict_proba(model, tokenizer, enc: list[list[int]], batch_size: int = 64, 
 def train_classifier(model_dir: str, tokenizer, train_enc, y, w, val_enc, yv, seed: int, max_epochs: int,
                      pairs: list[tuple[int, int]] | None = None, lam: float = 0.0, lr: float = 2e-5,
                      batch_size: int = 16, weight_decay: float = 0.01, warmup: float = 0.06, device: str = "cuda",
-                     log=print):
-    """Train and return (best_model, history). Rows are weighted per sample (balanced class weights times base weights)."""
+                     log=print, model_kwargs: dict | None = None):
+    """Train and return (best_model, history). Rows are weighted per sample (balanced class weights times base weights).
+
+    model_kwargs: extra from_pretrained arguments (deviation 26: float32 weights for D7 and D8). Empty for D4 and D5.
+    """
     import torch
     from sklearn.metrics import average_precision_score
     from transformers import AutoModelForSequenceClassification, get_linear_schedule_with_warmup
@@ -90,7 +93,7 @@ def train_classifier(model_dir: str, tokenizer, train_enc, y, w, val_enc, yv, se
     np.random.seed(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
-    model = AutoModelForSequenceClassification.from_pretrained(model_dir, num_labels=2).to(device)
+    model = AutoModelForSequenceClassification.from_pretrained(model_dir, num_labels=2, **(model_kwargs or {})).to(device)
     sw = balanced_weights(y, w)
     sw = torch.tensor(sw / sw.mean(), dtype=torch.float32)
     yt = torch.tensor(np.asarray(y), dtype=torch.long)

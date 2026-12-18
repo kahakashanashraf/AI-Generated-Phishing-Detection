@@ -1,0 +1,16 @@
+{
+  "script": "scripts/detector_comparison.py",
+  "seed": 2026,
+  "bootstrap": 10000,
+  "published_values_reproduced": 16,
+  "detectors": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6"
+  ],
+  "new_scores": [],
+  "per_row_sha256": "8211013a1fc5a19a8ccaed8324a884368428e7ebced189d014a3709d9335e359"
+}

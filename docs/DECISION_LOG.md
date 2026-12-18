@@ -528,3 +528,9 @@ None of these may be scored before N20.
 - **Mitigations.** The registered per-cell rates show that M5 passes PE3 for D5 only through composed email and raises false alarms on human and rewritten external email. The first draft of the Discussion recommended M5; the text now reports the rates by kind of email and does not recommend it.
 - **Corrections to the draft.** Two intervals of D6 were 90% but labelled 95%; one recall bound (92.4%), two cue effects and the direction of the footer effect for D1 were corrected.
 - **S8 File** is built by `scripts/make_s8_file.py` from committed CSV files.
+
+## D064 — 2026-12-18 — Newer detectors D7–D9 (deviation 26)
+- **Owner decision.** Add recent detectors and an LLM trained for phishing detection, and move the table of all detectors into the paper.
+- **Steps.** `05-modern` (D7 DeBERTa-v3-base, D8 ModernBERT-base) and `05-llm` (D9 Granite-3.1-8B with QLoRA) are new parts of notebook 05. 07 is not run again; `scripts/detector_comparison.py` evaluates the sealed scores and writes `results/07c_detector_comparison/`.
+- **Order.** The settings, the analysis script and the reporting rule are committed before the first training run. Both notebooks try each model on 32 rows first, so a technical failure shows early.
+- **Check.** The script reproduces 16 published values of D2 and D5 (PE1, PE2 and their format-matched versions) exactly.
