@@ -6,6 +6,7 @@ GptOssExperts in transformers 5.20.2.
 """
 
 import json
+from contextlib import nullcontext
 from pathlib import Path
 
 import torch
@@ -62,7 +63,9 @@ def mlp_forward(self, hidden_states):
     x = hidden_states.reshape(-1, shape[-1])
     top, idx = torch.topk(nn.functional.linear(x, self.router.weight, self.router.bias), self.router.top_k, dim=-1)
     w = torch.softmax(top.float(), dim=-1)
-    return self.experts(x, idx, w).reshape(shape), w
+    # the model is split over two GPUs: the kernels of this layer must run with its own GPU as the current device
+    with torch.cuda.device(x.device) if x.is_cuda else nullcontext():
+        return self.experts(x, idx, w).reshape(shape), w
 
 
 def install(model, path) -> None:
