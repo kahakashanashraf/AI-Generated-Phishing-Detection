@@ -32,6 +32,7 @@ SHEETS = [
     ("All detectors, paired", REPO / "results/07c_detector_comparison/paired_effects.csv", "Paired change of each level against L0, as written and format-matched"),
     ("New detectors, seeds", REPO / "results/07c_detector_comparison/seed_spread.csv", "Rates of each single seed"),
     ("Local threshold", REPO / "results/07d_local_threshold/local_threshold.csv", "Threshold set on 50, 100 or 200 local human emails, all detectors (deviation 28)"),
+    ("Combined detector", REPO / "results/07e_combined_detector/combined_detector.csv", "D5 with M2 and D6 with a local threshold, and each part alone (deviation 29)"),
 ]
 out = REPO / "paper/plos/supporting/S8_File_supplementary_results.xlsx"
 with pd.ExcelWriter(out, engine="openpyxl") as w:

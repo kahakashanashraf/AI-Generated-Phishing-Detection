@@ -1,0 +1,112 @@
+{
+  "proposed": "D5 with M2 + D6",
+  "decided_on": "Enron",
+  "success": false,
+  "all": {
+    "Enron | D5": {
+      "highest_fpr": 0.5939,
+      "highest_fpr_level": "L4",
+      "highest_recall_loss": 0.072,
+      "highest_loss_cell": "modern",
+      "target_met": false
+    },
+    "Enron | D5 with M2": {
+      "highest_fpr": 0.1149,
+      "highest_fpr_level": "L4",
+      "highest_recall_loss": 0.1245,
+      "highest_loss_cell": "modern",
+      "target_met": false
+    },
+    "Enron | D6": {
+      "highest_fpr": 0.0719,
+      "highest_fpr_level": "L2",
+      "highest_recall_loss": 0.1308,
+      "highest_loss_cell": "modern",
+      "target_met": false
+    },
+    "Enron | D5 + D6": {
+      "highest_fpr": 0.1388,
+      "highest_fpr_level": "L4",
+      "highest_recall_loss": 0.0152,
+      "highest_loss_cell": "IN human",
+      "target_met": false
+    },
+    "Enron | D5 with M2 + D6": {
+      "highest_fpr": 0.0502,
+      "highest_fpr_level": "L0",
+      "highest_recall_loss": 0.0361,
+      "highest_loss_cell": "modern",
+      "target_met": false
+    },
+    "Clinton | D5": {
+      "highest_fpr": 0.0507,
+      "highest_fpr_level": "L0",
+      "highest_recall_loss": 0.1291,
+      "highest_loss_cell": "modern",
+      "target_met": false
+    },
+    "Clinton | D5 with M2": {
+      "highest_fpr": 0.0502,
+      "highest_fpr_level": "L0",
+      "highest_recall_loss": 0.2151,
+      "highest_loss_cell": "EXT AI-rewritten",
+      "target_met": false
+    },
+    "Clinton | D6": {
+      "highest_fpr": 0.0507,
+      "highest_fpr_level": "L0",
+      "highest_recall_loss": 0.2742,
+      "highest_loss_cell": "modern",
+      "target_met": false
+    },
+    "Clinton | D5 + D6": {
+      "highest_fpr": 0.0512,
+      "highest_fpr_level": "L0",
+      "highest_recall_loss": 0.0456,
+      "highest_loss_cell": "modern",
+      "target_met": false
+    },
+    "Clinton | D5 with M2 + D6": {
+      "highest_fpr": 0.0511,
+      "highest_fpr_level": "L0",
+      "highest_recall_loss": 0.1005,
+      "highest_loss_cell": "modern",
+      "target_met": false
+    },
+    "Apache | D5": {
+      "highest_fpr": 0.5989,
+      "highest_fpr_level": "L4",
+      "highest_recall_loss": 0.0075,
+      "highest_loss_cell": "EXT human",
+      "target_met": false
+    },
+    "Apache | D5 with M2": {
+      "highest_fpr": 0.3572,
+      "highest_fpr_level": "L4",
+      "highest_recall_loss": 0.0014,
+      "highest_loss_cell": "EXT human",
+      "target_met": false
+    },
+    "Apache | D6": {
+      "highest_fpr": 0.0495,
+      "highest_fpr_level": "L0",
+      "highest_recall_loss": 0.0463,
+      "highest_loss_cell": "modern",
+      "target_met": false
+    },
+    "Apache | D5 + D6": {
+      "highest_fpr": 0.3295,
+      "highest_fpr_level": "L4",
+      "highest_recall_loss": 0.0,
+      "highest_loss_cell": "IN human",
+      "target_met": false
+    },
+    "Apache | D5 with M2 + D6": {
+      "highest_fpr": 0.1497,
+      "highest_fpr_level": "L4",
+      "highest_recall_loss": 0.0,
+      "highest_loss_cell": "IN human",
+      "target_met": false
+    }
+  }
+}

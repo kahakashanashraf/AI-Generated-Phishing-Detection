@@ -27,3 +27,4 @@ number,date,timing,summary,zenodo_doi
 26,2026-12-18,"after the results of 07 were known, before any new detector was trained",Three newer detectors and a side-by-side table of all detectors.,
 27,2026-12-18,"after the results of 07 were known, before this model scored any email","A second zero-shot judge (planned, not completed).",
 28,2026-12-18,"after the results of 07 and of D7 and D8 were known, before any value of this analysis was computed",A threshold set on local human email.,
+29,2026-12-18,"after all results, including those of deviation 28 and of D9, were known, before any value of this analysis was computed",One combined detector.,

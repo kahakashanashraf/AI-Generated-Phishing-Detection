@@ -1,0 +1,32 @@
+{
+  "script": "scripts/combined_detector.py",
+  "seed": 2026,
+  "draws": 1000,
+  "sizes": [
+    50,
+    100,
+    200
+  ],
+  "systems": {
+    "D5": [
+      "D5|R1|M0|ens"
+    ],
+    "D5 with M2": [
+      "D5|R1|M2|ens"
+    ],
+    "D6": [
+      "D6|zero-shot|M0|s0"
+    ],
+    "D5 + D6": [
+      "D5|R1|M0|ens",
+      "D6|zero-shot|M0|s0"
+    ],
+    "D5 with M2 + D6": [
+      "D5|R1|M2|ens",
+      "D6|zero-shot|M0|s0"
+    ]
+  },
+  "max_fpr": 0.1,
+  "max_recall_loss": 0.02,
+  "per_row_sha256": "8211013a1fc5a19a8ccaed8324a884368428e7ebced189d014a3709d9335e359"
+}

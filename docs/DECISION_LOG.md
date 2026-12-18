@@ -576,3 +576,8 @@ None of these may be scored before N20.
 - **Run.** 05-llm finished with every gate passed. The hashes of the three score files match the committed seal. `detector_comparison.py` and `local_threshold.py` ran again with D9; every earlier row is unchanged.
 - **Result.** Composition raised the false alarms of D9 by 3.8 points only (10.8 with the format held equal), far less than for the other trained detectors. D9 still flagged 40.4% of the human Enron emails. The three seeds differed widely (20.7% to 46.4% of the composed emails).
 - **Change in the paper.** The sentence that the composition effect does not depend on the choice of trained detector was no longer true and now names the seven classifiers that showed it. D9 is in Table 12, the Results, Discussion, Limitations, Conclusion and Abstract. No confirmatory result or claim changed.
+
+## D072 — 2026-12-18 — One combined detector (deviation 29, owner approved): the success rule is not met
+- **Order.** Rules and script were committed first (d6636fd), then the script was run once. D5 and D6 alone repeat the 126 values of deviation 28.
+- **Result.** On Enron email the combined detector flagged at most 5.0% at every level (composed 4.1%; D5 at its fixed threshold 98.0%). Recall fell by 3.6 points on modern phishing and 2.1 points on AI-rewritten phishing. The limit was 2 points, so the rule is not met.
+- **Consequence.** No second combination is tried. The result is reported in the paper as exploratory, with the missed limit stated in the abstract. The second step that was planned for a success (a test on new email) was not started.
