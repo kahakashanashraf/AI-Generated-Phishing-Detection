@@ -208,5 +208,8 @@
     "state": "running",
     "pushed": "2026-12-18T06:18:27.775734+00:00",
     "commit": "1666f743ad92c66ba8b2e8fcac3e22aec919259c"
+  },
+  "06-gptoss": {
+    "state": "pending"
   }
 }
