@@ -539,3 +539,8 @@ None of these may be scored before N20.
 - **Owner decision.** Run gpt-oss-20b, an open-weight model, on Kaggle as a second zero-shot judge. No paid service is used, and no email leaves the Kaggle session.
 - **Steps.** `06-gptoss` is a new part of notebook 06; the notebook of D6 stays byte-identical. The step waits until one of the two GPU runs of D064 ends. `scripts/detector_comparison.py` reads its sealed scores together with those of D7–D9.
 - **Order.** Deviation 27, the settings and the analysis script are committed before the run.
+
+## D066 — 2026-12-18 — 06-gptoss run 1 failed before any scoring; rerun with a corrected request header
+- **What happened.** Run 1 stopped while the model was being loaded, before any email was scored. The `kernels` package checks on the Hugging Face Hub that the publisher of the MXFP4 code is trusted. With telemetry off, version 0.17.2 sends a malformed User-Agent header, so the request failed and the check could not run.
+- **Fix.** The notebook sets a generic origin ("kaggle") in the header. The publisher check stays on (the Hub lists `kernels-community` as a trusted kernel publisher), and telemetry stays off. No setting of deviation 27 changes.
+- **What had been seen.** The results of D7 and D8 were opened on the same day, before run 2. No score of D9 or D10 exists outside Kaggle or was seen.

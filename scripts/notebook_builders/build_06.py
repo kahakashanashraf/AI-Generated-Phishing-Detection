@@ -95,6 +95,10 @@ log("cells", len(SCORE_CELLS), "rows", sum(len(by_cell[c]) for c in SCORE_CELLS)
 subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--no-deps", *JUDGE_PIP], check=True)
 from importlib.metadata import version
 ENV["pkg_kernels"] = version("kernels")
+# With telemetry off, kernels 0.17.2 ends the User-Agent with an empty part, the request is refused and the publisher check cannot
+# run (D066). A generic origin fills that part; telemetry stays off and the publisher check stays on.
+import huggingface_hub
+huggingface_hub.constants.HF_HUB_USER_AGENT_ORIGIN = "kaggle"
 REV = JUDGE_REVISION
 """ if GPTOSS else """
 REV = HfApi().model_info(JUDGE_REPO).sha
