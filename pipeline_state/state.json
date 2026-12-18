@@ -211,8 +211,9 @@
     "commit": "1666f743ad92c66ba8b2e8fcac3e22aec919259c"
   },
   "06-gptoss": {
-    "state": "running",
+    "state": "failed",
     "pushed": "2026-12-18T11:03:36.414628+00:00",
-    "commit": "33bf14dab151149dd49788222e1198039ca3d162"
+    "commit": "33bf14dab151149dd49788222e1198039ca3d162",
+    "finished": "2026-12-18T11:08:11.315112+00:00"
   }
 }
