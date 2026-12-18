@@ -28,6 +28,7 @@ SHEETS = [
     ("Model family X5", P / "S_T_exploratory_model_family.csv", "Mistral-7B"),
     ("Sensitivity S1-S7", P / "S_T_sensitivity_deviation19.csv", "Sensitivity analyses"),
     ("Calibration", P / "S_T_calibration_reliability.csv", "Reliability bins"),
+    ("Local threshold", REPO / "results/07d_local_threshold/local_threshold.csv", "Threshold set on 50, 100 or 200 local human emails, all detectors (deviation 28)"),
 ]
 out = REPO / "paper/plos/supporting/S8_File_supplementary_results.xlsx"
 with pd.ExcelWriter(out, engine="openpyxl") as w:

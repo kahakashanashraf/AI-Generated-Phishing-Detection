@@ -1,0 +1,22 @@
+{
+  "script": "scripts/local_threshold.py",
+  "seed": 2026,
+  "draws": 1000,
+  "sizes": [
+    50,
+    100,
+    200
+  ],
+  "target_fpr": 0.05,
+  "detectors": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8"
+  ],
+  "per_row_sha256": "8211013a1fc5a19a8ccaed8324a884368428e7ebced189d014a3709d9335e359"
+}

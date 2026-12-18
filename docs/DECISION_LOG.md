@@ -552,3 +552,4 @@ None of these may be scored before N20.
 ## D068 — 2026-12-18 — Threshold set on local human email (deviation 28)
 - **Owner decision.** Test the paper's main recommendation with the existing scores: how far does a threshold set on local human email repair the false alarms?
 - **Order.** Deviation 28, the script and the reading rule are committed before the first value is computed. Only a self-test of the threshold rule on random numbers was run.
+- **Result.** With 200 local human emails, false alarms on human and rewritten Enron email fall to about 5-9% for D2 and D5, but 45% and 59% of composed emails are still flagged, and recall falls by up to 3.5 and 7.2 points. By the rule fixed in advance this is not sufficient for Enron email; for Apache it is sufficient for human and rewritten email only. Reported in the paper as exploratory.
