@@ -1,0 +1,10 @@
+{
+  "part": "llm",
+  "rule": "deviation 7: per-model score files are opened only by 07",
+  "files": {
+    "D9__R1__M0__s2026.csv.gz": "0fd75593df1f96094e51c8d05f44e47b8ae096b17824bf0dd6ecf792337d9e70",
+    "D9__R1__M0__s2027.csv.gz": "fff7d59d3d9322470a10b1289bd72fe97302db976cb3688ae99c6f64403e882b",
+    "D9__R1__M0__s2028.csv.gz": "47a499701e629b416ad5c28fe15ea79dba954d42f3df112b0defd29ff0ceb940"
+  },
+  "combined_sha256": "08110ac6fc780cbddc031d1169bfd67f58583c8623fbae97a18c84c724f80013"
+}
