@@ -571,3 +571,8 @@ None of these may be scored before N20.
 - **Result: the rule is not met, so D10 is dropped.** All values were finite and all 12 labels were the same, but one text differed by 0.219 (limit 0.1). The other 11 differed by at most 0.034. The cause of the one larger difference was not looked for, because the rule allows no further attempt.
 - **For information.** The library code in bf16 differed from the same code in fp32 by up to 1.04, and one label changed. So the number precision alone moves the scores of this model by about as much as the difference seen in D069.
 - **State.** D10 scored no test email. Run 3 scored the 304 validation emails, but no metric was printed and no score was opened. The step `06-gptoss` stays "failed" and is not started again. The code stays in the repository for the record.
+
+## D071 — 2026-12-18 — Results of D9 (deviation 26) opened and added to the paper
+- **Run.** 05-llm finished with every gate passed. The hashes of the three score files match the committed seal. `detector_comparison.py` and `local_threshold.py` ran again with D9; every earlier row is unchanged.
+- **Result.** Composition raised the false alarms of D9 by 3.8 points only (10.8 with the format held equal), far less than for the other trained detectors. D9 still flagged 40.4% of the human Enron emails. The three seeds differed widely (20.7% to 46.4% of the composed emails).
+- **Change in the paper.** The sentence that the composition effect does not depend on the choice of trained detector was no longer true and now names the seven classifiers that showed it. D9 is in Table 12, the Results, Discussion, Limitations, Conclusion and Abstract. No confirmatory result or claim changed.

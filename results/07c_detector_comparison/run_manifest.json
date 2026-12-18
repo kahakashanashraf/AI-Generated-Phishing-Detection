@@ -11,9 +11,11 @@
     "D5",
     "D6",
     "D7",
-    "D8"
+    "D8",
+    "D9"
   ],
   "new_scores": [
+    "scores",
     "scores"
   ],
   "per_row_sha256": "8211013a1fc5a19a8ccaed8324a884368428e7ebced189d014a3709d9335e359"
