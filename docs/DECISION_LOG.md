@@ -553,3 +553,9 @@ None of these may be scored before N20.
 - **Owner decision.** Test the paper's main recommendation with the existing scores: how far does a threshold set on local human email repair the false alarms?
 - **Order.** Deviation 28, the script and the reading rule are committed before the first value is computed. Only a self-test of the threshold rule on random numbers was run.
 - **Result.** With 200 local human emails, false alarms on human and rewritten Enron email fall to about 5-9% for D2 and D5, but 45% and 59% of composed emails are still flagged, and recall falls by up to 3.5 and 7.2 points. By the rule fixed in advance this is not sufficient for Enron email; for Apache it is sufficient for human and rewritten email only. Reported in the paper as exploratory.
+
+## D069 — 2026-12-18 — 06-gptoss run 3 stopped by its time limit; a faster computation of the same model
+- **What happened.** Run 3 scored only the validation emails (3,135 s for 304 emails). The estimate for the test cells was 35.4 hours, above the 9-hour limit, so the notebook stopped before any test email was scored. It printed no validation metric.
+- **Cause.** The reference kernel computes in bf16, which the T4 GPU can only emulate. The same kernel does not compile in fp16 on a T4 (checked with invented texts).
+- **Change.** `phishbench/gptoss_experts.py` computes the expert layers in plain PyTorch. The released MXFP4 weights are unpacked exactly (a test shows equality with the official conversion), multiplied in fp16, and the rest of the model runs in fp32. The model, its weights, the prompt, the email window, the score, the cells and the thresholds of deviation 27 stay the same.
+- **Acceptance rule, fixed before the comparison.** On 12 invented texts (no study email), the new computation must give finite values, the same label for every text, and a logit difference within 0.5 of the reference computation for every text. Otherwise it is not used.

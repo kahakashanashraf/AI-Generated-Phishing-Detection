@@ -358,6 +358,36 @@ class TestLlmLora(unittest.TestCase):
         h = estimated_hours(0.01, 0.001, 360_000, 0, 0, 1, seeds=3, gpus=2)
         self.assertAlmostEqual(h, 2.0)   # two rounds of one hour
 
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "torch not installed")
+    def test_gptoss_fast_experts_match_dense_weights(self):
+        import torch
+        from phishbench import gptoss_experts as G
+        g = torch.Generator().manual_seed(3)
+        E, H, M = 4, 64, 64            # experts, hidden size, intermediate size
+        rnd = lambda *s: torch.randint(0, 256, s, dtype=torch.uint8, generator=g)
+        t = {"gate_up_proj_blocks": rnd(E, 2 * M, H // 32, 16), "gate_up_proj_scales": torch.randint(119, 124, (E, 2 * M, H // 32), dtype=torch.uint8, generator=g),
+             "down_proj_blocks": rnd(E, H, M // 32, 16), "down_proj_scales": torch.randint(119, 124, (E, H, M // 32), dtype=torch.uint8, generator=g),
+             "gate_up_proj_bias": torch.randn(E, 2 * M, generator=g), "down_proj_bias": torch.randn(E, H, generator=g)}
+
+        def dense(b, s):               # written out value by value, independent of the byte table
+            nib = torch.stack([b & 15, b >> 4], -1).flatten(-2).long()
+            return (torch.tensor(G.FP4)[nib] * (2.0 ** (s.float() - 127))[..., None]).flatten(-2)
+        gu_w, d_w = dense(t["gate_up_proj_blocks"], t["gate_up_proj_scales"]), dense(t["down_proj_blocks"], t["down_proj_scales"])
+        for e in range(E):
+            self.assertTrue(torch.equal(G.unpack(t["gate_up_proj_blocks"][e], t["gate_up_proj_scales"][e], G.byte_table()).float(), gu_w[e]))
+        x = torch.randn(50, H, generator=g)
+        w, idx = torch.topk(torch.randn(50, E, generator=g), 2, dim=-1)
+        w = torch.softmax(w, -1)
+        want = torch.zeros_like(x)
+        for n in range(50):
+            for j in range(2):
+                e = int(idx[n, j])
+                gu = gu_w[e] @ x[n] + t["gate_up_proj_bias"][e]
+                gate, up = gu[::2].clamp(max=7.0), gu[1::2].clamp(-7.0, 7.0)
+                want[n] += w[n, j] * (d_w[e] @ ((up + 1) * gate * torch.sigmoid(1.702 * gate)) + t["down_proj_bias"][e])
+        got = G.FastExperts(t, 1.702, 7.0, "cpu")(x, idx, w)
+        self.assertLess(float((got - want).abs().max()), 0.01 * float(want.abs().max()))
+
 
 if __name__ == "__main__":
     unittest.main()

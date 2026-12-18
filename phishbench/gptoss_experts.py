@@ -1,0 +1,86 @@
+"""Plain PyTorch expert layer for gpt-oss on GPUs without bf16 hardware (T4); used by D10 only (D069).
+
+The released MXFP4 weights stay packed on the GPU. Each expert is unpacked exactly (4-bit value times a power of two) to fp16 when it
+is needed, so the weights are the same as in the reference kernel. The rest of the model runs in fp32. The formulas are those of
+GptOssExperts in transformers 5.20.2.
+"""
+
+import json
+from pathlib import Path
+
+import torch
+from torch import nn
+
+FP4 = (0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, -0.0, -0.5, -1.0, -1.5, -2.0, -3.0, -4.0, -6.0)
+
+
+def byte_table(device=None) -> torch.Tensor:
+    """Two fp16 values (low nibble first) for every byte, stored as one int32."""
+    v = torch.tensor(FP4, dtype=torch.float16)
+    b = torch.arange(256)
+    return torch.stack([v[b & 15], v[b >> 4]], dim=1).contiguous().view(torch.int32).reshape(256).to(device)
+
+
+def unpack(blocks: torch.Tensor, scales: torch.Tensor, table: torch.Tensor) -> torch.Tensor:
+    """blocks [rows, groups, 16] uint8 and scales [rows, groups] uint8 -> [rows, groups * 32] fp16."""
+    w = table.index_select(0, blocks.reshape(-1).int()).view(torch.float16).reshape(*scales.shape, 32)
+    s = torch.ldexp(torch.ones(scales.shape, device=scales.device), scales.int() - 127).to(torch.float16)
+    return (w * s[..., None]).reshape(scales.shape[0], -1)
+
+
+class FastExperts(nn.Module):
+    """Mixture of experts of one layer: same routing, SwiGLU and weights as the reference."""
+
+    def __init__(self, tensors: dict, alpha: float, limit: float, device):
+        super().__init__()
+        for k, t in tensors.items():      # gate_up_proj_* and down_proj_*: blocks, scales, bias
+            self.register_buffer(k, t.to(device) if t.dtype == torch.uint8 else t.to(device, torch.float32), persistent=False)
+        self.register_buffer("table", byte_table(device), persistent=False)
+        self.alpha, self.limit = alpha, limit
+
+    def forward(self, x: torch.Tensor, indices: torch.Tensor, weights: torch.Tensor) -> torch.Tensor:
+        out, h = torch.zeros_like(x), x.to(torch.float16)
+        order = torch.argsort(indices.reshape(-1), stable=True)
+        counts = torch.bincount(indices.reshape(-1), minlength=self.gate_up_proj_blocks.shape[0]).tolist()
+        k, start = indices.shape[1], 0
+        for e, c in enumerate(counts):
+            if not c:
+                continue
+            sel = order[start:start + c]
+            start += c
+            tok = sel // k
+            gu = (h[tok] @ unpack(self.gate_up_proj_blocks[e], self.gate_up_proj_scales[e], self.table).T).float() + self.gate_up_proj_bias[e]
+            gate, up = gu[:, ::2].clamp(max=self.limit), gu[:, 1::2].clamp(-self.limit, self.limit)
+            g = (up + 1) * gate * torch.sigmoid(gate * self.alpha)
+            y = (g.to(torch.float16) @ unpack(self.down_proj_blocks[e], self.down_proj_scales[e], self.table).T).float() + self.down_proj_bias[e]
+            out.index_add_(0, tok, (y * weights.reshape(-1)[sel, None]).to(out.dtype))
+        return out
+
+
+def mlp_forward(self, hidden_states):
+    shape = hidden_states.shape
+    x = hidden_states.reshape(-1, shape[-1])
+    top, idx = torch.topk(nn.functional.linear(x, self.router.weight, self.router.bias), self.router.top_k, dim=-1)
+    w = torch.softmax(top.float(), dim=-1)
+    return self.experts(x, idx, w).reshape(shape), w
+
+
+def install(model, path) -> None:
+    """Replace the expert layers of a loaded gpt-oss model by FastExperts with the weights of the same files."""
+    from types import MethodType
+
+    from safetensors import safe_open
+
+    wmap = json.loads((Path(path) / "model.safetensors.index.json").read_text(encoding="utf-8"))["weight_map"]
+    for i, layer in enumerate(model.model.layers):
+        mlp, pre = layer.mlp, f"model.layers.{i}.mlp.experts."
+        device = mlp.router.weight.device
+        limit, alpha = mlp.experts.limit, mlp.experts.alpha
+        mlp.experts = None                # frees the packed copy of the reference kernel first
+        t = {}
+        for name in (n for n in wmap if n.startswith(pre)):
+            with safe_open(Path(path) / wmap[name], framework="pt") as f:
+                t[name[len(pre):]] = f.get_tensor(name)
+        assert sorted(t) == ["down_proj_bias", "down_proj_blocks", "down_proj_scales", "gate_up_proj_bias", "gate_up_proj_blocks", "gate_up_proj_scales"]
+        mlp.experts = FastExperts(t, alpha, limit, device)
+        mlp.forward = MethodType(mlp_forward, mlp)
