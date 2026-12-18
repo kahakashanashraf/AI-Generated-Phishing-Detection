@@ -1,0 +1,9 @@
+detector,generator,rewrite,n_parents,fpr_of_original,median_words_of_original,share_with_protected_token
+D2,qwen2.5-7b,kept,866,0.448037,135.500000,0.336028
+D2,qwen2.5-7b,excluded,134,0.238806,233.000000,0.440299
+D2,phi-3.5-mini,kept,586,0.404437,157.000000,0.368601
+D2,phi-3.5-mini,excluded,414,0.442029,128.500000,0.323671
+D5,qwen2.5-7b,kept,866,0.546189,135.500000,0.336028
+D5,qwen2.5-7b,excluded,134,0.485075,233.000000,0.440299
+D5,phi-3.5-mini,kept,586,0.520478,157.000000,0.368601
+D5,phi-3.5-mini,excluded,414,0.562802,128.500000,0.323671

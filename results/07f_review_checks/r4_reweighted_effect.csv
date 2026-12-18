@@ -1,0 +1,3 @@
+detector,strata,strata_all_parents,delta_kept_pairs_equal_generators,delta_reweighted_to_all_parents,ci90_low,ci90_high
+D2,12,12,0.084201,0.083763,0.069186,0.099545
+D5,12,12,0.158297,0.154715,0.135685,0.174919

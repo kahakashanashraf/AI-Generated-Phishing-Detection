@@ -33,6 +33,17 @@ SHEETS = [
     ("New detectors, seeds", REPO / "results/07c_detector_comparison/seed_spread.csv", "Rates of each single seed"),
     ("Local threshold", REPO / "results/07d_local_threshold/local_threshold.csv", "Threshold set on 50, 100 or 200 local human emails, all detectors (deviation 28)"),
     ("Combined detector", REPO / "results/07e_combined_detector/combined_detector.csv", "D5 with M2 and D6 with a local threshold, and each part alone (deviation 29)"),
+    ("Threshold stability", REPO / "results/07f_review_checks/r1_threshold_stability.csv", "D2 and D5 at other target rates and with resampled validation emails (deviation 30)"),
+    ("Score shift", REPO / "results/07f_review_checks/r1_score_shift.csv", "Share of AI versions that score higher than their original"),
+    ("Rated composed emails", REPO / "results/07f_review_checks/r2_rated_composed_emails.csv", "Counts of each rater, and false alarms by rating"),
+    ("Composed, worst case", REPO / "results/07f_review_checks/r2_worst_case.csv", "Lowest possible effect if every implausible composed email was flagged"),
+    ("Composed, text features", REPO / "results/07f_review_checks/r3_composed_characteristics.csv", "Length, form and cue words by level and generator, and of the two AI-written corpora (one-line texts, so greetings and sign-offs are not found there)"),
+    ("Composed, by length", REPO / "results/07f_review_checks/r3_effect_by_length.csv", "Composition effect by relative length and by unfilled slots"),
+    ("Kept and excluded", REPO / "results/07f_review_checks/r4_kept_and_excluded.csv", "Originals whose rewrite was kept or excluded"),
+    ("Exclusion reasons", REPO / "results/07f_review_checks/r4_exclusion_reasons.csv", "First failed filter, external legitimate email"),
+    ("PE1 re-weighted", REPO / "results/07f_review_checks/r4_reweighted_effect.csv", "Rewriting effect re-weighted to all 1,000 parents"),
+    ("AI-written corpora", REPO / "results/07f_review_checks/r5_ai_written_corpora.csv", "LLMGen and Greco24 for every detector and mitigation"),
+    ("Prevalence", REPO / "results/07f_review_checks/r6_prevalence.csv", "Precision and false alerts at 0.1%, 1% and 5% phishing"),
 ]
 out = REPO / "paper/plos/supporting/S8_File_supplementary_results.xlsx"
 with pd.ExcelWriter(out, engine="openpyxl") as w:

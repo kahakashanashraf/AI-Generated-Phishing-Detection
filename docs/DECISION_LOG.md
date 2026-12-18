@@ -581,3 +581,13 @@ None of these may be scored before N20.
 - **Order.** Rules and script were committed first (d6636fd), then the script was run once. D5 and D6 alone repeat the 126 values of deviation 28.
 - **Result.** On Enron email the combined detector flagged at most 5.0% at every level (composed 4.1%; D5 at its fixed threshold 98.0%). Recall fell by 3.6 points on modern phishing and 2.1 points on AI-rewritten phishing. The limit was 2 points, so the rule is not met.
 - **Consequence.** No second combination is tried. The result is reported in the paper as exploratory, with the missed limit stated in the abstract. The second step that was planned for a success (a test on new email) was not started.
+
+## D073 — 2026-12-18 — Pre-submission review answered (deviation 30): checks run and paper revised
+- **Order.** Rules and script were committed first (3dbeaf4). The first run stopped with an index error, because the same sample IDs also occur in the in-source cells. The cell filter was corrected and the script ran through. The published values (D5 at L0, number of PE1 pairs) were reproduced.
+- **One addition after the results.** The description of text features (R3) was extended to the legitimate emails of LLMGen and Greco24, to describe what these corpora contain. All other output files were unchanged.
+- **Threshold.** τ5 under R1 rests on 143 emails. Over resampled validation sets, the false-positive rate on human Enron email ranges from 15% to 72% (D2) and 21% to 65% (D5). The effects of rewriting and composition keep their direction at every target rate from 1% to 20%.
+- **Composed email.** The effect remains for emails judged plausible, for emails of similar length and for emails without unfilled slots. The paper now calls it the effect of replacing an email by one composed from the same subject, not the effect of AI authorship.
+- **Excluded rewrites.** Exclusion was not random. Re-weighting to all 1,000 parents changes PE1 by at most 0.3 points.
+- **Corrections.** (1) Greco24 was scored but not reported in the main text; it is now (98% to 100% of its legitimate emails are flagged by D2 and D5). (2) The sentence that named the similarity filter as a likely reason for the order of L2 and L3 was wrong and is replaced: the filter removed no more rewritten than polished emails.
+- **Paper.** Source shift is now reported before the AI effects. The mitigations are described as conditional, with false alarms on human external email beside the criteria. H0 is renamed HD. Six references now point to the published version instead of the preprint.
+- **Not solvable with existing data.** Present-day company email and raters from outside the study. Both are stated as limitations.

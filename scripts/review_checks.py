@@ -98,7 +98,7 @@ def r2(d):
                      "not_plausible_both": int(((a != "yes") & (b != "yes")).sum()), "raters_disagree": int((a != b).sum()), "not_plausible_final": int((f != "yes").sum()),
                      "disagreements_resolved_as_plausible": int(((a != b) & (f == "yes")).sum())})
         for det in ("D2", "D5"):
-            g = d[d["model_id"] == D[(det, "R1")]].set_index("sample_id")
+            g = d[(d["model_id"] == D[(det, "R1")]) & d["cell"].str.match(r"^(EXT|IN)-legit-")].set_index("sample_id")      # some IDs also occur in the INFULL cells
             dec, par = t["sample_id"].map(g["dec5"]), t["parent_id"].map(g[g["cell"].isin(["EXT-legit-L0", "IN-legit-L0"])]["dec5"])
             assert dec.notna().all() and par.notna().all()
             for name, m in (("plausible (final)", f == "yes"), ("not plausible (final)", f != "yes"), ("plausible for both raters", (a == "yes") & (b == "yes"))):
@@ -220,7 +220,7 @@ def main():
     recs = []
     for k, f in PRIVATE.items():
         with gzip.open(a.private / f, "rt", encoding="utf-8") as fh:
-            recs += [r for r in map(json.loads, fh) if r["cell"] == "EXT-legit-L0" or (k != "parents" and r["cell"].startswith("EXT-legit-L"))]
+            recs += [r for r in map(json.loads, fh) if r["cell"] in ("EXT-legit-L0", "LLMGen-legit", "Greco24-legit") or (k != "parents" and r["cell"].startswith("EXT-legit-L"))]
     T = pd.DataFrame(recs)[["sample_id", "parent_id", "cell", "subject", "body"]].fillna({"subject": "", "body": ""})
     OUT.mkdir(parents=True, exist_ok=True)
     out = {}

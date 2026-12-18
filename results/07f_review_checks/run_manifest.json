@@ -1,0 +1,12 @@
+{
+  "script": "scripts/review_checks.py",
+  "seed": 2026,
+  "bootstrap_threshold": 2000,
+  "bootstrap": 10000,
+  "per_row_sha256": "8211013a1fc5a19a8ccaed8324a884368428e7ebced189d014a3709d9335e359",
+  "private_sha256": {
+    "parents": "bbf544db7cc0145a31c4ab558ad8cb275e30165de9e440a67212c8c495c69616",
+    "qwen2.5-7b": "0099535fb38d0d2f0f443bdf6b9c05ce0ad8b014de4984a9b083afd12bd7b934",
+    "phi-3.5-mini": "b8379741432667353d018a07e4f2bedf61f9c8002a02382f759e5efae426dd92"
+  }
+}

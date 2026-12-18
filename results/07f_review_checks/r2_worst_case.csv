@@ -1,0 +1,9 @@
+generator,detector,removed,share_not_plausible,fpr_L4,lowest_possible_fpr_L4,fpr_L0,lowest_possible_delta
+qwen2.5-7b,D2,observed share,0.040000,0.939940,0.937437,0.420420,0.517017
+qwen2.5-7b,D2,upper 95% limit of the share,0.134601,0.939940,0.930598,0.420420,0.510178
+qwen2.5-7b,D5,observed share,0.040000,0.960961,0.959334,0.538539,0.420796
+qwen2.5-7b,D5,upper 95% limit of the share,0.134601,0.960961,0.954889,0.538539,0.416350
+phi-3.5-mini,D2,observed share,0.220000,0.943377,0.927407,0.421638,0.505769
+phi-3.5-mini,D2,upper 95% limit of the share,0.352415,0.943377,0.912563,0.421638,0.490925
+phi-3.5-mini,D5,observed share,0.220000,1.000000,1.000000,0.537917,0.462083
+phi-3.5-mini,D5,upper 95% limit of the share,0.352415,1.000000,1.000000,0.537917,0.462083
