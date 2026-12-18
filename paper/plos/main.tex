@@ -266,7 +266,7 @@ The study (Study 2) is a pre-registered paired experiment. Hypotheses, endpoints
 \subsection*{Notation and estimands}
 Let $i$ index a parent email, $\ell$ the level of assistance (0 for the human original, 1 to 4 for L1 to L4) and $g$ the generator. A detector with score $s(x) \in [0,1]$ flags an email $x$ when the score reaches its threshold, so the decision on the version of parent $i$ at level $\ell$ by generator $g$ is
 \begin{equation}
-y_{i\ell g} = \mathbf{1}\{ s(x_{i\ell g}) \geq \tau_{\alpha} \}, \qquad y_{i0} = \mathbf{1}\{ s(x_{i0}) \geq \tau_{\alpha} \}.
+y_{i\ell g} = \boldsymbol{1}\{ s(x_{i\ell g}) \geq \tau_{\alpha} \}, \qquad y_{i0} = \boldsymbol{1}\{ s(x_{i0}) \geq \tau_{\alpha} \}.
 \label{eq1}
 \end{equation}
 All parents in the primary analyses are legitimate, so every flag is a false alarm. For level $\ell$, let $\mathcal{P}_{\ell}$ be the set of kept outputs, each paired with its own parent. The effect of AI assistance is the paired change in false-positive rate,
@@ -362,7 +362,7 @@ The TF-IDF detectors use class-balanced sample weights, and the transformers (Di
 
 The decision threshold for a target rate $\alpha$ is the smallest threshold whose false-positive rate on the $n_0$ legitimate emails of the regime's own validation set does not exceed $\alpha$,
 \begin{equation}
-\tau_{\alpha} = \min \Big\{ t : \frac{1}{n_0} \sum_{j=1}^{n_0} \mathbf{1}\{ s(x_j) \geq t \} \leq \alpha \Big\}.
+\tau_{\alpha} = \min \Big\{ t : \frac{1}{n_0} \sum_{j=1}^{n_0} \boldsymbol{1}\{ s(x_j) \geq t \} \leq \alpha \Big\}.
 \label{eq3}
 \end{equation}
 The primary operating point is the threshold of Eq~(\ref{eq3}) at $\alpha = 5\%$, written $\tau_5$; $\tau_1$ ($\alpha = 1\%$) is secondary. Thresholds were never tuned on development or test cells. Table C in \nameref{S4_File} lists the training set of every regime and mitigation.
@@ -587,15 +587,15 @@ L4, composed & 94.2 & 98.0 \\ \hline
 PE0, odds ratio per level (GEE) & 1.70 ($p<0.001$) & 1.77 ($p<0.001$) \\ \hline
 PE1, L3 $-$ L0 (90\% CI) & $+$7.6 (5.9 to 9.2) & $+$15.4 (13.1 to 17.8) \\ \hline
 \quad complete case & $+$6.9 (5.3 to 8.6) & $+$15.0 (12.5 to 17.5) \\ \hline
-\quad format-matched$^{a}$ & $+$7.6 (6.0 to 9.2) & $+$3.5 (1.8 to 5.2) \\ \hline
+\quad format-matched\textsuperscript{a} & $+$7.6 (6.0 to 9.2) & $+$3.5 (1.8 to 5.2) \\ \hline
 \quad multi-source training (R2) & $+$7.2 (5.7 to 8.7) & $+$24.2 (21.8 to 26.7) \\ \hline
 PE2, L4 $-$ L0 (95\% CI) & $+$52.1 (48.9 to 55.3) & $+$44.2 (41.0 to 47.4) \\ \hline
 \quad complete case & $+$50.8 (47.2 to 54.5) & $+$42.0 (38.5 to 45.6) \\ \hline
-\quad format-matched$^{a}$ & $+$52.1 (49.4 to 54.8)$^{b}$ & $+$42.5 (39.9 to 45.1)$^{b}$ \\ \hline
+\quad format-matched\textsuperscript{a} & $+$52.1 (49.4 to 54.8)\textsuperscript{b} & $+$42.5 (39.9 to 45.1)\textsuperscript{b} \\ \hline
 \quad multi-source training (R2) & $+$34.8 (31.8 to 37.7) & $+$47.9 (44.8 to 51.0) \\ \hline
 Row of Table~\ref{table12} & Rewriting raises false alarms; composition also & Rewriting raises false alarms; composition also \\ \hline
 \end{tabular}
-\begin{flushleft} PE1 pairs: 1,452 from 932 parents; PE2 pairs: 1,988 from 1,000 parents; complete case: 1,216 pairs from 871 parents. PE1 equivalence was not shown at $\pm$3, $\pm$2 or $\pm$1 points in any row. $^{a}$Detectors trained again and scored on format-matched text (deviation 22). $^{b}$90\% CI.
+\begin{flushleft} PE1 pairs: 1,452 from 932 parents; PE2 pairs: 1,988 from 1,000 parents; complete case: 1,216 pairs from 871 parents. PE1 equivalence was not shown at $\pm$3, $\pm$2 or $\pm$1 points in any row. \textsuperscript{a}Detectors trained again and scored on format-matched text (deviation 22). \textsuperscript{b}90\% CI.
 \end{flushleft}
 \label{table14}
 \end{table}
@@ -614,7 +614,7 @@ The pooled criterion hides large differences between kinds of email (Table~\ref{
 \caption{\textbf{Mitigations judged by the three pre-registered criteria.} Change against the unmodified detector (M0) at $\tau_5$, in percentage points. A mitigation passes only if (a), (b) and (c) all hold.}
 \begin{tabular}{|l|l|p{1.3in}|p{0.75in}|p{0.75in}|p{0.75in}|l|}
 \hline
-\textbf{Det.} & \textbf{Mit.} & \textbf{(a) AI-written legitimate FPR (95\% CI)} & \textbf{(b) Recall, pooled$^{a}$} & \textbf{(b) Recall, modern$^{a}$} & \textbf{(c) In-source FPR$^{b}$} & \textbf{Passes} \\ \thickhline
+\textbf{Det.} & \textbf{Mit.} & \textbf{(a) AI-written legitimate FPR (95\% CI)} & \textbf{(b) Recall, pooled\textsuperscript{a}} & \textbf{(b) Recall, modern\textsuperscript{a}} & \textbf{(c) In-source FPR\textsuperscript{b}} & \textbf{Passes} \\ \thickhline
 D2 & M1 & $-$26.0 ($-$27.3, $-$24.6) & $-$0.1 & $-$0.7 & 2.2 & No (c) \\ \hline
 D2 & M2 & $-$29.9 ($-$31.4, $-$28.5) & 0.0 & $-$0.8 & 2.2 & No (c) \\ \hline
 D2 & M3 & $+$10.3 (9.4, 11.2) & 0.0 & 0.3 & 3.6 & No (a, c) \\ \hline
@@ -628,7 +628,7 @@ D5 & M4 & $-$13.2 ($-$14.3, $-$12.1) & $-$0.3 & $-$1.8 & 4.3 & No (c) \\ \hline
 D5 & M5 & $-$26.2 ($-$27.5, $-$24.9) & $-$0.8 & 0.2 & $-$0.7 & \textbf{Yes} \\ \hline
 D5 & M6 & $-$81.2 ($-$82.5, $-$80.0) & $-$51.0 & $-$28.6 & $-$2.2 & No (b) \\ \hline
 \end{tabular}
-\begin{flushleft} Baseline false-alarm rate on AI-written legitimate email: 80.1\% (D2) and 89.1\% (D5). Every change in (a) has a Holm-adjusted $p<0.001$. $^{a}$Lower one-sided 95\% bound of the change in recall; the criterion is a bound above $-$2. $^{b}$Upper one-sided 95\% bound of the change; the criterion is a bound of at most 2. Det., detector; Mit., mitigation.
+\begin{flushleft} Baseline false-alarm rate on AI-written legitimate email: 80.1\% (D2) and 89.1\% (D5). Every change in (a) has a Holm-adjusted $p<0.001$. \textsuperscript{a}Lower one-sided 95\% bound of the change in recall; the criterion is a bound above $-$2. \textsuperscript{b}Upper one-sided 95\% bound of the change; the criterion is a bound of at most 2. Det., detector; Mit., mitigation.
 \end{flushleft}
 \label{table15}
 \end{table}
@@ -642,13 +642,13 @@ D5 & M6 & $-$81.2 ($-$82.5, $-$80.0) & $-$51.0 & $-$28.6 & $-$2.2 & No (b) \\ \h
 \textbf{Legitimate email} & \textbf{M0} & \textbf{M1} & \textbf{M2} & \textbf{M5} & \textbf{M0} & \textbf{M1} & \textbf{M2} & \textbf{M5} \\ \thickhline
 In-source, human & 10.1 & 10.8 & 10.8 & 10.8 & 11.5 & 8.6 & 7.2 & 9.4 \\ \hline
 Enron, human (L0) & 42.0 & 22.1 & 26.3 & 51.6 & 53.8 & 39.2 & 37.1 & 62.8 \\ \hline
-Enron, rewritten (L3)$^{a}$ & 50.6 & 24.7 & 28.2 & 58.9 & 69.0 & 22.0 & 29.3 & 86.0 \\ \hline
-Enron, composed (L4)$^{a}$ & 94.2 & 61.2 & 51.7 & 59.9 & 98.0 & 61.7 & 74.4 & 25.6 \\ \hline
-LLMGen, AI-written$^{a}$ & 91.6 & 76.6 & 72.8 & 86.1 & 98.3 & 77.6 & 86.1 & 95.1 \\ \hline
+Enron, rewritten (L3)\textsuperscript{a} & 50.6 & 24.7 & 28.2 & 58.9 & 69.0 & 22.0 & 29.3 & 86.0 \\ \hline
+Enron, composed (L4)\textsuperscript{a} & 94.2 & 61.2 & 51.7 & 59.9 & 98.0 & 61.7 & 74.4 & 25.6 \\ \hline
+LLMGen, AI-written\textsuperscript{a} & 91.6 & 76.6 & 72.8 & 86.1 & 98.3 & 77.6 & 86.1 & 95.1 \\ \hline
 Clinton, human & 41.6 & 10.8 & 16.2 & 56.0 & 52.0 & 57.2 & 65.4 & 85.8 \\ \hline
 Apache, human & 12.4 & 7.2 & 7.8 & 17.2 & 8.4 & 2.8 & 3.0 & 8.6 \\ \hline
 \end{tabular}
-\begin{flushleft} $^{a}$These three groups form the pool of criterion (a). M0, no mitigation.
+\begin{flushleft} \textsuperscript{a}These three groups form the pool of criterion (a). M0, no mitigation.
 \end{flushleft}
 \label{table16}
 \end{table}

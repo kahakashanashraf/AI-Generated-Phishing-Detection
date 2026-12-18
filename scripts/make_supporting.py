@@ -68,3 +68,10 @@ write("S6_File_prompts.md", "\n".join(s6))
 for name, src in (("S3_File_precision.md", "docs/PRECISION_PLAN.md"), ("S5_File_licences.md", "paper/DATASET_LICENSES.md"),
                   ("S7_File_rating_guide.md", "docs/RATING_GUIDE.md")):
     write(name, (REPO / src).read_text(encoding="utf-8"))
+
+# S2 File: the REFORMS checklist without the working notes and the status column
+rows2 = [l.rsplit(" | ", 1)[0] + " |" for l in (REPO / "paper/REFORMS_CHECKLIST.md").read_text(encoding="utf-8").splitlines() if re.match(r"\| (\d[a-z]|Item) \|", l)]
+write("S2_File_reforms.md", "\n".join(["# S2 File. REFORMS checklist", "",
+      "Items from Kapoor S, et al. REFORMS: Consensus-based recommendations for machine-learning-based science. Science Advances. 2024;10(18). doi:10.1126/sciadv.adk3452.",
+      "\"Manuscript\" names the section, table or file of the paper. \"Details\" points to the pre-registration (\u00a7), the decision log (D) and files in the repository.", "",
+      rows2[0], "|---|---|---|---|", *rows2[1:]]))
