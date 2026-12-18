@@ -19,6 +19,7 @@
 - **Deviation 26** (three newer detectors, D7 to D9; exploratory), made **after the results were seen and before any of them was trained** (2026-12-18); it enters Zenodo with `v1.0`.
 - **Deviation 27** (a second zero-shot judge, D10 gpt-oss-20b; exploratory; **not completed, no results**, see its outcome note), made **after the results were seen and before this model scored any email** (2026-12-18); it enters Zenodo with `v1.0`.
 - **Deviation 28** (a threshold set on local human email; exploratory, existing scores only), made **after the results were seen and before any value of this analysis was computed** (2026-12-18); it enters Zenodo with `v1.0`.
+- **Deviation 29** (one combined detector; exploratory, existing scores only), made **after the results were seen and before any value of this analysis was computed** (2026-12-18); it enters Zenodo with `v1.0`.
 - **All versions:** concept DOI [10.5281/zenodo.24627572](https://doi.org/10.5281/zenodo.24627572).
 
 ## START HERE (v2 plan, 2026-11-26)
