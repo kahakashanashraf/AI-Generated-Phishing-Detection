@@ -1,0 +1,27 @@
+{
+  "part": "modern",
+  "rule": "deviation 7: per-model score files are opened only by 07",
+  "files": {
+    "D7__R1__M0__s2026.csv.gz": "b5e024ede8dbf1c51022621e5248be5c4544e6e266e39c3dbd882f3d9276449e",
+    "D7__R1__M0__s2027.csv.gz": "3878cf188be96a8d20e4055bfad72dd93133028c5f2de399bfc535b2f7357e38",
+    "D7__R1__M0__s2028.csv.gz": "b4c3df2f44e5e7469b00fab30ddd2a441114bc8244dbbd27fea918f45e769f03",
+    "D7__R1__M0__s2029.csv.gz": "e509a7f1d92a56fe54bd40f882f20ab442830707e8733baaee116432db77bf20",
+    "D7__R1__M0__s2030.csv.gz": "7fddfb43f819a88f96cfc027622cd0e9bc996d441a6f84c9075fc7cf41b57cab",
+    "D7__R2__M0__s2026.csv.gz": "a5f57bdb82ebb1df118b29a088f8bf80933b9e6776dcaed7e47de967638fb480",
+    "D7__R2__M0__s2027.csv.gz": "18f3debc90d468538a1c0f964d8ca62ce2808d49eeab962160cf33d50d5f410b",
+    "D7__R2__M0__s2028.csv.gz": "5843a34def11d72b4e0f5ff12d6107c021242ec0da15e5c96c86bf9ca7090dcc",
+    "D7__R2__M0__s2029.csv.gz": "1e4665f1bf3c112d377798b789a459871d2baf388fde56b49cd3b8d9a85a1cf1",
+    "D7__R2__M0__s2030.csv.gz": "b441b605bf60fb464db7eb515dd16161361b37647f9293208f7685fe196c484f",
+    "D8__R1__M0__s2026.csv.gz": "4153442e441d260466aa406d4f9885231388e9745d3963509febc39e35d2f9e1",
+    "D8__R1__M0__s2027.csv.gz": "7aa9dca8b2d32d53319999891a7d062599dc9801dfe469e3f7a91f7ce1ceb5eb",
+    "D8__R1__M0__s2028.csv.gz": "24795bbecc2c53a932a5cb91a34243e66836225a1071cdd786729cdb165e2e9d",
+    "D8__R1__M0__s2029.csv.gz": "e6fb49614b280c9230226b595b17118a4d2f259ccd0424dd646cac6800a58b56",
+    "D8__R1__M0__s2030.csv.gz": "64cdeaf9ff5f926dd6c1b6415ff1bba3c030c06cb6b3afba5c6c105c5a1f2f12",
+    "D8__R2__M0__s2026.csv.gz": "665a868b9a31faac5f11a2064ac95c787978b013a10f05a072ca8927f2eacfc3",
+    "D8__R2__M0__s2027.csv.gz": "8af8b0fff16e9f61c07bc4b57c5dac356ae8e294e1e44fd0b1bed90729ef9fcb",
+    "D8__R2__M0__s2028.csv.gz": "8aaf09241e8800a3fbd8b1ed4ad268555268176e0387f709acec8d40590c6232",
+    "D8__R2__M0__s2029.csv.gz": "859ef3b3661ef65c77938b65e9a1ba417806261012419c1ba83298e5bcc7922a",
+    "D8__R2__M0__s2030.csv.gz": "8d651cbedc7661642e54ff98e362a03d923887acc04d8f21bbc5697d6e3839eb"
+  },
+  "combined_sha256": "329c6b5adbea85111008606524bd97947584a5ded0a0caabd2235edd7a59c401"
+}
