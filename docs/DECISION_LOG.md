@@ -561,3 +561,10 @@ None of these may be scored before N20.
 - **Attention in blocks.** In fp32, the attention of two long texts does not fit in the memory of a T4. The same formula is computed for a block of positions at a time (a test shows equality with the full formula). This was added before any comparison with the reference; the acceptance rule below did not change.
 - **Acceptance rule, fixed before the comparison.** On 12 invented texts (no study email), the new computation must give finite values, the same label for every text, and a logit difference within 0.5 of the reference computation for every text. Otherwise it is not used.
 - **Result of the comparison: the rule is not met.** All values were finite. The largest logit difference was 1.06 (limit 0.5), 4 of the 12 texts were above the limit, and one text close to zero changed its label (0.518 against -0.001). So the new computation is not used, and no study email was scored with it. The new computation uses fp32 and fp16 and the reference uses bf16, but the cause of the difference has not been tested.
+
+## D070 — 2026-12-18 — Second check of the faster gpt-oss computation, with a new rule (owner approved)
+- **Why.** The first rule (D069) was not met. It compared fp32 with a bf16 reference, so it cannot tell a coding error from a difference in number precision.
+- **Check.** The same 12 invented texts are scored by the expert, attention and decoder code of the transformers library itself (5.20.2), in fp32, with the weights unpacked by the library. No study email is used.
+- **New rule, written before this check was run but after the first rule had failed.** For every text: finite values, the same label, and a logit difference of at most 0.1 between the faster computation and the library code in fp32. If it is met, D10 runs with the faster computation. If not, D10 is dropped.
+- **For information only, not part of the rule.** The library code is also run in bf16, to see how far bf16 alone moves the scores.
+- **Reporting.** If D10 runs, the paper says that the first rule was not met and that the rule was changed afterwards.
