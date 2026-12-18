@@ -522,3 +522,9 @@ None of these may be scored before N20.
 - **What:** in Fig 6 the point labels of mitigations overlapped (M1/M2, M4/M5); they are replaced by one colour and marker per mitigation and a legend below the panels, and the axis label is shortened. In Fig 7 the legend covered data; it moves below the panels with plain names (Enron original, Composed, generator).
 - **Why:** readability for the journal. No number, table or statistical code changes; the plotting code reads the same committed 07 files.
 - **Run:** 08 is run again from the new commit; its gates must pass as before.
+
+## D063 — 2026-12-18 — Manuscript check after the results: deviation 25 and corrections
+- **Omitted metrics.** AUPRC, Brier, ECE and risk–coverage were registered but not computed by 07; they are now computed from its committed scores (`results/07b_secondary_metrics/`, deviation 25), after the results were seen.
+- **Mitigations.** The registered per-cell rates show that M5 passes PE3 for D5 only through composed email and raises false alarms on human and rewritten external email. The first draft of the Discussion recommended M5; the text now reports the rates by kind of email and does not recommend it.
+- **Corrections to the draft.** Two intervals of D6 were 90% but labelled 95%; one recall bound (92.4%), two cue effects and the direction of the footer effect for D1 were corrected.
+- **S8 File** is built by `scripts/make_s8_file.py` from committed CSV files.

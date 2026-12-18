@@ -1,0 +1,9 @@
+{
+  "script": "scripts/secondary_metrics.py",
+  "input": "results/07_confirmatory/per_row_predictions.csv.gz",
+  "input_sha256": "8211013a1fc5a19a8ccaed8324a884368428e7ebced189d014a3709d9335e359",
+  "rows": 1575,
+  "models": 63,
+  "auroc_rows_checked_against_07": 36,
+  "max_auroc_difference": 1.1102230246251565e-16
+}

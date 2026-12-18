@@ -20,3 +20,5 @@ __pycache__/
 .ipynb_checkpoints/
 # rating workbooks contain email text: never commit them
 *.xlsx
+# public supplementary workbook, aggregates only (scripts/make_s8_file.py)
+!paper/plos/supporting/S8_File_supplementary_results.xlsx

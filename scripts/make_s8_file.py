@@ -1,0 +1,44 @@
+"""Build S8 File (supplementary results) as one Excel workbook from committed, text-free result files.
+
+Usage: python scripts/make_s8_file.py   (needs openpyxl)
+Every sheet is an unchanged copy of one CSV file; the first sheet lists the source of each.
+"""
+from pathlib import Path
+import pandas as pd
+from openpyxl.styles import Font
+from openpyxl.utils import get_column_letter
+
+REPO = Path(__file__).resolve().parents[1]
+P, C = REPO / "results/08_paper/tables", REPO / "results/07_confirmatory"
+SHEETS = [
+    ("Detectors", P / "S_T_detector_registry.csv", "Every trained detector"),
+    ("Attrition", P / "S_T_attrition_by_cell.csv", "Kept and excluded outputs by test cell"),
+    ("Rater agreement", P / "S_T_agreement.csv", "Agreement before adjudication"),
+    ("Effects by generator", P / "S_T_pe_per_generator.csv", "PE1 and PE2 for each generator"),
+    ("Format-matched", P / "S_T_format_matched.csv", "PE0 to PE2 on original and format-matched text"),
+    ("Source effect H2", P / "S_T_h2_source.csv", "External minus in-source false-positive rate"),
+    ("In-source H1-IN", P / "S_T_h1_in.csv", "PE1 on in-source legitimate email"),
+    ("Cue interventions H4", P / "S_T_h4.csv", "Change in score after six fixed edits"),
+    ("Ranking and threshold", P / "S_T_h4b.csv", "AUROC, rates at tau5 and at the recall-matched threshold, alerts, precision"),
+    ("Paired metrics", REPO / "results/07b_secondary_metrics/pair_metrics.csv", "AUROC, AUPRC, Brier score, calibration error and risk-coverage (deviation 25)"),
+    ("Rates by cell", C / "secondary_cell_metrics.csv", "False-positive rate and recall for every detector, cell and threshold, including all mitigations"),
+    ("Extensions X1 X2", P / "S_T_exploratory_extensions.csv", "Newer email and larger generator"),
+    ("Measured change X3", P / "S_T_exploratory_change_dose.csv", "False alarms by measured change"),
+    ("Words and cues X4", P / "S_T_exploratory_false_alarm_features.csv", "Words (in at least 20 emails, no digits) and cues"),
+    ("Model family X5", P / "S_T_exploratory_model_family.csv", "Mistral-7B"),
+    ("Sensitivity S1-S7", P / "S_T_sensitivity_deviation19.csv", "Sensitivity analyses"),
+    ("Calibration", P / "S_T_calibration_reliability.csv", "Reliability bins"),
+]
+out = REPO / "paper/plos/supporting/S8_File_supplementary_results.xlsx"
+with pd.ExcelWriter(out, engine="openpyxl") as w:
+    idx = pd.DataFrame([(n, d, p.relative_to(REPO).as_posix()) for n, p, d in SHEETS], columns=["Sheet", "Content", "Source file in the repository"])
+    idx.to_excel(w, sheet_name="Contents", index=False)
+    for n, p, _ in SHEETS:
+        pd.read_csv(p).to_excel(w, sheet_name=n, index=False)
+    for ws in w.book.worksheets:
+        ws.freeze_panes = "A2"
+        for c in ws[1]:
+            c.font = Font(bold=True)
+        for i, col in enumerate(ws.iter_cols(min_row=1, max_row=min(ws.max_row, 200)), 1):
+            ws.column_dimensions[get_column_letter(i)].width = min(60, 2 + max(len(str(c.value)) if c.value is not None else 0 for c in col))
+print(out.relative_to(REPO), len(SHEETS) + 1, "sheets")
