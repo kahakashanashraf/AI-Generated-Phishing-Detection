@@ -534,3 +534,8 @@ None of these may be scored before N20.
 - **Steps.** `05-modern` (D7 DeBERTa-v3-base, D8 ModernBERT-base) and `05-llm` (D9 Granite-3.1-8B with QLoRA) are new parts of notebook 05. 07 is not run again; `scripts/detector_comparison.py` evaluates the sealed scores and writes `results/07c_detector_comparison/`.
 - **Order.** The settings, the analysis script and the reporting rule are committed before the first training run. Both notebooks try each model on 32 rows first, so a technical failure shows early.
 - **Check.** The script reproduces 16 published values of D2 and D5 (PE1, PE2 and their format-matched versions) exactly.
+
+## D065 — 2026-12-18 — Second zero-shot judge D10, gpt-oss-20b (deviation 27)
+- **Owner decision.** Run gpt-oss-20b, an open-weight model, on Kaggle as a second zero-shot judge. No paid service is used, and no email leaves the Kaggle session.
+- **Steps.** `06-gptoss` is a new part of notebook 06; the notebook of D6 stays byte-identical. The step waits until one of the two GPU runs of D064 ends. `scripts/detector_comparison.py` reads its sealed scores together with those of D7–D9.
+- **Order.** Deviation 27, the settings and the analysis script are committed before the run.

@@ -25,3 +25,4 @@ number,date,timing,summary,zenodo_doi
 24,2026-12-09,after 07 run 1 was cancelled before completion and before any result was seen,Two pre-specified EXPLORATORY extensions and a reusable test kit.,10.5281/zenodo.24995763
 25,2026-12-18,after the results of 07 were seen,"Registered secondary metrics that 07 had omitted, and a descriptive table of mitigation effects by kind of email.",
 26,2026-12-18,"after the results of 07 were known, before any new detector was trained",Three newer detectors and a side-by-side table of all detectors.,
+27,2026-12-18,"after the results of 07 were known, before this model scored any email",A second zero-shot judge.,

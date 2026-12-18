@@ -388,7 +388,7 @@ def builder_for(step):
     for pre, b in (("04-", "build_04.py"), ("05-", "build_05.py")):
         if step.startswith(pre):
             return b, [step[len(pre):]]
-    return {"01": ("build_01.py", []), "01b-ext3": ("build_01b.py", []), "02": ("build_02.py", []), "06": ("build_06.py", []), "07": ("build_07.py", []),
+    return {"01": ("build_01.py", []), "01b-ext3": ("build_01b.py", []), "02": ("build_02.py", []), "06": ("build_06.py", []), "06-gptoss": ("build_06.py", ["gptoss"]), "07": ("build_07.py", []),
             "08": ("build_08.py", [])}.get(step, (None, []))   # D061: an earlier run of 08 is audited like any other step
 AUDIT_NB = []
 for kdir in sorted(p for p in (REPO / "kaggle_kernels").iterdir() if p.is_dir()):

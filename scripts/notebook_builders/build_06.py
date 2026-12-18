@@ -1,4 +1,8 @@
-"""Builds notebooks/06_Zero_Shot_LLM_Judge.ipynb (D6: Granite-3.1-8B-Instruct, zero-shot, sealed scoring)."""
+"""Builds notebooks/06_Zero_Shot_LLM_Judge.ipynb (D6: Granite-3.1-8B-Instruct, zero-shot, sealed scoring).
+
+With the part name "gptoss" it builds the exploratory second judge D10, gpt-oss-20b (deviation 27).
+"""
+import json
 import sys
 from pathlib import Path
 
@@ -6,6 +10,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import code, env_cell, header, md, params_cell, selftest_cell, write_notebook  # noqa: E402
 
 OUT, COMMIT = Path(sys.argv[1]), sys.argv[2]
+PART = sys.argv[3] if len(sys.argv) > 3 else "granite"
+assert PART in ("granite", "gptoss")
 PARAMS = {
     "REPO_URL": "https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git",
     "CODE_COMMIT": COMMIT,
@@ -27,6 +33,19 @@ PARAMS = {
     "MAX_ESTIMATED_HOURS": 6.5,   # fail fast: about 8 GPU hours are left this week (D047)
     "INPUT_ROOT": "/kaggle/input",
 }
+if PART == "gptoss":   # deviation 27: same prompt, email window, score and threshold rule as D6; only the model and its chat format differ
+    _ai = [f"EXT-legit-{lv}-{g}" for lv in ("L1", "L2", "L3", "L4") for g in ("qwen2.5-7b", "phi-3.5-mini")]
+    PARAMS.update({
+        "JUDGE_REPO": "openai/gpt-oss-20b", "JUDGE_REVISION": "6cee5e81ee83917806bbde320786a8fb61efebee",
+        "JUDGE_PIP": ["kernels==0.17.2", "tomlkit"],   # MXFP4 kernels for the T4; transformers 5.20.2 accepts 0.17.2 to 0.18.0
+        "PROMPT_DATE": "2026-12-18",                   # the chat template prints the current date: fixed, so that runs agree
+        "ANSWER_PREFIX": "<|channel|>final<|message|>",   # the answer channel, without a reasoning step, as for D6
+        "MAX_ESTIMATED_HOURS": 9.0,
+        "CELLS": ["IN-legit-L0", "IN-phish-H", "EXT-legit-L0", "EXT2-legit-L0", "EXT3-legit-L0", "EXT-phish-H", "MODERN-phish"]
+                 + [f"EXT-phish-L3-{g}" for g in ("qwen2.5-7b", "phi-3.5-mini")] + _ai,   # the cells of D9 (deviation 26)
+        "FM_JUDGE_CELLS": ["EXT-legit-L0"] + [c for c in _ai if "-L3-" in c or "-L4-" in c]})
+GPTOSS = PART == "gptoss"
+MODEL_ID = "D10|zero-shot|M0|s0" if GPTOSS else "D6|zero-shot|M0|s0"
 cells = [
     header("06", "Zero-shot LLM judge (D6) with sealed scoring",
            "Score every cell with a zero-shot instruction model from a family different from every generator (deviation 8 fixes the "
@@ -38,6 +57,9 @@ cells = [
             "`private_06/scores/D6.csv.gz` (sealed)"],
            ["model revision pinned and recorded", "validation FPR at τ5 ≤ 0.05", "every cell scored"],
            "Kaggle GPU T4×2 (8B model in fp16 split across both GPUs), about 1–2 hours"),
+    *([md("**This part is exploratory (deviation 27).** It was added on 2026-12-18, after the results of 07 were known. It scores a fixed "
+          "subset of cells with gpt-oss-20b, an open-weight model of OpenAI, as a second zero-shot judge (D10). The result is reported whatever it shows.")]
+      if GPTOSS else []),
     params_cell(PARAMS),
     env_cell("""import numpy as np, torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
@@ -59,7 +81,9 @@ for p in INPUTS.values():
         by_cell[r["cell"]].append(r)
 ROLE_KEYS = {"train_r1", "val_r1", "train_r1_rw", "val_r1_rw", "train_r2_extra", "val_r2_extra", "train_r2_sens_nigerian"}
 SCORE_CELLS = sorted(c for c in by_cell if c not in ROLE_KEYS and not c.startswith("train_r1-"))
-# deviation 22: the judge also scores format-matched copies (L0, L3 and L4 of EXT, and the IN and EXT2 originals)
+""" + ("""assert all(by_cell.get(c) for c in CELLS), "cells missing"
+SCORE_CELLS = sorted(CELLS)   # deviation 27
+""" if GPTOSS else "") + """# deviation 22: the judge also scores format-matched copies (L0, L3 and L4 of EXT, and the IN and EXT2 originals)
 for c in FM_JUDGE_CELLS:
     assert by_cell.get(c), f"cell missing for the format-matched analysis: {c}"
     by_cell[textnorm.FM_PREFIX + c] = [textnorm.fm_record(r) for r in by_cell[c]]
@@ -67,13 +91,20 @@ SCORE_CELLS += [textnorm.FM_PREFIX + c for c in FM_JUDGE_CELLS]
 log("cells", len(SCORE_CELLS), "rows", sum(len(by_cell[c]) for c in SCORE_CELLS))
 """),
     md("## 2. Load the judge (pinned revision, fp16 across both T4s) and define the scoring rule"),
-    code("""
+    code(("""
+subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--no-deps", *JUDGE_PIP], check=True)
+from importlib.metadata import version
+ENV["pkg_kernels"] = version("kernels")
+REV = JUDGE_REVISION
+""" if GPTOSS else """
 REV = HfApi().model_info(JUDGE_REPO).sha
-path = snapshot_download(JUDGE_REPO, revision=REV, allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model"])
+""") + """path = snapshot_download(JUDGE_REPO, revision=REV, allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model"])
 tok = AutoTokenizer.from_pretrained(path); tok.padding_side = "left"
 if tok.pad_token is None: tok.pad_token = tok.eos_token
-model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.float16, device_map="auto").eval()
-first = lambda w: tok(w, add_special_tokens=False)["input_ids"][0]
+""" + ("""model = AutoModelForCausalLM.from_pretrained(path, dtype="auto", device_map="auto").eval()   # MXFP4 weights as released
+""" if GPTOSS else
+    """model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.float16, device_map="auto").eval()
+""") + """first = lambda w: tok(w, add_special_tokens=False)["input_ids"][0]
 LABEL_IDS = {k: sorted({first(w), first(" " + w), first(w.capitalize())}) for k, w in LABEL_WORDS.items()}
 assert not (set(LABEL_IDS["phishing"]) & set(LABEL_IDS["legitimate"])), "label words share a first token"
 def email_text(r):
@@ -81,10 +112,15 @@ def email_text(r):
     if len(ids) > EMAIL_MAX_TOKENS:
         ids = ids[:EMAIL_HEAD_TOKENS] + ids[-(EMAIL_MAX_TOKENS - EMAIL_HEAD_TOKENS):]
     return tok.decode(ids)
+""" + ("""import re
 def chat(r):
+    t = tok.apply_chat_template([{"role": "user", "content": JUDGE_PROMPT.format(email=email_text(r))}],
+                                add_generation_prompt=True, tokenize=False, reasoning_effort="low")
+    return re.sub(r"Current date: \\d{4}-\\d{2}-\\d{2}", "Current date: " + PROMPT_DATE, t, count=1) + ANSWER_PREFIX
+""" if GPTOSS else """def chat(r):
     return tok.apply_chat_template([{"role": "user", "content": JUDGE_PROMPT.format(email=email_text(r))}],
                                    add_generation_prompt=True, tokenize=False)
-# Only the last position is needed: no cache and, where the model supports it, logits for one position. A batch that does
+""") + """# Only the last position is needed: no cache and, where the model supports it, logits for one position. A batch that does
 # not fit is split in halves AFTER the exception handler has ended (deviation 14: a live traceback keeps GPU memory).
 import gc, inspect
 _KW = {"use_cache": False, **({"logits_to_keep": 1} if "logits_to_keep" in inspect.signature(model.forward).parameters else {})}
@@ -136,11 +172,11 @@ EST_HOURS = _sec / max(1, _words(va)) * sum(_words(by_cell[c]) for c in SCORE_CE
 log(f"validation took {_sec:.0f} s; estimated scoring time {EST_HOURS:.1f} h")
 assert EST_HOURS <= MAX_ESTIMATED_HOURS, "estimated run time exceeds the session limit: split 06 before running it"
 taus = {k: stats.threshold_at_fpr(yv, sv, v) for k, v in FPR_TARGETS.items()}
-REG = {"model_id": "D6|zero-shot|M0|s0", "repo": JUDGE_REPO, "revision": REV, "val_ap": average_precision_score(yv, sv),
+REG = {"model_id": """ + json.dumps(MODEL_ID) + """, "repo": JUDGE_REPO, "revision": REV, "val_ap": average_precision_score(yv, sv),
        "val_auroc": roc_auc_score(yv, sv), **taus, "val_fpr_at_tau5": float(np.mean(sv[yv == 0] >= taus["tau5"])),
        "val_recall_at_tau5": float(np.mean(sv[yv == 1] >= taus["tau5"])), "argmax_val_fpr": float(np.mean(sv[yv == 0] >= 0.5))}
 log("validation", REG)
-spath = PRIVATE / "scores" / "D6__zero-shot__M0__s0.csv.gz"
+spath = PRIVATE / "scores" / """ + json.dumps(MODEL_ID.replace("|", "__") + ".csv.gz") + """
 with gzip.open(spath, "wt", encoding="utf-8", newline="") as f:          # SEALED (deviation 7)
     wr = csv.writer(f, lineterminator="\\n"); wr.writerow(["model_id", "cell", "sample_id", "score"])
     NONFINITE, _done, _t1 = 0, 0, time.time()

@@ -1,11 +1,11 @@
 """All detectors side by side: false alarms by level of AI assistance, paired effects, format matching, recall (deviation 26).
 
-Descriptive for D1, D3, D4 and D6; confirmatory values of D2 and D5 are only repeated here; D7, D8 and D9 are exploratory and
+Descriptive for D1, D3, D4 and D6; confirmatory values of D2 and D5 are only repeated here; D7 to D10 are exploratory and
 were added after the results of 07 were known. The same functions and the same seed as in 07 are used. With --check, the script
 recomputes PE1, PE2 and the format-matched PE1 and PE2 of D2 and D5 and stops if any value differs from the files of 07.
 
 Usage: python scripts/detector_comparison.py [--check] [--scores DIR ...]
-  --scores: folders with sealed score files of 05-modern and 05-llm (downloaded from Kaggle; IDs and scores only, no text)
+  --scores: folders with sealed score files of 05-modern, 05-llm and 06-gptoss (downloaded from Kaggle; IDs and scores only, no text)
 Output: results/07c_detector_comparison/{detector_comparison.csv, paired_effects.csv, seed_spread.csv, run_manifest.json}
 """
 
@@ -27,7 +27,7 @@ from phishbench import manifest, stats  # noqa: E402
 
 R07, OUT = REPO / "results/07_confirmatory", REPO / "results/07c_detector_comparison"
 GENS, LEVELS, SEED, B = ("qwen2.5-7b", "phi-3.5-mini"), ("L1", "L2", "L3", "L4"), 2026, 10_000
-NEW = ("D7", "D8", "D9")
+NEW = ("D7", "D8", "D9", "D10")
 HUMAN = {"IN": "IN-legit-L0", "Enron": "EXT-legit-L0", "Clinton": "EXT2-legit-L0", "Apache": "EXT3-legit-L0"}
 PHISH = {"IN human": ["IN-phish-H"], "EXT human": ["EXT-phish-H"], "EXT AI-rewritten": [f"EXT-phish-L3-{g}" for g in GENS], "modern": ["MODERN-phish"]}
 
@@ -40,21 +40,22 @@ def load_07() -> pd.DataFrame:
 
 def load_new(dirs: list[Path], parents: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Check the seals, average the seeds, and set each threshold on the validation scores exactly as 07 does for D4 and D5."""
-    frames = []
+    frames, parts = [], []
     for d in dirs:
-        part = "modern" if list(d.glob("D7__*")) else "llm"
-        seal = json.loads((REPO / f"results/05_training/{part}/seal_manifest.json").read_text(encoding="utf-8"))["files"]
+        part = "05_training/modern" if list(d.glob("D7__*")) else "05_training/llm" if list(d.glob("D9__*")) else "06_judge_gptoss"
+        parts.append(part)
+        seal = json.loads((REPO / f"results/{part}/seal_manifest.json").read_text(encoding="utf-8"))["files"]
         for name, sha in seal.items():
             assert manifest.sha256_file(d / name) == sha, f"seal mismatch: {name}"
             frames.append(pd.read_csv(d / name))
     s = pd.concat(frames, ignore_index=True)
     s["family"] = s["model_id"].str.rsplit("|", n=1).str[0]
-    ens = s.groupby(["family", "cell", "sample_id"], as_index=False)["score"].mean()
+    single = s["model_id"].str.startswith("D10|")   # one deterministic scoring pass: no seeds to average
+    ens = s[~single].groupby(["family", "cell", "sample_id"], as_index=False)["score"].mean()
     ens["model_id"] = ens["family"] + "|ens"
     allm = pd.concat([s, ens], ignore_index=True)[["model_id", "cell", "sample_id", "score"]]
     lab = pd.concat([pd.read_csv(p) for p in sorted((REPO / "results/05_training").glob("*/validation_labels.csv"))])
-    reg = pd.concat([pd.read_csv(REPO / f"results/05_training/{p}/model_registry.csv") for p in ("modern", "llm")
-                     if (REPO / f"results/05_training/{p}/model_registry.csv").exists()])
+    reg = pd.concat([pd.read_csv(REPO / f"results/{p}/model_registry.csv") for p in parts])
     tau = dict(zip(reg["model_id"], reg["tau5"]))
     y = dict(zip(lab["sample_id"], lab["label"]))
     for m, g in allm[(allm["cell"] == "VALIDATION") & allm["model_id"].str.endswith("|ens")].groupby("model_id"):
@@ -63,7 +64,8 @@ def load_new(dirs: list[Path], parents: dict) -> tuple[pd.DataFrame, pd.DataFram
     allm["dec5"] = (allm["score"] >= allm["model_id"].map(tau)).astype(int)
     allm["parent_id"] = allm["sample_id"].map(parents)
     assert allm["parent_id"].notna().all(), "unknown sample IDs"
-    return allm[allm["model_id"].str.endswith("|ens")], allm[~allm["model_id"].str.endswith("|ens")]
+    main_ = allm["model_id"].str.endswith("|ens") | allm["model_id"].str.startswith("D10|")
+    return allm[main_], allm[~main_]
 
 
 def effect(d: pd.DataFrame, level: str, src: str) -> dict | None:
@@ -84,7 +86,7 @@ def effect(d: pd.DataFrame, level: str, src: str) -> dict | None:
 def summary(m: str, d: pd.DataFrame) -> dict:
     rate = lambda cells: (float(d.loc[d["cell"].isin(cells), "dec5"].mean()) if d["cell"].isin(cells).any() else np.nan)
     row = {"model_id": m, "detector": m.split("|")[0], "regime": m.split("|")[1],
-           "status": "exploratory" if m[:2] in NEW else "primary" if m[:2] in ("D2", "D5") and "|R1|" in m else "secondary"}
+           "status": "exploratory" if m.split("|")[0] in NEW else "primary" if m[:2] in ("D2", "D5") and "|R1|" in m else "secondary"}
     row |= {f"fpr_{k}": rate([c]) for k, c in HUMAN.items()}
     row |= {f"fpr_Enron_{L}": rate([f"EXT-legit-{L}-{g}" for g in GENS]) for L in LEVELS}
     row |= {f"recall_{k}": rate(c) for k, c in PHISH.items()}
@@ -128,7 +130,7 @@ def main() -> None:
             todo = [("original", "EXT", L) for L in LEVELS]
         else:
             todo = []
-        if "M0fm" in m or m[:2] in NEW + ("D6",):
+        if "M0fm" in m or m.split("|")[0] in NEW + ("D6",):
             todo += [("format_matched", "FM|EXT", L) for L in ("L3", "L4")]
         for fmt, src, L in todo:
             e = effect(g, L, src)
