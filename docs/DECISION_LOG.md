@@ -568,3 +568,6 @@ None of these may be scored before N20.
 - **New rule, written before this check was run but after the first rule had failed.** For every text: finite values, the same label, and a logit difference of at most 0.1 between the faster computation and the library code in fp32. If it is met, D10 runs with the faster computation. If not, D10 is dropped.
 - **For information only, not part of the rule.** The library code is also run in bf16, to see how far bf16 alone moves the scores.
 - **Reporting.** If D10 runs, the paper says that the first rule was not met and that the rule was changed afterwards.
+- **Result: the rule is not met, so D10 is dropped.** All values were finite and all 12 labels were the same, but one text differed by 0.219 (limit 0.1). The other 11 differed by at most 0.034. The cause of the one larger difference was not looked for, because the rule allows no further attempt.
+- **For information.** The library code in bf16 differed from the same code in fp32 by up to 1.04, and one label changed. So the number precision alone moves the scores of this model by about as much as the difference seen in D069.
+- **State.** D10 scored no test email. Run 3 scored the 304 validation emails, but no metric was printed and no score was opened. The step `06-gptoss` stays "failed" and is not started again. The code stays in the repository for the record.

@@ -130,7 +130,7 @@ for _p in ("modern", "llm"):
     STEPS[f"05-{_p}"] = dict(builder=["build_05.py", _p], nb="05_Detector_Training_and_Sealed_Scoring.ipynb", slug=f"{OWNER}/05-training-{_p}",
                              deps=list(GEN_STEP.values()), sources=[K01, *GEN_SRC.values()], datasets=[QWEN_DS],
                              safe=f"safe_05/{_p}", results=f"results/05_training/{_p}")
-# Deviation 27 (exploratory): a second zero-shot judge, gpt-oss-20b (D10)
+# Deviation 27 (exploratory): a second zero-shot judge, gpt-oss-20b (D10); dropped without results (D070), do not start again
 STEPS["06-gptoss"] = dict(builder=["build_06.py", "gptoss"], nb="06_Zero_Shot_LLM_Judge.ipynb", slug=f"{OWNER}/06-zero-shot-judge-gptoss",
                           deps=["03-qwen2.5-7b", "03-phi-3.5-mini-cont"], sources=[K01, PHI_CONT], datasets=[QWEN_DS],
                           safe="safe_06", results="results/06_judge_gptoss")

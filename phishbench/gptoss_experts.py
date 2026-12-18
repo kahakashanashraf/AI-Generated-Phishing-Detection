@@ -1,4 +1,6 @@
-"""Plain PyTorch expert layer and blockwise attention for gpt-oss on GPUs without bf16 hardware (T4); used by D10 only (D069).
+"""Plain PyTorch expert layer and blockwise attention for gpt-oss on GPUs without bf16 hardware (T4); written for D10 (D069).
+
+NOT USED for any result: it did not meet the agreement rules of D069 and D070, and D10 was dropped. Kept for the record.
 
 The released MXFP4 weights stay packed on the GPU. Each expert is unpacked exactly (4-bit value times a power of two) to fp16 when it
 is needed, so the weights are the same as in the reference kernel. The rest of the model runs in fp32. The formulas are those of

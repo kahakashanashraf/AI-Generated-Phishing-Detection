@@ -17,7 +17,7 @@
 - **Deviation 24** (a third model family, Mistral-7B; an analysis of what drives false alarms; the test kit), archived **after 07 run 1 was cancelled unseen and before any result was viewed**: Zenodo [10.5281/zenodo.24995763](https://doi.org/10.5281/zenodo.24995763) (`v0.7-prescoring`, 2026-12-09).
 - **Deviation 25** (registered secondary metrics that 07 had omitted; a descriptive table of the mitigations by kind of email), made **after the results were seen** (2026-12-18); it enters Zenodo with `v1.0`.
 - **Deviation 26** (three newer detectors, D7 to D9; exploratory), made **after the results were seen and before any of them was trained** (2026-12-18); it enters Zenodo with `v1.0`.
-- **Deviation 27** (a second zero-shot judge, D10 gpt-oss-20b; exploratory), made **after the results were seen and before this model scored any email** (2026-12-18); it enters Zenodo with `v1.0`.
+- **Deviation 27** (a second zero-shot judge, D10 gpt-oss-20b; exploratory; **not completed, no results**, see its outcome note), made **after the results were seen and before this model scored any email** (2026-12-18); it enters Zenodo with `v1.0`.
 - **Deviation 28** (a threshold set on local human email; exploratory, existing scores only), made **after the results were seen and before any value of this analysis was computed** (2026-12-18); it enters Zenodo with `v1.0`.
 - **All versions:** concept DOI [10.5281/zenodo.24627572](https://doi.org/10.5281/zenodo.24627572).
 
