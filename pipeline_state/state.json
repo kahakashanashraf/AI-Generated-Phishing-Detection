@@ -206,9 +206,10 @@
     "finished": "2026-12-18T10:57:12.288708+00:00"
   },
   "05-llm": {
-    "state": "running",
+    "state": "done",
     "pushed": "2026-12-18T06:18:27.775734+00:00",
-    "commit": "1666f743ad92c66ba8b2e8fcac3e22aec919259c"
+    "commit": "1666f743ad92c66ba8b2e8fcac3e22aec919259c",
+    "finished": "2026-12-18T12:55:01.221739+00:00"
   },
   "06-gptoss": {
     "state": "failed",
