@@ -15,7 +15,7 @@ from pathlib import Path
 
 import openpyxl
 import pandas as pd
-from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 
 REPO = Path(__file__).resolve().parents[1]
@@ -84,10 +84,11 @@ def make(a):
             ws.cell(n, 1, f).alignment = wrap
             ws.cell(n, 2).fill, ws.cell(n, 2).alignment = yellow, wrap
         ws.cell(n + 1, 1, "Emails answered so far (out of 100)").font = Font(bold=True)
-        ws.cell(n + 1, 2, '=COUNTIF(Emails!D2:D101,"yes")+COUNTIF(Emails!D2:D101,"no")').alignment = Alignment(horizontal="left")
+        ws.cell(n + 1, 2, '=COUNTIF(Emails!D2:D201,"yes")+COUNTIF(Emails!D2:D201,"no")').alignment = Alignment(horizontal="left")
         es = wb.create_sheet("Emails")
         es.append(["No.", "Subject", "Email", "Plausible legitimate email?", "Comment (optional)"])
-        for k, (i, _, subj, body) in enumerate(order, 2):
+        for q, (i, _, subj, body) in enumerate(order):
+            k = 2 + 2 * q                          # two merged rows per email, because Excel limits the height of one row
             for col, v in enumerate((i, subj, body), 1):
                 c = es.cell(k, col)
                 c.value, c.alignment = v, wrap
@@ -95,7 +96,12 @@ def make(a):
                     c.data_type = "s"          # a text that starts with "=" must not become a formula
             es.cell(k, 4).fill, es.cell(k, 4).alignment = yellow, Alignment(horizontal="center", vertical="top")
             es.cell(k, 5).alignment = wrap
-            es.row_dimensions[k].height = min(409, 15 * (1 + sum(1 + len(x) // 115 for x in str(body).split("\n"))))
+            h = 15 * (1 + sum(1 + len(x) // 108 for x in str(body).split("\n")))
+            assert h <= 800, i
+            es.row_dimensions[k].height = es.row_dimensions[k + 1].height = h / 2
+            for col in "ABCDE":
+                es.merge_cells(f"{col}{k}:{col}{k + 1}")
+                es[f"{col}{k}"].border = Border(top=Side(style="thin"))
         for col, w in zip("ABCDE", (7, 28, 120, 14, 28)):
             es.column_dimensions[col].width = w
         for c in es[1]:
@@ -103,7 +109,7 @@ def make(a):
         es.freeze_panes = "A2"
         dv = DataValidation(type="list", formula1='"yes,no"', allow_blank=True, showErrorMessage=True, errorTitle="Please choose from the list", error="Choose yes or no.")
         es.add_data_validation(dv)
-        dv.add("D2:D101")
+        dv.add("D2:D201")
         f = a.out / f"Email_rating_{who}.xlsx"
         wb.save(f)
         print(f)
