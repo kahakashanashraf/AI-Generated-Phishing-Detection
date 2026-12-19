@@ -631,3 +631,10 @@ None of these may be scored before N20.
 - **Correction.** The paper said that CyberCane does not test AI-assisted legitimate email. Its newer corpus mixes human- and LLM-written email; the text now says that it does not compare AI versions with their originals.
 - **Paper.** New reason-for-the-study paragraph, related-work part on AI-assisted legitimate email, four gaps, list of five contributions, Discussion part with Table 17 (last table, so no other number changes), and five new references (paul2026confounding, ge2026spamrewrites, liu2025pimref, bibi2026edgeguard, saha2025polished; opara2025stylometry now also for its webmail test). No result or claim of the study changes and no analysis was run.
 - **Solution.** Not extended here. M2 (met the registered criteria for D5) and the exploratory combined detector stay as they are. Tuning a detector further on the same test emails would be circular. A confirmatory test on present-day email is a separate study with its own protocol.
+
+## D079 — 19 Dec 2026 — Shortening of the manuscript wording
+
+- **Why.** The owner found the paper long and repetitive.
+- **What.** About 600 words of wording were cut in the Introduction, related work, Methods, Results and Discussion (repeated sentences, restated set-up, long lists). The text is formal and plain.
+- **Checked.** No number, result, claim, table, figure or reference was changed or added by this edit; each rewritten passage was checked for new numbers (none). The paper still compiles to 42 pages with no errors.
+- **Open.** A larger cut needs a content decision (moving exploratory analyses to supporting files), which is left to the owner.
