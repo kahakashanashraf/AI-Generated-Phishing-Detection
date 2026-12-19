@@ -5,7 +5,7 @@
   E  external human  change of the false-positive rate on human email from three external sources under the trained mitigations
   P  plausible       PE2 on the composed Enron emails that were rated plausible
 
-Usage: python scripts/threshold_uncertainty.py     (under one minute)
+Usage: python scripts/threshold_uncertainty.py     (about five minutes)
 Output: results/07h_threshold_uncertainty/*.csv and run_manifest.json
 """
 

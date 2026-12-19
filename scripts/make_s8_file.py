@@ -48,6 +48,9 @@ SHEETS = [
     ("Clustered tests compared", REPO / "results/07g_paired_test_checks/other_tests.csv", "p values of every pooled comparison with four tests for clustered pairs"),
     ("Simulation, type I error", REPO / "results/07g_paired_test_checks/simulation_type_I.csv", "Share of false rejections at the 5% level when there is no effect"),
     ("Simulation, equivalence", REPO / "results/07g_paired_test_checks/simulation_equivalence.csv", "How often equivalence is declared at a true difference of exactly 3 points"),
+    ("Joint intervals", REPO / "results/07h_threshold_uncertainty/joint_intervals.csv", "False-positive rate, PE1 and PE2 with the threshold fixed and with the threshold resampled too (deviation 32)"),
+    ("External human email", REPO / "results/07h_threshold_uncertainty/external_human_email.csv", "Change of the false-positive rate on human email from four sources under each trained mitigation"),
+    ("Plausible composed emails", REPO / "results/07h_threshold_uncertainty/plausible_composed.csv", "PE2 on the rated composed Enron emails"),
 ]
 out = REPO / "paper/plos/supporting/S8_File_supplementary_results.xlsx"
 with pd.ExcelWriter(out, engine="openpyxl") as w:
