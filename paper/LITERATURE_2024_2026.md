@@ -101,6 +101,8 @@
 
 **What we did not find (as of 2026-11-26):** a study that measures false alarms on legitimate email by authorship (human, AI rewrite of the same message, AI written from scratch) across sources (in-distribution versus external), using paired tests at thresholds frozen on source validation. This absence holds only within the search described above and must be re-checked right before submission.
 
+**Re-check on 2026-12-19.** Closest new work, read in full: Paul et al. 2026 (Research Square, 10.21203/rs.3.rs-11841610/v1): AI-generated and AI-edited legitimate email; detectors trained with AI-written phishing; 91–97% false positives without and 1.1–1.7% with AI-written legitimate training email; edited email grouped by share of new words; rates of unedited email given, change not tested; overlap **HIGH**. Also: Liu et al. 2025 (PiMRef, arXiv 2507.15393v2), 500 legitimate emails rewritten, 0–28% flagged; Ge et al. 2026 (Research Square, 10.21203/rs.3.rs-11857156/v1, abstract), paired rewrites of spam only. Opara et al. 2025 now read in full: Yahoo flagged 17.5–66.7%, Gmail 1.6–19%, Outlook 0% of 63 AI-generated legitimate emails.
+
 ## T6. Methodological foundations we will follow
 
 | Ref | Use |

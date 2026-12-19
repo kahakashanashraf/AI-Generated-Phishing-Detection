@@ -63,7 +63,7 @@ Study 1 cannot say *why*, because AI authorship and source were confounded. Stud
 
 > To our knowledge, this is the first study that measures a **dose–response of AI writing assistance** on phishing-detector false alarms using **paired, placeholder-locked versions of the same real legitimate emails**. It **separates** assistance, AI-authored content and source shift, and it evaluates mitigations **two-sidedly** against modern real phishing and AI-rewritten phishing under a **pre-registered** protocol.
 
-"To our knowledge" stays in the paper, and the claim is re-checked right before submission.
+**Update 2026-12-19 (D078).** The statement above is no longer used. Paul et al. (Research Square preprint 10.21203/rs.3.rs-11841610/v1, 10 December 2026) also measure false alarms on AI-generated and AI-edited legitimate email. The paper makes no claim to be the first; its Discussion (Table 17) states what is different: no email labelled as AI-written in training, each version tested against its own original from an unseen source, text format held equal, and mitigations checked on other human email.
 
 ## 7. What we do NOT claim (honest prior art)
 
