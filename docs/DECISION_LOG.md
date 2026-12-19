@@ -617,3 +617,8 @@ None of these may be scored before N20.
 - **Text.** Table 10 now shows the baseline of the pairs (43.0% and 53.6% for PE1) and the joint intervals; test statistics of PE1; what the clustered test assumes; phishing shares named as assumed scenarios; primary and descriptive tables labelled.
 - **No change needed.** Several comments asked for statements that the paper already makes (L4 is a replacement, the trend is not a dose-response curve, the format-matched D5 result is inconclusive, terms defined once, what can be repeated). The review had no access to the supporting files or the repository.
 - **Numbering.** The ratings of the two outside raters (D074), if they arrive, become deviation 33.
+
+## D077 — 2026-12-19 — Size of the validation set compared with other studies; two missing references added
+- **Why.** The owner asked whether other studies set a threshold on as few as 143 legitimate emails.
+- **Found.** CyberCane (arXiv 2604.23563) uses 240 to 409 and ConformalGuard (arXiv 2610.14365) about 2,000; the second recommends at least 1,000. Our 143 is fewer. Neither study tests AI-assisted legitimate email.
+- **Paper.** Both are now cited in Related work and in the Limitations, which state this comparison. CyberCane was in our literature notes but not in the paper. The joint intervals under R2, whose threshold rests on 743 legitimate emails, are now in the main text; both conclusions hold there. No new analysis and no changed value.
