@@ -261,10 +261,13 @@ Reported performance in security can be inflated by the way an evaluation is bui
 \subsection*{Gap}
 Most of the work above asks whether detectors find AI-written phishing, or whether a text was written by an AI. Four gaps remain for legitimate email. First, where AI-written legitimate email was tested, the comparison was usually between separate corpora, so AI writing could not be separated from source, genre, length and text format. Second, the study that did edit human emails with AI took most of them from the source of its training data, and all its detectors had learned from AI-written phishing. Third, AI assistance was usually treated as present or absent, whereas in practice it ranges from a corrected comma to a message the sender never wrote. Fourth, remedies were rarely checked for what they cost: missed phishing, and new false alarms on human email from other sources. What is missing is a paired, graded test on held-out sources that measures how many false alarms AI assistance adds to those that a change of source already causes, on the same emails, with the interpretation of every outcome fixed before the results were known.
 
-\subsection*{Aims and hypotheses}
-We asked three questions. First, how do false alarms on legitimate email change with the email source, with AI editing of a given email, and with its replacement by an email that an AI composed? Second, can mitigations that were specified in advance reduce these false alarms without losing recall on human, AI-rewritten and modern phishing? Third, what do the results mean for filter operators, detector developers and people who write email with AI?
-
-The hypotheses were registered before any detector was trained (Materials and methods). For the first question, we expected false alarms to change monotonically with the level of AI assistance (hypothesis HD, tested by endpoint PE0) and to be higher on external than on in-source legitimate email (H2, descriptive). We further hypothesised that paraphrase-level rewriting leaves false alarms unchanged within $\pm$3 percentage points (H1, PE1), that replacing an email by one composed from the same subject line changes them (H3, PE2), that edits of single surface cues move detector scores in stated directions (H4), and that the conclusions on H1 and H3 also hold under multi-source training (H6). For the second question, we expected at least one mitigation to meet all three criteria specified in advance (H5, PE3). The pre-registration calls HD ``H0'' and its test ``dose--response''; we renamed both because the hypothesis predicts a change and the levels are ordered categories, not doses.
+\subsection*{Research questions}
+We asked three questions:
+\begin{enumerate}
+\item How do false alarms on legitimate email change with the email source, with AI editing of a given email, and with its replacement by an email that an AI composed?
+\item Can mitigations specified in advance reduce these false alarms without losing recall on human, AI-rewritten and modern phishing?
+\item What do the results mean for filter operators, detector developers and people who write email with AI?
+\end{enumerate}
 
 \subsection*{Contributions}
 The paper makes five contributions:
@@ -304,6 +307,9 @@ The study (Study 2) is a pre-registered paired experiment. Hypotheses, endpoints
 \caption{\textbf{Study design.} Legitimate emails from in-source and external corpora are transformed at graded levels of AI assistance (L1--L4) by two test-only generators and scored by six pre-specified detectors under two training regimes. Scores stay sealed until a single evaluation computes the pre-registered endpoints PE0--PE3. Asterisks mark the primary detectors; dashed outlines are exploratory. The diagram was drawn with code written with an AI assistant (see \emph{Use of AI tools}).}
 \label{fig1}
 \end{figure}
+
+\subsubsection*{Hypotheses}
+The hypotheses were registered before any detector was trained. For the first research question, we expected false alarms to change monotonically with the level of AI assistance (hypothesis HD, tested by endpoint PE0) and to be higher on external than on in-source legitimate email (H2, descriptive). We further hypothesised that paraphrase-level rewriting leaves false alarms unchanged within $\pm$3 percentage points (H1, PE1), that replacing an email by one composed from the same subject line changes them (H3, PE2), that edits of single surface cues move detector scores in stated directions (H4), and that the conclusions on H1 and H3 also hold under multi-source training (H6). For the second, we expected at least one mitigation to meet all three criteria specified in advance (H5, PE3). The pre-registration calls HD ``H0'' and its test ``dose--response''; we renamed both because the hypothesis predicts a change and the levels are ordered categories, not doses.
 
 \subsection*{Notation and estimands}
 Let $i$ index a parent email, $\ell$ the level of assistance (0 for the human original, 1 to 4 for L1 to L4) and $g$ the generator. A detector with score $s(x) \in [0,1]$ flags an email $x$ when the score reaches its threshold, so the decision on the version of parent $i$ at level $\ell$ by generator $g$ is
