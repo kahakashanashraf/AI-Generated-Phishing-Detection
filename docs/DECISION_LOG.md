@@ -664,3 +664,7 @@ None of these may be scored before N20.
 
 - The table comparing this study with earlier ones moved from the Discussion to Related work and is now Table 1; every later table number is one higher.
 - The labelled list of hypotheses became two paragraphs (three questions, then the registered hypotheses with the same labels). No hypothesis, endpoint or result changes.
+
+## D085 — 2026-12-21 — Deviations table moved out of the manuscript (owner)
+
+- The table that grouped the deviations is removed; the text gives the grouping and S1 Table lists every deviation. The count of post-result deviations in the text is corrected to 25-33.
