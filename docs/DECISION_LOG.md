@@ -649,3 +649,8 @@ None of these may be scored before N20.
 
 - Tze Hui Liew is no longer on the author list or in the release metadata. The corresponding author is not yet named; a placeholder for one new author is in the manuscript.
 - **Open.** Tell the removed author and keep the reply; assign CRediT roles; ethics determination is being arranged by Md Kishor Morol.
+
+## D082 — 2026-12-21 — CRediT roles assigned; five authors
+
+- The owner states that the removed author did no work on the study. No new author is added; the placeholder is removed.
+- CRediT roles as in `paper/ETHICS_AND_DECLARATIONS.md`; each author still confirms them. Corresponding author not yet named.

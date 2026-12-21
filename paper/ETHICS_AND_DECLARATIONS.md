@@ -33,22 +33,18 @@ covered by an institutional determination (to be arranged by Md Kishor Morol; co
 ## Author contributions (CRediT; required by PLOS ONE)
 Author order confirmed by the owner on 2026-11-28. Every listed author must meet the authorship criteria, which means a real contribution (for example review & editing), and must approve the final version. Fill in at least one role per author:
 
-| CRediT role | Dipra Das | Johora Bibi Juhi | Kahakashan Ashraf | Amit Dasgupta | Md Kishor Morol | [new author] |
-|---|---|---|---|---|---|---|
-| Conceptualization | | | | | | |
-| Methodology | | | | | | |
-| Software | | | | | | |
-| Validation (human validation raters) | | | | | | |
-| Formal analysis | | | | | | |
-| Investigation | | | | | | |
-| Data curation | | | | | | |
-| Writing – original draft | | | | | | |
-| Writing – review & editing | | | | | | |
-| Visualization | | | | | | |
-| Supervision | | | | | | |
-| Project administration | | | | | | |
+| CRediT role | Dipra Das | Johora Bibi Juhi | Kahakashan Ashraf | Amit Dasgupta | Md Kishor Morol |
+|---|---|---|---|---|---|
+| Conceptualization |  |  | x |  |  |
+| Software | x |  |  |  |  |
+| Validation | x | x |  |  |  |
+| Investigation | x | x |  | x |  |
+| Project administration |  |  | x |  |  |
+| Supervision |  |  | x |  |  |
+| Writing – original draft | x | x |  |  |  |
+| Writing – review & editing |  |  | x | x | x |
 
-In the human validation (§3.5), the raters are Dipra Das and Johora Bibi Juhi. Both should hold **Validation** and **Investigation**. The coordinator, Kahakashan Ashraf, holds **Supervision** (owner, 2026-11-29) and should hold **Project administration**. Amit Dasgupta reviews the writing and supports the literature search, so he should hold **Writing – review & editing** and, if the authors agree, **Investigation**.
+Assigned by the owner on 2026-12-21. Every author must confirm their own roles and approve the final version.
 
 ## Funding
 > The authors received no specific funding for this work.
