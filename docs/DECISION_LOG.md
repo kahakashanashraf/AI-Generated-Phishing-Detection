@@ -638,3 +638,9 @@ None of these may be scored before N20.
 - **What.** About 600 words of wording were cut in the Introduction, related work, Methods, Results and Discussion (repeated sentences, restated set-up, long lists). The text is formal and plain.
 - **Checked.** No number, result, claim, table, figure or reference was changed or added by this edit; each rewritten passage was checked for new numbers (none). The paper still compiles to 42 pages with no errors.
 - **Open.** A larger cut needs a content decision (moving exploratory analyses to supporting files), which is left to the owner.
+
+## D080 — 2026-12-21 — Ratings of the two outside raters received and reported (deviation 33)
+
+- **Received.** Both completed all 100 items, with the email texts unchanged, and declared that they rated alone without AI tools. The files were shared through separate Drive links and came back re-saved (.xlsm). One rater is a relative of an author; the paper says so.
+- **Result.** Plausible: 75 and 71 of 100, 70 for both (authors: 87). Agreement 94%, kappa 0.85. Phi-3.5-mini 48% plausible to both, Qwen2.5-7B 92%.
+- **Open.** The written ethics determination must cover the two raters.

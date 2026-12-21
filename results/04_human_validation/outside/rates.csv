@@ -1,0 +1,17 @@
+measure,generator,rater,source,n,count,share,ci95_low,ci95_high
+plausible,all,C,all,100,75,0.750000,0.656955,0.824548
+plausible,all,D,all,100,71,0.710000,0.614611,0.789852
+plausible,all,both,all,100,70,0.700000,0.604151,0.781051
+plausible,all,final_plausible_legitimate,all,100,87,0.870000,0.790196,0.922428
+plausible,phi-3.5-mini,C,all,50,28,0.560000,0.423060,0.688378
+plausible,phi-3.5-mini,D,all,50,25,0.500000,0.366445,0.633555
+plausible,phi-3.5-mini,both,all,50,24,0.480000,0.347971,0.614883
+plausible,phi-3.5-mini,final_plausible_legitimate,all,50,39,0.780000,0.647585,0.872461
+plausible,qwen2.5-7b,C,all,50,47,0.940000,0.837829,0.979385
+plausible,qwen2.5-7b,D,all,50,46,0.920000,0.811618,0.968450
+plausible,qwen2.5-7b,both,all,50,46,0.920000,0.811618,0.968450
+plausible,qwen2.5-7b,final_plausible_legitimate,all,50,48,0.960000,0.865399,0.988961
+"flagged by D2, plausible for both outside raters",all,both,EXT,36,34,0.944444,0.818553,0.984630
+"flagged by D2, plausible for both outside raters",all,both,IN,34,23,0.676471,0.508429,0.808684
+"flagged by D5, plausible for both outside raters",all,both,EXT,36,36,1.000000,0.903581,1.000000
+"flagged by D5, plausible for both outside raters",all,both,IN,34,20,0.588235,0.422216,0.736340

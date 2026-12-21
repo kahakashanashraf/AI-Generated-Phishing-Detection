@@ -33,6 +33,8 @@ SHEETS = [
     ("New detectors, seeds", REPO / "results/07c_detector_comparison/seed_spread.csv", "Rates of each single seed"),
     ("Local threshold", REPO / "results/07d_local_threshold/local_threshold.csv", "Threshold set on 50, 100 or 200 local human emails, all detectors (deviation 28)"),
     ("Combined detector", REPO / "results/07e_combined_detector/combined_detector.csv", "D5 with M2 and D6 with a local threshold, and each part alone (deviation 29)"),
+    ("Outside raters, agreement", REPO / "results/04_human_validation/outside/agreement.csv", "Two raters from outside the study, composed emails (deviation 33)"),
+    ("Outside raters, rates", REPO / "results/04_human_validation/outside/rates.csv", "Plausible shares by generator, and false alarms on emails plausible to both (deviation 33)"),
     ("Threshold stability", REPO / "results/07f_review_checks/r1_threshold_stability.csv", "D2 and D5 at other target rates and with resampled validation emails (deviation 30)"),
     ("Score shift", REPO / "results/07f_review_checks/r1_score_shift.csv", "Share of AI versions that score higher than their original"),
     ("Rated composed emails", REPO / "results/07f_review_checks/r2_rated_composed_emails.csv", "Counts of each rater, and false alarms by rating"),
