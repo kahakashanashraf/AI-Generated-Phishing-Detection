@@ -233,6 +233,28 @@ Few studies include legitimate email written with AI, and most do so as a side c
 
 The closest study is a preprint from December 2026~\cite{paul2026confounding}. Its detectors were trained on human email and AI-generated phishing, but not on AI-generated legitimate email. They flagged 91\% to 97\% of unseen legitimate emails from the same generator, and 1.1\% to 1.7\% after such emails were added to training. In an exploratory part, human legitimate emails edited with AI caused more false alarms as the share of new words grew. Three questions stay open: whether such false alarms also arise when no AI-written email is in the training data, how much AI assistance adds for the same email from an unseen source, and whether the cause is the wording or the restored text format. The Discussion compares the two studies.
 
+Table~\ref{table21} compares this study with the closest earlier ones whose full text we could read. We searched for such studies until 19 December 2026. The search was not systematic, so others may exist.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{\textbf{This study and the closest earlier studies that include AI-assisted legitimate email.}}
+\begin{tabular}{|p{0.95in}|p{1.3in}|p{1.15in}|p{0.95in}|p{0.8in}|p{0.8in}|}
+\hline
+\textbf{Study} & \textbf{AI-assisted legitimate email} & \textbf{Change measured against the email's own original} & \textbf{Text format held equal} & \textbf{Human email from an unseen source} & \textbf{Remedy judged on false alarms and recall} \\ \thickhline
+Opara et al.~\cite{opara2025stylometry} & 63 composed emails & No & No & No & No \\ \hline
+Toth et al.~\cite{toth2026phishfuzzer} & Six variants per seed email, differing in length and named entities & No; consistency across variants & No & No training set (zero-shot LLMs) & No \\ \hline
+Hakim et al.~\cite{hakim2026cybercane} & Mixed with human email in one corpus & No & No & Yes & Yes, for source shift \\ \hline
+Liu et al.~\cite{liu2025pimref} & 500 rewritten emails & No & No & Yes & No \\ \hline
+Paul et al.~\cite{paul2026confounding} & Composed; edited, grouped by share of new words & Rates of originals shown; change not tested & In part (one check without capitals and punctuation) & Yes & Yes \\ \hline
+This study & Proofread, polished, rewritten and composed & Yes, paired test & Yes & Yes & Yes \\ \hline
+\end{tabular}
+\begin{flushleft} Entries describe what each publication reports about legitimate email; the studies had other main aims.
+\end{flushleft}
+\label{table21}
+\end{table}
+
 \subsubsection*{Methods for a fair test}
 Reported performance in security can be inflated by the way an evaluation is built. Sampling bias, data snooping, spurious correlations and inappropriate baselines are widespread in papers on learning-based security systems~\cite{arp2022dos}, malware classifiers look better than they are when the training and test data violate the constraints of time and of realistic class proportions~\cite{pendlebury2019tesseract}, and data leakage is a common cause of irreproducible results across fields that use machine learning~\cite{kapoor2023leakage}. Behavioural tests with invariance and directional expectations~\cite{ribeiro2020checklist}, contrast sets~\cite{gardner2020contrast} and counterfactually augmented data~\cite{kaushik2020cad} provide the basis for the paired edits we use. Preregistration separates predictions from explanations made after the fact~\cite{nosek2018preregistration}, and equivalence tests allow a study to support the absence of a relevant effect instead of merely failing to detect one~\cite{lakens2018equivalence}. Equivalence tests remain rare in phishing detection, and criteria fixed in advance have appeared only recently~\cite{hakim2026cybercane,ge2026spamrewrites}. We use both.
 
@@ -240,22 +262,9 @@ Reported performance in security can be inflated by the way an evaluation is bui
 Most of the work above asks whether detectors find AI-written phishing, or whether a text was written by an AI. Four gaps remain for legitimate email. First, where AI-written legitimate email was tested, the comparison was usually between separate corpora, so AI writing could not be separated from source, genre, length and text format. Second, the study that did edit human emails with AI took most of them from the source of its training data, and all its detectors had learned from AI-written phishing. Third, AI assistance was usually treated as present or absent, whereas in practice it ranges from a corrected comma to a message the sender never wrote. Fourth, remedies were rarely checked for what they cost: missed phishing, and new false alarms on human email from other sources. What is missing is a paired, graded test on held-out sources that measures how many false alarms AI assistance adds to those that a change of source already causes, on the same emails, with the interpretation of every outcome fixed before the results were known.
 
 \subsection*{Aims and hypotheses}
-This study has three aims:
-\begin{enumerate}
-\item measure how false alarms on legitimate email change with the email source, with AI editing of a given email, and with the replacement of an email by one that an AI composed;
-\item test whether pre-specified mitigations reduce those false alarms without losing recall on human, AI-rewritten and modern phishing;
-\item turn whichever pattern the data support into guidance for filter operators, detector developers and people who write email with AI.
-\end{enumerate}
-The hypotheses and endpoints were pre-registered (Materials and methods):
-\begin{itemize}
-\item[HD] (PE0, ordered trend) False alarms on legitimate email change monotonically with the level of AI assistance. The pre-registration calls this hypothesis H0 and the test dose--response. We renamed both, because the hypothesis predicts a change and is not a null hypothesis, and because the levels are ordered categories and not doses.
-\item[H1] (PE1) Paraphrase-level rewriting leaves false alarms unchanged within $\pm$3 percentage points.
-\item[H2] (descriptive) False alarms are higher on external than on in-source legitimate email.
-\item[H3] (PE2) Replacing an email by one that an LLM composes from the same subject line changes false alarms.
-\item[H4] (mechanism) Cue interventions change detector scores in pre-stated directions.
-\item[H5] (PE3) At least one mitigation meets all three pre-specified criteria.
-\item[H6] The PE1 and PE2 conclusions hold under multi-source training.
-\end{itemize}
+We asked three questions. First, how do false alarms on legitimate email change with the email source, with AI editing of a given email, and with its replacement by an email that an AI composed? Second, can mitigations that were specified in advance reduce these false alarms without losing recall on human, AI-rewritten and modern phishing? Third, what do the results mean for filter operators, detector developers and people who write email with AI?
+
+The hypotheses were registered before any detector was trained (Materials and methods). For the first question, we expected false alarms to change monotonically with the level of AI assistance (hypothesis HD, tested by endpoint PE0) and to be higher on external than on in-source legitimate email (H2, descriptive). We further hypothesised that paraphrase-level rewriting leaves false alarms unchanged within $\pm$3 percentage points (H1, PE1), that replacing an email by one composed from the same subject line changes them (H3, PE2), that edits of single surface cues move detector scores in stated directions (H4), and that the conclusions on H1 and H3 also hold under multi-source training (H6). For the second question, we expected at least one mitigation to meet all three criteria specified in advance (H5, PE3). The pre-registration calls HD ``H0'' and its test ``dose--response''; we renamed both because the hypothesis predicts a change and the levels are ordered categories, not doses.
 
 \subsection*{Contributions}
 The paper makes five contributions:
@@ -922,28 +931,6 @@ The amount of change matters as well. False alarms rose with the measured change
 The zero-shot judge (D6) did not share this pattern. It flagged far fewer human emails than the trained detectors and flagged composed emails less often than their originals. The false alarms therefore seem to come from what the trained detectors learned from their corpora, and not from AI-written text as such; adding more corpora (R2) did not remove them. The fine-tuned version of the same model (D9) supports part of this reading: after training on our corpus it flagged about four times as many human Enron emails and thirteen times as many composed emails, so training brought in most of the false alarms. But it flagged composed email only slightly more often than human email, so the composition effect was much weaker than in the classifiers. We did not test why; a large model may have seen much formal legitimate text, and D9 also differs from D6 in its 4-bit weights and shorter email window. The judge has a security side as well: its recall on AI-rewritten phishing (91\% to 93\%) was slightly lower than on human phishing (96\%), and a detector that trusts AI style more could let AI-written phishing pass.
 
 \subsection*{Comparison with earlier studies}
-Table~\ref{table21} compares this study with the closest earlier ones whose full text we could read. We searched for such studies until 19 December 2026. The search was not systematic, so others may exist.
-
-\begin{table}[!ht]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\caption{\textbf{This study and the closest earlier studies that include AI-assisted legitimate email.}}
-\begin{tabular}{|p{0.95in}|p{1.3in}|p{1.15in}|p{0.95in}|p{0.8in}|p{0.8in}|}
-\hline
-\textbf{Study} & \textbf{AI-assisted legitimate email} & \textbf{Change measured against the email's own original} & \textbf{Text format held equal} & \textbf{Human email from an unseen source} & \textbf{Remedy judged on false alarms and recall} \\ \thickhline
-Opara et al.~\cite{opara2025stylometry} & 63 composed emails & No & No & No & No \\ \hline
-Toth et al.~\cite{toth2026phishfuzzer} & Six variants per seed email, differing in length and named entities & No; consistency across variants & No & No training set (zero-shot LLMs) & No \\ \hline
-Hakim et al.~\cite{hakim2026cybercane} & Mixed with human email in one corpus & No & No & Yes & Yes, for source shift \\ \hline
-Liu et al.~\cite{liu2025pimref} & 500 rewritten emails & No & No & Yes & No \\ \hline
-Paul et al.~\cite{paul2026confounding} & Composed; edited, grouped by share of new words & Rates of originals shown; change not tested & In part (one check without capitals and punctuation) & Yes & Yes \\ \hline
-This study & Proofread, polished, rewritten and composed & Yes, paired test & Yes & Yes & Yes \\ \hline
-\end{tabular}
-\begin{flushleft} Entries describe what each publication reports about legitimate email; the studies had other main aims.
-\end{flushleft}
-\label{table21}
-\end{table}
-
 The study of Paul et al.~\cite{paul2026confounding} was posted on 10 December 2026, after our protocol had been archived (28 November) and a week before our results were computed. Both studies find that composed email causes far more false alarms than edited email. Our results add three points. First, they explain the false alarms by training data in which AI style was tied to phishing. Our trained detectors (D1--D5) learned from no email labelled as AI-written, in either class, and false alarms still rose. A few training emails are recent enough to contain unlabelled AI writing (at most 105 of 1,418 under R1), but their share is similar in both classes (9\% of the legitimate and 6\% of the phishing emails). A missing class of AI-written legitimate email can therefore make the problem worse, but the problem does not need a training set in which AI-written email is mostly phishing. Second, their unedited test emails came from the same corpus as the training data, and at most 2.1\% were flagged. Ours came from an unseen source, and 42\% and 54\% were flagged before any AI was used, so the threshold and the text format decide much of what looks like an effect of AI there. Third, the remedies differ in their side effects. Adding AI-written legitimate email worked well in their study, with false alarms below 3\% on two other human corpora, although the loss of phishing recall exceeded their limit. The closest mitigation here, balanced AI exposure (M5), lowered D5's false alarms on composed email (98.0\% to 25.6\%) with recall inside our limit, but raised them on human email from 53.8\% to 62.8\% (Enron) and from 52.0\% to 85.8\% (Clinton). The data, generators and thresholds differ, so we cannot say which of these explains the difference. It does show that a remedy should be checked on human email from other sources before it is adopted.
 
 Our source shift agrees with earlier work. At a 1\% target, detectors calibrated on older public mail flagged 20\% to 23\% of the legitimate email in a newer corpus, and the authors attributed this to the change in legitimate mail and not to LLM authorship~\cite{hakim2026cybercane}. We also find that source shift comes first, and that rewriting changed almost no decision in source. The paired test shows, in addition, that AI assistance adds false alarms on external email beyond those caused by the source.

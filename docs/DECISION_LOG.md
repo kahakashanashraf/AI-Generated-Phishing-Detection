@@ -659,3 +659,8 @@ None of these may be scored before N20.
 
 - Roles added as given by the owner (data curation, formal analysis, visualization, methodology, resources). Each author still confirms them.
 - The data contact is planned at 4ELITE Research Lab (not an author); a placeholder is in the manuscript's Data availability section.
+
+## D084 — 2026-12-21 — Positioning table moved up; hypotheses written as prose (owner request)
+
+- The table comparing this study with earlier ones moved from the Discussion to Related work and is now Table 1; every later table number is one higher.
+- The labelled list of hypotheses became two paragraphs (three questions, then the registered hypotheses with the same labels). No hypothesis, endpoint or result changes.
