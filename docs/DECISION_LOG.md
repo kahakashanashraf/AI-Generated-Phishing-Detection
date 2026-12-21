@@ -668,3 +668,7 @@ None of these may be scored before N20.
 ## D085 — 2026-12-21 — Deviations table moved out of the manuscript (owner)
 
 - The table that grouped the deviations is removed; the text gives the grouping and S1 Table lists every deviation. The count of post-result deviations in the text is corrected to 25-33.
+
+## D086 — 2026-12-21 — Two tables written as text, two tables merged (owner)
+
+- The quality-filter table and the interpretation table are now text in Methods; the two local-threshold tables are one table. Same rules and values; 13 tables remain.
