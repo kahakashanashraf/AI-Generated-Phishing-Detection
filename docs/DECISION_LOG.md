@@ -672,3 +672,8 @@ None of these may be scored before N20.
 ## D086 — 2026-12-21 — Two tables written as text, two tables merged (owner)
 
 - The quality-filter table and the interpretation table are now text in Methods; the two local-threshold tables are one table. Same rules and values; 13 tables remain.
+
+## D087 — 2026-12-21 — Manuscript shortened; repetition removed (owner request)
+
+- Full read of the manuscript. Repeated statements, long justifications and repeated summaries were cut or shortened, mainly in Related work, Methods and Discussion (41 to 39 pages). No result, number, claim or deviation changes.
+- "Checks added before submission" is now "Further checks"; "What building the test already shows" is now "Lessons for study design".
