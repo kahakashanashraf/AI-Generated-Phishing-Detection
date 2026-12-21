@@ -644,3 +644,8 @@ None of these may be scored before N20.
 - **Received.** Both completed all 100 items, with the email texts unchanged, and declared that they rated alone without AI tools. The files were shared through separate Drive links and came back re-saved (.xlsm). One rater is a relative of an author; the paper says so.
 - **Result.** Plausible: 75 and 71 of 100, 70 for both (authors: 87). Agreement 94%, kappa 0.85. Phi-3.5-mini 48% plausible to both, Qwen2.5-7B 92%.
 - **Open.** The written ethics determination must cover the two raters.
+
+## D081 — 2026-12-21 — Author list changed (owner decision)
+
+- Tze Hui Liew is no longer on the author list or in the release metadata. The corresponding author is not yet named; a placeholder for one new author is in the manuscript.
+- **Open.** Tell the removed author and keep the reply; assign CRediT roles; ethics determination is being arranged by Md Kishor Morol.
