@@ -17,7 +17,7 @@
 >
 > The authors had no special access privileges. The released code rebuilds every analysis cell from these sources and verifies it against the published file hashes. It regenerates the AI-assisted variants with the pinned model revisions, prompts, decoding settings and seeds.
 >
-> AI-generated rewrites of phishing emails are withheld to avoid releasing ready-to-use phishing text. Qualified researchers can request them for research use from [non-author contact: name, role and email of an EliteLab data contact who is not an author].
+> The AI-generated texts are not released. Versions of legitimate emails derive from third-party emails with personal details; they can be regenerated with the released code, though not byte for byte. Rewrites of phishing emails are withheld to avoid releasing ready-to-use phishing text. Qualified researchers can request them for research use from [non-author contact: name, role and email of an EliteLab data contact who is not an author].
 
 ## Why this form satisfies the policy (internal notes, not for submission)
 

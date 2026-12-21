@@ -677,3 +677,9 @@ None of these may be scored before N20.
 
 - Full read of the manuscript. Repeated statements, long justifications and repeated summaries were cut or shortened, mainly in Related work, Methods and Discussion (41 to 39 pages). No result, number, claim or deviation changes.
 - "Checks added before submission" is now "Further checks"; "What building the test already shows" is now "Lessons for study design".
+
+## D088 — 2026-12-21 — Pre-submission review comments (owner)
+
+- Conclusion: restored three limits cut in D087 (format-matched values reported per detector, composed emails differ in more than authorship, results conditional on threshold and quality filters).
+- Abstract names the quality filters. Limitations note that pooled phishing recall rests mostly on LLMGen. Data availability now matches Methods on which generated texts are not released.
+- No result, number or claim changes.
