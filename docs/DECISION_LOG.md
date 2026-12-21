@@ -654,3 +654,8 @@ None of these may be scored before N20.
 
 - The owner states that the removed author did no work on the study. No new author is added; the placeholder is removed.
 - CRediT roles as in `paper/ETHICS_AND_DECLARATIONS.md`; each author still confirms them. Corresponding author not yet named.
+
+## D083 — 2026-12-21 — CRediT roles completed; data contact marked
+
+- Roles added as given by the owner (data curation, formal analysis, visualization, methodology, resources). Each author still confirms them.
+- The data contact is planned at 4ELITE Research Lab (not an author); a placeholder is in the manuscript's Data availability section.

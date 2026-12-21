@@ -36,11 +36,16 @@ Author order confirmed by the owner on 2026-11-28. Every listed author must meet
 | CRediT role | Dipra Das | Johora Bibi Juhi | Kahakashan Ashraf | Amit Dasgupta | Md Kishor Morol |
 |---|---|---|---|---|---|
 | Conceptualization |  |  | x |  |  |
-| Software | x |  |  |  |  |
-| Validation | x | x |  |  |  |
+| Data curation | x |  |  | x |  |
+| Formal analysis | x | x |  |  |  |
 | Investigation | x | x |  | x |  |
+| Methodology |  | x | x |  |  |
 | Project administration |  |  | x |  |  |
+| Resources | x |  |  |  |  |
+| Software | x |  |  |  |  |
 | Supervision |  |  | x |  |  |
+| Validation | x | x |  |  |  |
+| Visualization | x |  |  |  |  |
 | Writing – original draft | x | x |  |  |  |
 | Writing – review & editing |  |  | x | x | x |
 
