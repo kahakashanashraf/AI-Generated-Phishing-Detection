@@ -683,3 +683,8 @@ None of these may be scored before N20.
 - Conclusion: restored three limits cut in D087 (format-matched values reported per detector, composed emails differ in more than authorship, results conditional on threshold and quality filters).
 - Abstract names the quality filters. Limitations note that pooled phishing recall rests mostly on LLMGen. Data availability now matches Methods on which generated texts are not released.
 - No result, number or claim changes.
+
+## D089 — 2026-12-23 — Automatic pre-submission review checked against code and results (owner)
+
+- About 130 comments were checked. Most came from equations, minus signs and references that the tool could not read, or asked for detail that is in the repository. The claim that prompts name the label is wrong (prompts in phishbench/generation.py do not).
+- Changes: language tool named; categorical-level model of PE0 reported in Results; three statements softened. No result or claim changes.
