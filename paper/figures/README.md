@@ -1,7 +1,7 @@
 # Figures
 
-Only figures that a reader needs are in the main text (D044). All of them are drawn by code (D045), so every number can be traced
-to a committed result file.
+Only figures that a reader needs are in the main text (D044). Figs 2–7 and S1–S2 are drawn by code (D045), so every number can be
+traced to a committed result file. Fig 1 is a diagram drawn in Figma (D091); its numbers also come from committed result files.
 
 | Figure | What | How it is made |
 |---|---|---|
@@ -10,9 +10,10 @@ to a committed result file.
 | **Figs 4–7** | False alarms by level, PE1/PE2 (with the format-matched rows), mitigations, cue interventions | Notebook 08, from the committed results |
 | **S1–S2 Fig** | Design-stage power; email length by source | `python scripts/make_data_figures.py` |
 
-Notebook 08 draws Figs 1–3 and S1–S2 again in the pinned image with the same code. TIFF: LZW, 300 dpi, at most 7.5 x 8.75 in, Arial 8–9 pt.
-`Fig1_study_design.svg` is an editable vector copy for Figma, Inkscape or draw.io; if it is edited by hand, export a PNG that is 2250 px
-wide, run `python scripts/to_plos_tiff.py in.png Fig1.tif`, and say so in the legend. Check every TIFF with PLOS's PACE tool before submission.
+Notebook 08 draws Figs 2–3 and S1–S2 again in the pinned image with the same code (its Fig 1 is the older code layout, not the
+Figma figure). TIFF: LZW, 300 dpi, at most 7.5 x 8.75 in, Arial 8–9 pt.
+`Fig1_study_design.svg` is the source pasted into Figma; if Fig 1 is changed, change it in Figma, export again, run
+`python scripts/to_plos_tiff.py in.png Fig1.tif`, and say so in the legend. Check every TIFF with PLOS's PACE tool before submission.
 
 ## AI use in figures (PLOS policy, checked 2026-11-30)
 
