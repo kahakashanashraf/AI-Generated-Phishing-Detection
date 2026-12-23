@@ -1,14 +1,15 @@
 # Figures
 
-Only figures that a reader needs are in the main text (D044). Figs 2–7 and S1–S2 are drawn by code (D045), so every number can be
+Only figures that a reader needs are in the main text (D044). Figs 2–6 and S1–S3 are drawn by code (D045), so every number can be
 traced to a committed result file. Fig 1 is a diagram drawn in Figma (D091); its numbers also come from committed result files.
 
 | Figure | What | How it is made |
 |---|---|---|
 | **Fig 1** | Study design, shown with one invented email | Drawn in Figma (D091, D092): `Fig1_study_design.svg` is laid out at print size (540 pt = 7.5 in, all text 8–9 pt Arial, converted to outlines because Figma has no Arial), with the flag rates of Table 14; it was pasted into Figma, exported at 5x and resized to 2250 px at 300 dpi; the TIFF is LZW. The email text is invented and marked as such in the figure. The Figma file is in the owner's Figma drafts. `make_data_figures.py` skips Fig 1 unless run with `--fig1`, which writes the older code layout (`fig_design`) instead. |
 | **Figs 2–3** | Reasons for exclusion; measured change | `python scripts/make_data_figures.py` |
-| **Figs 4–7** | False alarms by level, PE1/PE2 (with the format-matched rows), mitigations, cue interventions | Notebook 08, from the committed results |
+| **Figs 4–6** | False alarms by level, PE1/PE2 (with the format-matched rows), mitigations | Notebook 08, from the committed results |
 | **S1–S2 Fig** | Design-stage power; email length by source | `python scripts/make_data_figures.py` |
+| **S3 Fig** | Cue interventions (Fig 7 until D094) | Notebook 08 writes it as `Fig7_cue_interventions`; `S3_Fig_cue_interventions.{png,tif}` here is that file, renamed |
 
 Notebook 08 draws Figs 2–3 and S1–S2 again in the pinned image with the same code (its Fig 1 is the older code layout, not the
 Figma figure). TIFF: LZW, 300 dpi, at most 7.5 x 8.75 in, Arial 8–9 pt.

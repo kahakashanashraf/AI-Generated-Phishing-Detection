@@ -708,3 +708,9 @@ None of these may be scored before N20.
 
 - All statements about Paul et al. were checked against the full preprint PDF. Training data, the 91–97% and 1.1–1.7% rates, the recall loss against their 1.0-point limit, the 0.63% and 2.61% rates on SpamAssassin and CEAS-08, the source of the edited emails, the lowercase/no-punctuation check and the exploratory status of the edited-email part all match.
 - One number changed: their unedited human emails from the training corpus were flagged at up to 2.08% (their Table 28) but up to 2.59% in their Table 13, so "at most 2.1%" now reads "at most 2.6%".
+
+## D094 — 2026-12-23 — Paper shortened; S9 File added (owner)
+
+- The owner judged the 40-page draft too long. After a comparison with six related papers (two in PLOS ONE), the main text was cut from about 19,100 to 15,400 words (40 to 35 pages). No result, number, citation, deviation or claim was removed; text that repeated table values was cut, and detail moved to supporting information.
+- New S9 File (further methods and results): the full methods of the exploratory and post hoc analyses, the clustered McNemar comparison and its simulation, the claims fixed in advance, rater agreement, and the full secondary, exploratory and sensitivity results. The main text keeps a short summary of each and points to S9 File.
+- The detector settings (old Table 4) are now Table K in S4 File, and the cue-intervention figure (old Fig 7) is S3 Fig. Main tables are renumbered (Tables 1–12); S2 File and `paper/REFORMS_CHECKLIST.md` cite the new numbers. The re-rating of the Mistral-7B sample stays stated in the main text.

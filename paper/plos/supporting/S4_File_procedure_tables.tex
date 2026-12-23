@@ -224,4 +224,22 @@ D5 with M5 & R1 & 304 & 0.9987 (0.9981--0.9991) & 0.0007 (0.0005--0.0031) & 99.4
 \label{tabval}
 \end{table}
 
+\begin{table}[!ht]\small
+\centering
+\caption{\textbf{Detectors, fixed in advance.} D2 and D5 are primary. The same text (subject followed by body) is the only input of every detector.}
+\begin{tabular}{|l|p{2.0in}|p{3.1in}|}
+\hline
+\textbf{ID} & \textbf{Model} & \textbf{Setting} \\ \thickhline
+D1 & TF-IDF logistic regression & word 1--2-grams, up to 120,000 features, minimum document frequency 2, maximum document frequency 0.98, sublinear term frequency; $C \in \{0.1, 1, 10\}$ by train-only grouped 5-fold CV (average precision) \\ \hline
+D2 & TF-IDF linear SVM & same features; squared-hinge loss; sigmoid (Platt) calibration with 3 folds; balanced class weights \\ \hline
+D3 & TF-IDF complement naive Bayes & same features; $\alpha \in \{0.1, 0.5, 1\}$ by inner CV \\ \hline
+D4 & DistilBERT-base-uncased & as D5, with 2 epochs \\ \hline
+D5 & RoBERTa-base & 256 tokens (128 head + 128 tail); learning rate $2\times10^{-5}$; batch 16; 4 epochs, keeping the epoch with the highest validation average precision; weight decay 0.01; 6\% warm-up; 5 seeds, ensemble mean probability \\ \hline
+D6 & Granite-3.1-8B-Instruct & zero-shot; the score is the sigmoid of the difference between the log-sum-exp first-token logits of ``phishing'' and of ``legitimate'' (all casing and leading-space variants) \\ \hline
+\end{tabular}
+\begin{flushleft} Seeds 2026 to 2030. Enron and the 2022--2025 Nazario archives are excluded from every training set. Thresholds use the validation set of the same regime only. CV, cross-validation.
+\end{flushleft}
+\label{tabdet}
+\end{table}
+
 \end{document}
