@@ -703,3 +703,8 @@ None of these may be scored before N20.
 
 - Fig 1 was redrawn at print size so that all text is 8–9 pt Arial (PLOS requires 8–12 pt Arial, Times or Symbol); the text block under the diagram moved to the legend. Same content and rates as D091.
 - The Use of AI tools paragraph now matches the owner's Overleaf version. The Fig 1 legend states that its layout and example email were made with an AI assistant. One sentence in Related work reads "transfer unevenly" instead of "transfer poorly".
+
+## D093 — 2026-12-23 — Paul et al. statements checked against their full text (owner)
+
+- All statements about Paul et al. were checked against the full preprint PDF. Training data, the 91–97% and 1.1–1.7% rates, the recall loss against their 1.0-point limit, the 0.63% and 2.61% rates on SpamAssassin and CEAS-08, the source of the edited emails, the lowercase/no-punctuation check and the exploratory status of the edited-email part all match.
+- One number changed: their unedited human emails from the training corpus were flagged at up to 2.08% (their Table 28) but up to 2.59% in their Table 13, so "at most 2.1%" now reads "at most 2.6%".
