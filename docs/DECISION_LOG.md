@@ -693,3 +693,8 @@ None of these may be scored before N20.
 
 - Second LeapSpace pass, partly on the version before D089. Equation, minus-sign and reference artefacts and requests for detail kept in the repository were not taken up; the kappa target of 0.6 matches the pre-registration.
 - Nine statements narrowed (HD reading, M6 threshold trade-off, field claim on equivalence tests, exploratory and interpretive wording). No result or claim changes.
+
+## D091 — 2026-12-23 — Fig 1 redrawn in Figma (owner choice)
+
+- Fig 1 now follows one invented email through the four levels of AI assistance to the detectors, with the D2 and D5 flag rates per level from Table 14 (tau5, R1). The figure and legend say the email is invented. The owner chose this layout from several drafts.
+- Drawn in Figma from an SVG and exported at 4x; make_data_figures.py no longer overwrites Fig 1 unless run with --fig1. The PE0 label in the older code layout reads "PE0: trend". No result changes.

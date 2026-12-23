@@ -5,9 +5,9 @@ to a committed result file.
 
 | Figure | What | How it is made |
 |---|---|---|
-| **Fig 1** | Study design | `python scripts/make_data_figures.py` (`fig_design` in `phishbench/figures.py`); the counts are read from `results/` |
+| **Fig 1** | Study design, shown with one invented email | Drawn in Figma (2026-12-23): an SVG (`Fig1_study_design.svg`; counts read from `results/` with `phishbench.figures.design_counts`, flag rates from Table 14) was pasted into Figma as editable layers and exported at 4x (3000 px, 400 dpi); the TIFF is LZW. The email text is invented and marked as such in the figure. The Figma file is in the owner's Figma drafts. `make_data_figures.py` skips Fig 1 unless run with `--fig1`, which writes the older code layout (`fig_design`) instead. |
 | **Figs 2–3** | Reasons for exclusion; measured change | `python scripts/make_data_figures.py` |
-| **Figs 4–7** | Dose–response, PE1/PE2 (with the format-matched rows), mitigations, cue interventions | Notebook 08, from the committed results |
+| **Figs 4–7** | False alarms by level, PE1/PE2 (with the format-matched rows), mitigations, cue interventions | Notebook 08, from the committed results |
 | **S1–S2 Fig** | Design-stage power; email length by source | `python scripts/make_data_figures.py` |
 
 Notebook 08 draws Figs 1–3 and S1–S2 again in the pinned image with the same code. TIFF: LZW, 300 dpi, at most 7.5 x 8.75 in, Arial 8–9 pt.

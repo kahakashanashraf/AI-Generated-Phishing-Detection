@@ -17,6 +17,8 @@ from phishbench import figures  # noqa: E402
 out = REPO / "paper" / "figures"
 print("font:", figures.set_style())
 for name, fig in figures.draw_all(REPO / "results").items():
+    if name.startswith("Fig1_") and "--fig1" not in sys.argv:   # Fig 1 is the Figma export (paper/figures/README.md)
+        continue
     w, h = fig.get_size_inches()
     assert 2.63 <= w <= 7.5 + 1e-6 and h <= 8.75 + 1e-6, (name, w, h)
     fig.savefig(out / f"{name}.png", dpi=150, facecolor="white")

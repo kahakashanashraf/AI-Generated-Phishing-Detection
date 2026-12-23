@@ -158,7 +158,7 @@ def fig_design(results):
     # 4 evaluation
     stage(4, 466, 198, "One confirmatory evaluation of sealed scores")
     box(20, 500, 710, 28, "", ("Score files are hashed (SHA-256) when written and opened once, after the analysis code was fixed",), grey)
-    for i, (t, ls, fill) in enumerate((("PE0: dose–response", ("trend from L0 to L4",), green),
+    for i, (t, ls, fill) in enumerate((("PE0: trend", ("average change from L0 to L4",), green),
                                        ("PE1: rewriting", ("L3 against L0, ±3 points", f"{k['PE1_pairs']} pairs, {PE_PARENTS['PE1']:,} parents"), blue),
                                        ("PE2: composition", ("L4 against L0", f"{k['PE2_pairs']} pairs, {PE_PARENTS['PE2']:,} parents"), orange),
                                        ("PE3: mitigations", ("fewer false alarms,", "recall kept within 2 points"), white))):
