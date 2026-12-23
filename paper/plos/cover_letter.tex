@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+
+\begin{document}
+
+\pending{date of submission}
+
+The Editors\\
+PLOS ONE
+
+Dear Editors,
+
+We submit our manuscript \textbf{``AI-assisted writing and false phishing alarms: A pre-registered paired evaluation''} for consideration as a Research Article in PLOS ONE.
+
+Many people now proofread, polish or rewrite their own legitimate email with large language models. Phishing detectors, however, are mostly trained on human-written mail. If such a detector treats AI-assisted style as suspicious, it flags honest senders and adds alerts that analysts must review. Earlier work has asked mainly whether detectors still find phishing written by AI. Few studies have asked whether they wrongly flag legitimate email that a person wrote with AI help, and none, to our knowledge, has tested the change on the same emails, at graded levels of assistance, on a source the detectors did not learn from.
+
+We ran a pre-registered paired experiment. Emails from the Enron corpus were proofread, polished or rewritten by two open language models, or replaced by new emails composed from the same subject line. Six detectors scored every version, and false alarms were compared within each original email. The main findings are:
+\begin{itemize}
+\item A change of email source caused many false alarms before any AI was used: the two primary detectors flagged 42\% and 54\% of the unedited Enron emails, against 10\% and 12\% in source.
+\item Rewriting added 7.6 and 15.4 percentage points. With the text format held equal, the second effect fell to 3.5 points, so for one detector most of the apparent AI effect came from restored capital letters and punctuation.
+\item Emails composed by an AI from the same subject were flagged at 94\% and 98\%.
+\item Two of six mitigations met our pre-specified criteria for one detector, but both raised false alarms on human email from another source.
+\end{itemize}
+
+We believe the study suits PLOS ONE because its value lies in the soundness of its methods and the transparency of its reporting. Hypotheses, endpoints, tests and the claim for each outcome were archived before any detector was trained (doi:10.5281/zenodo.24627572). Every later change is listed as a dated deviation, and exploratory analyses are kept apart from confirmatory ones. Negative results are reported in full. The code, the per-email decisions and all text-free results are public; the email texts themselves are third-party data and are not redistributed, and generated phishing text is withheld for safety, with an access route described in the Data Availability statement.
+
+The manuscript has not been published and is not under consideration elsewhere. All authors have approved the submission. Two volunteers outside the author team rated generated emails; the ethics determination is given in the manuscript (\pending{committee name, reference number and date}). The authors declare no competing interests (\pending{confirm}), and the study received no specific funding (\pending{confirm}). The use of AI tools in preparing the code and the manuscript is described in a separate section of the manuscript.
+
+Thank you for considering our work.
+
+Yours sincerely,
+
+\pending{corresponding author: name, affiliation, email}\\
+on behalf of all authors: Dipra Das, Johora Bibi Juhi, Kahakashan Ashraf, Amit Dasgupta and Md Kishor Morol
+
+\end{document}
