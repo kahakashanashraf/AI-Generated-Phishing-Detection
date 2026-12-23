@@ -688,3 +688,8 @@ None of these may be scored before N20.
 
 - About 130 comments were checked. Most came from equations, minus signs and references that the tool could not read, or asked for detail that is in the repository. The claim that prompts name the label is wrong (prompts in phishbench/generation.py do not).
 - Changes: language tool named; categorical-level model of PE0 reported in Results; three statements softened. No result or claim changes.
+
+## D090 — 2026-12-23 — Second automatic review checked (owner)
+
+- Second LeapSpace pass, partly on the version before D089. Equation, minus-sign and reference artefacts and requests for detail kept in the repository were not taken up; the kappa target of 0.6 matches the pre-registration.
+- Nine statements narrowed (HD reading, M6 threshold trade-off, field claim on equivalence tests, exploratory and interpretive wording). No result or claim changes.
