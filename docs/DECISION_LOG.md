@@ -698,3 +698,8 @@ None of these may be scored before N20.
 
 - Fig 1 now follows one invented email through the four levels of AI assistance to the detectors, with the D2 and D5 flag rates per level from Table 14 (tau5, R1). The figure and legend say the email is invented. The owner chose this layout from several drafts.
 - Drawn in Figma from an SVG and exported at 4x; make_data_figures.py no longer overwrites Fig 1 unless run with --fig1. The PE0 label in the older code layout reads "PE0: trend". No result changes.
+
+## D092 — 2026-12-23 — Fig 1 at print size; AI-use statement as in Overleaf (owner)
+
+- Fig 1 was redrawn at print size so that all text is 8–9 pt Arial (PLOS requires 8–12 pt Arial, Times or Symbol); the text block under the diagram moved to the legend. Same content and rates as D091.
+- The Use of AI tools paragraph now matches the owner's Overleaf version. The Fig 1 legend states that its layout and example email were made with an AI assistant. One sentence in Related work reads "transfer unevenly" instead of "transfer poorly".
