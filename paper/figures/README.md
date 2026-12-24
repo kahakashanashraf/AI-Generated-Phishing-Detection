@@ -19,4 +19,4 @@ Figma figure). TIFF: LZW, 300 dpi, at most 7.5 x 8.75 in, Arial 8–9 pt.
 ## AI use in figures (PLOS policy, checked 2026-11-30)
 
 PLOS permits AI assistance in figure preparation if it is disclosed in the figure legend and the authors check the content
-(<https://journals.plos.org/plosone/s/ethical-publishing-practice>). The plotting code, and the layout and example email of Fig 1, were made with an AI assistant; each legend says so. No image was made with a generative image model.
+(<https://journals.plos.org/plosone/s/ethical-publishing-practice>). The plotting code was written with an AI assistant, and Fig 1 was drafted with one; the authors chose its design. Each legend says so. No image was made with a generative image model.
