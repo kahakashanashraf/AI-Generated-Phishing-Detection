@@ -28,6 +28,12 @@ def write(name, text):
     print("wrote", name, len(text))
 
 
+# Deviations whose text names no snapshot: the first Zenodo snapshot that contains them
+# (git tags v0.1-protocol for deviations 1-14 and v0.3-prescoring for 16 and 17).
+FIRST_SNAPSHOT = {**{n: "10.5281/zenodo.24627573" for n in range(1, 15)},
+                  16: "10.5281/zenodo.24653349", 17: "10.5281/zenodo.24653349"}
+
+
 def deviations():
     text = (REPO / "docs" / "PREREGISTRATION_V2.md").read_text(encoding="utf-8")
     sec = text[text.index("## 9. Deviations"):]
@@ -41,7 +47,7 @@ def deviations():
         summary = re.sub(r"[`*]", "", summary).rstrip(". ")
         zen = re.search(r"10\.5281/zenodo\.\d+", rest + body)
         rows.append({"number": int(num), "date": date, "timing": timing.rstrip("."), "summary": summary[0].upper() + summary[1:] + ".",
-                     "zenodo_doi": zen[0] if zen else ""})
+                     "zenodo_doi": zen[0] if zen else FIRST_SNAPSHOT.get(int(num), "")})
     assert [r["number"] for r in rows] == list(range(1, len(rows) + 1)), [r["number"] for r in rows]
     return rows
 

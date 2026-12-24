@@ -21,7 +21,8 @@ Supporting information for ``AI-assisted writing and false phishing alarms: A pr
 Qwen2.5-7B-Instruct & a09a3545 & float16 & test generator \\ \hline
 Phi-3.5-mini-instruct & 2fe19245 & float16 & test generator \\ \hline
 OLMo-2-1124-7B-Instruct & 470b1fba & float16 & training generator (M1, M5) \\ \hline
-Qwen2.5-14B-Instruct & cf98f3b3 & 4-bit NF4 & exploratory generator (E2) \\ \hline
+Qwen2.5-14B-Instruct & cf98f3b3 & 4-bit NF4 & exploratory generator (X2) \\ \hline
+Mistral-7B-Instruct-v0.3 & c170c708 & float16 & exploratory generator (X5) \\ \hline
 all-MiniLM-L6-v2 & 1110a243 & --- & similarity filter and measured change \\ \hline
 \end{tabular}
 \begin{flushleft} All generations used temperature 0.7, top-$p$ 0.95 and at most 2,048 new tokens, sampled with per-batch seeds. The manipulation check used the same embedder.
@@ -139,9 +140,10 @@ X5 & Does the result hold for another model family? & PE0 trend and paired chang
 Qwen2.5-7B (test) & 4,845 & 4,364 & 90.1 & placeholders changed (256), length ratio (138), low similarity (56) \\ \hline
 Phi-3.5-mini (test, two runs) & 4,845 & 3,663 & 75.6 & placeholders changed (665), length ratio (378), low similarity (75) \\ \hline
 OLMo-2-7B (training material) & 2,083 & 980 & 47.0 & placeholders changed (986), length ratio (69), low similarity (27) \\ \hline
-Qwen2.5-7B, Apache emails (E1) & 1,000 & 956 & 95.6 & placeholders changed (24), identical to input (9) \\ \hline
-Phi-3.5-mini, Apache emails (E1) & 1,000 & 735 & 73.5 & placeholders changed (197), identical to input (33) \\ \hline
-Qwen2.5-14B in 4-bit (E2) & 800 & 696 & 87.0 & placeholders changed (70), length ratio (17) \\ \hline
+Qwen2.5-7B, Apache emails (X1) & 1,000 & 956 & 95.6 & placeholders changed (24), identical to input (9) \\ \hline
+Phi-3.5-mini, Apache emails (X1) & 1,000 & 735 & 73.5 & placeholders changed (197), identical to input (33) \\ \hline
+Qwen2.5-14B in 4-bit (X2) & 800 & 696 & 87.0 & placeholders changed (70), length ratio (17) \\ \hline
+Mistral-7B (X5) & 4,000 & 3,292 & 82.3 & placeholders changed (379), length ratio (200), low similarity (108) \\ \hline
 \end{tabular}
 \begin{flushleft} The Phi-3.5-mini run continued once after a time limit; the two parts are combined. Each output may fail one filter only, the first one that applies.
 \end{flushleft}
