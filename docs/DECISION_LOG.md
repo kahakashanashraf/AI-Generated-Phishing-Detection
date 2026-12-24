@@ -720,3 +720,17 @@ None of these may be scored before N20.
 - The owner asked to continue the shortening of D094. The main text was cut from about 15,400 to 14,300 words (35 to 34 pages), mainly in Materials and methods, Results and Discussion; the Introduction and Related work are unchanged.
 - No result, citation, deviation or claim was removed. Text that repeated values given in a main table (Tables 6–10) was cut, the opening "Summary of findings" of the Discussion was dropped because the Conclusion states the same, and two passages that said the same thing twice (the human-validation rule; the Enron screening counts) were merged.
 - Moved to S9 File: details of the surface-format audit, the attrition counts of Phi-3.5-mini, the transformer optimiser settings, a note on the clustered McNemar statistic, and the equal-weight values of D5's format-matched rewriting effect. Table 4 now states that M6 sets a threshold for each target cell.
+
+## D096 — 2026-12-24 — Gaps found in a full read, fixed (owner)
+
+- A full read of the manuscript found no numerical or logical error. The owner approved ten small fixes:
+  - Table 3 named an undefined cell "E2"; it now names the Apache emails and the 400 Enron emails of X2.
+  - The Fig 1 caption cited Table 7 before Table 2 was cited; it now points to Results, so tables are cited in order.
+  - The sensitivity analyses S1–S7 could be read as supporting files; the text now says "sensitivity analysis S4" and so on, in main.tex and S9 File.
+  - The ranges of resampled false-positive rates (15–72% and 21–65%, and two in S9 File) are the middle 95% of the resamples; the text now says so.
+  - The abstract now says that the local threshold cost recall (299 words).
+  - Study 1: its notebooks and results are in the repository (`results/02_study1`).
+  - Why the lower-cased Enron compilation was kept: the format was found after generation (D043), so the source stayed and the format-matched analysis was added (deviation 22).
+  - The Introduction no longer calls the paired comparison "missing"; it says this study makes it on the same emails.
+  - The third provider of in-source rewrites is named as the corpus labels it ("randomapi").
+- Not fixed: the statsmodels version is not recorded anywhere in the repository.
