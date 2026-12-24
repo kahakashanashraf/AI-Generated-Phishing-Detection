@@ -734,3 +734,8 @@ None of these may be scored before N20.
   - The Introduction no longer calls the paired comparison "missing"; it says this study makes it on the same emails.
   - The third provider of in-source rewrites is named as the corpus labels it ("randomapi").
 - Not fixed: the statsmodels version is not recorded anywhere in the repository.
+
+## D097 — 2026-12-24 — statsmodels version recorded (owner)
+
+- The owner asked for the statsmodels version, which D096 could not find in the repository. A one-off private CPU kernel, `zz-statsmodels-probe`, ran with the pinned image (digest `fc720c15…`, no internet) and read the package versions: statsmodels 0.15.0, with Python, scikit-learn, transformers and torch as already reported. Notebooks 07 and 08 install nothing over the image, so this is the version behind the GEE models.
+- The manuscript now reads "statsmodels 0.15.0". The output is in `results/00_environment/statsmodels_probe.json`.
