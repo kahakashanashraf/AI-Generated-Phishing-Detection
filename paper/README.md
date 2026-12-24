@@ -8,7 +8,7 @@ The PLOS ONE submission **"AI-assisted writing and false phishing alarms: A pre-
 | `references.bib` | The bibliography (`main.tex` reads it as `../references`; on Overleaf it sits next to `main.tex`) |
 | `plos/cover_letter.tex` | Cover letter |
 | `plos/supporting/` | Supporting information S1 to S9 (see the captions at the end of `main.tex`) |
-| `figures/` | Fig 1 to Fig 3 and S1 to S3 Fig; Figs 4 to 6 are in `results/08_paper/figures/` (see `figures/README.md`) |
+| `figures/` | Fig 1 and S3 Fig as submitted, and local copies of Figs 2 and 3 and S1 and S2 Fig; the submitted Figs 2 to 6 and S1 and S2 Fig are the notebook 08 files in `results/08_paper/figures/` (see `figures/README.md`) |
 | `DATA_AVAILABILITY_STATEMENT.md` | The data availability statement and the reasons behind it |
 | `ETHICS_AND_DECLARATIONS.md`, `CORRESPONDING_AUTHOR_CHECKLIST.md` | Declarations and the items the authors must still complete |
 | `DATASET_LICENSES.md` | Source corpora and their terms (also S5 File) |
