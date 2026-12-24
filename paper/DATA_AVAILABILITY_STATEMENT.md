@@ -4,7 +4,7 @@
 
 ## Statement for the submission form and the manuscript
 
-> The analysis code, the pre-registration with all dated protocol deviations, the exact notebooks run, and every text-free study datum are publicly available on Zenodo (concept DOI 10.5281/zenodo.24627572; the version for this article is [10.5281/zenodo.XXXXXXX]) and on GitHub (https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection). The text-free data are the sample identifiers, cell assignments and content hashes, the human-validation answers without text, the per-email score of every detector (D1 to D9) and the per-email decision of the six pre-registered detectors, and the values behind every table and figure.
+> The analysis code, the pre-registration with all dated protocol deviations, the exact notebooks run, and every text-free study datum are publicly available on Zenodo (concept DOI 10.5281/zenodo.24627572; the version for this article is 10.5281/zenodo.25603494) and on GitHub (https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection). The text-free data are the sample identifiers, cell assignments and content hashes, the human-validation answers without text, the per-email score of every detector (D1 to D9) and the per-email decision of the six pre-registered detectors, and the values behind every table and figure.
 >
 > The emails analysed are third-party data that we may not redistribute in full. All source corpora are publicly available from their providers, on the same terms under which we obtained them:
 > - D1, the curated corpora containing Enron, SpamAssassin, CEAS_08 and Nigerian_Fraud: https://doi.org/10.5281/zenodo.8339691
@@ -29,5 +29,5 @@
 ## Open items (owners)
 
 1. Name a non-author data-access contact for the withheld phishing rewrites. Owner's plan (2026-12-21): a person at 4ELITE Research Lab who is not an author; name not yet given. Good options are a departmental office (the CUET CSE department or the MMU Faculty of Information Science and Technology) or a 4ELITE general mailbox not tied to an author. PLOS requires a contact who is not an author, so that access does not depend on any author staying reachable or deciding who gets the data.
-2. Insert the version DOI of the final Zenodo package at submission.
+2. v1.0 (10.5281/zenodo.25603494, 24 Dec 2026) holds all code and results, but its manuscript predates the wording fixes of D101 and the owner items. If a final version is released at submission, put its DOI in the statement above.
 3. Re-check the PLOS data and code policies on the day of submission.

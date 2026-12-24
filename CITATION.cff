@@ -25,6 +25,9 @@ identifiers:
     value: 10.5281/zenodo.24627572
     description: Concept DOI (all versions)
   - type: doi
+    value: 10.5281/zenodo.25603494
+    description: v1.0, code, all results and the paper package (24 Dec 2026)
+  - type: doi
     value: 10.5281/zenodo.24627573
     description: v0.1-protocol, the protocol snapshot taken before the confirmatory analysis
   - type: doi

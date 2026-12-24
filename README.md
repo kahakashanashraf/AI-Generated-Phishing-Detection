@@ -17,6 +17,7 @@ aggregated results only (decision D009).
 - All runs are finished. The manuscript is `paper/plos/main.tex`; the supporting information is in `paper/plos/supporting/`.
 - The protocol is `docs/PREREGISTRATION_V2.md`. Section 9 lists all 33 dated deviations; deviations 25 to 33 came after the results.
 - Every decision, with its reason, is in `docs/DECISION_LOG.md`.
+- The results are archived on Zenodo as v1.0 (doi:10.5281/zenodo.25603494). The concept DOI below always points to the newest version.
 - Study 1 (`results/02_study1/`) is an earlier exploratory study. Study 2, the pre-registered experiment, is the subject of the article.
 
 ## Repository map
@@ -108,7 +109,7 @@ before the step named.
 | v0.5-prescoring (deviation 20) | [24654993](https://doi.org/10.5281/zenodo.24654993) | 29 Nov 2026 | any sealed score was opened |
 | v0.6-prescoring (deviations 21 to 23) | [24783153](https://doi.org/10.5281/zenodo.24783153) | 3 Dec 2026 | any sealed score was opened |
 | v0.7-prescoring (deviation 24) | [24995763](https://doi.org/10.5281/zenodo.24995763) | 9 Dec 2026 | any result was viewed |
-| v1.0 | at submission | | Code, all results and the paper package, with deviations 25 to 33 |
+| v1.0 | [25603494](https://doi.org/10.5281/zenodo.25603494) | 24 Dec 2026 | (not a protocol snapshot) Code, all results and the paper package, with deviations 25 to 33; made before eight wording fixes to the manuscript (D101) |
 
 ## Data, licences and citation
 
