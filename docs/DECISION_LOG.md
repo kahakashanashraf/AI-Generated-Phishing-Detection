@@ -756,3 +756,9 @@ None of these may be scored before N20.
 - **gpt-oss check.** The Kaggle kernel `06-gptoss-speed-probe` ran the D070 check. Its only output, the log, is saved as `results/00_environment/gptoss_check_D070.log` (12 invented texts, no study email); the kernel was then deleted, as for the earlier probes (D022).
 - **Removed.** `scripts/tex2docx.py`, a converter for an editable Word copy of the manuscript; it is not part of the study, and nothing used it.
 - **Still open.** Zenodo v1.0 at submission (owner), and the three owner items.
+
+## D100 — 2026-12-24 — Zenodo description made ready for v1.0 (owner)
+
+- **Owner decision.** Prepare the GitHub release v1.0; the owner publishes it.
+- **Changed.** The `.zenodo.json` description said that version 1 is the protocol snapshot. Zenodo copies this text into every new version, so v1.0 would have described itself wrongly. It now says that v1.0 holds the results and the paper package as submitted, and that v0.1 to v0.7 are protocol snapshots taken before any result was seen. `check_release_metadata.py` passes.
+- **Release form.** Tag `v1.0`, target `main`; the tag is made at the commit that `main` points to when the owner presses *Publish*.
