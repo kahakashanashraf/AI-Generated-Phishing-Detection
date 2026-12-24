@@ -714,3 +714,9 @@ None of these may be scored before N20.
 - The owner judged the 40-page draft too long. After a comparison with six related papers (two in PLOS ONE), the main text was cut from about 19,100 to 15,400 words (40 to 35 pages). No result, number, citation, deviation or claim was removed; text that repeated table values was cut, and detail moved to supporting information.
 - New S9 File (further methods and results): the full methods of the exploratory and post hoc analyses, the clustered McNemar comparison and its simulation, the claims fixed in advance, rater agreement, and the full secondary, exploratory and sensitivity results. The main text keeps a short summary of each and points to S9 File.
 - The detector settings (old Table 4) are now Table K in S4 File, and the cue-intervention figure (old Fig 7) is S3 Fig. Main tables are renumbered (Tables 1–12); S2 File and `paper/REFORMS_CHECKLIST.md` cite the new numbers. The re-rating of the Mistral-7B sample stays stated in the main text.
+
+## D095 — 2026-12-24 — Third shortening pass (owner)
+
+- The owner asked to continue the shortening of D094. The main text was cut from about 15,400 to 14,300 words (35 to 34 pages), mainly in Materials and methods, Results and Discussion; the Introduction and Related work are unchanged.
+- No result, citation, deviation or claim was removed. Text that repeated values given in a main table (Tables 6–10) was cut, the opening "Summary of findings" of the Discussion was dropped because the Conclusion states the same, and two passages that said the same thing twice (the human-validation rule; the Enron screening counts) were merged.
+- Moved to S9 File: details of the surface-format audit, the attrition counts of Phi-3.5-mini, the transformer optimiser settings, a note on the clustered McNemar statistic, and the equal-weight values of D5's format-matched rewriting effect. Table 4 now states that M6 sets a threshold for each target cell.
