@@ -1,10 +1,10 @@
 # What we need from the corresponding author (not yet named)
 
-The owner plans to ask for these together at the end of the work. The one item marked **Early** should go first, as soon as possible.
+The owner plans to ask for these together at the end of the work. The one item marked **Now** should go first.
 
 | # | Item | When | Why |
 |---|---|---|---|
-| 1 | Written ethics exemption or determination (being arranged by Md Kishor Morol) | **Early:** before the main rating round | Committees do not approve retrospectively, and a reply takes weeks. |
+| 1 | Written ethics determination covering the ratings by the authors and by the two outside raters (being arranged by Md Kishor Morol) | **Now** | The ratings are finished, so a committee can only give a determination (for example not human-subjects research, or exempt), not a prior approval, and a reply takes weeks. |
 | 2 | Approve the final manuscript and the author list | End | Every author must approve the submitted version (PLOS authorship criteria). |
 | 3 | Confirm the CRediT roles (`ETHICS_AND_DECLARATIONS.md`) | End | Required by PLOS. |
 | 4 | Create or confirm a PLOS Editorial Manager account and ORCID; submit as corresponding author | End | The corresponding author handles the submission and the correspondence. |

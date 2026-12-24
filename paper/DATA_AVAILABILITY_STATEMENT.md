@@ -17,7 +17,7 @@
 >
 > The authors had no special access privileges. The released code rebuilds every analysis cell from these sources and verifies it against the published file hashes. It regenerates the AI-assisted variants with the pinned model revisions, prompts, decoding settings and seeds.
 >
-> The AI-generated texts are not released. Versions of legitimate emails derive from third-party emails with personal details; they can be regenerated with the released code, though not byte for byte. Rewrites of phishing emails are withheld to avoid releasing ready-to-use phishing text. Qualified researchers can request them for research use from [non-author contact: name, role and email of an EliteLab data contact who is not an author].
+> The AI-generated texts are not released. Versions of legitimate emails derive from third-party emails with personal details; they can be regenerated with the released code, though not byte for byte. Rewrites of phishing emails are withheld to avoid releasing ready-to-use phishing text. Qualified researchers can request them for research use from [non-author contact: name, role and email of a 4ELITE Research Lab data contact who is not an author].
 
 ## Why this form satisfies the policy (internal notes, not for submission)
 
@@ -29,5 +29,5 @@
 ## Open items (owners)
 
 1. Name a non-author data-access contact for the withheld phishing rewrites. Owner's plan (2026-12-21): a person at 4ELITE Research Lab who is not an author; name not yet given. Good options are a departmental office (the CUET CSE department or the MMU Faculty of Information Science and Technology) or a 4ELITE general mailbox not tied to an author. PLOS requires a contact who is not an author, so that access does not depend on any author staying reachable or deciding who gets the data.
-2. v1.0 (10.5281/zenodo.25603494, 24 Dec 2026) holds all code and results, but its manuscript predates the wording fixes of D101 and the owner items. If a final version is released at submission, put its DOI in the statement above.
+2. v1.0 (10.5281/zenodo.25603494, 24 Dec 2026) holds all code and results, but its manuscript predates the wording fixes of D101 to D104 and the owner items. If a final version is released at submission, put its DOI in the statement above.
 3. Re-check the PLOS data and code policies on the day of submission.

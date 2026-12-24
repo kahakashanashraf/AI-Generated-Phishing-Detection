@@ -787,3 +787,9 @@ None of these may be scored before N20.
 - **Signature edit.** "A signature raised every score" now reads "the mean score of every detector", as in the H4 results; the same change was made in S9.
 - **Training data.** Contribution 2 and the comparison with Paul et al. now say "without a mitigation", because M1, M2 and M5 add AI rewrites to training.
 - No number or result changed. Main text 35 pages; S9 8 pages.
+
+## D105 — 2026-12-24 — Full check of paper and repository; six fixes (owner)
+
+- **Checked and found in order.** Local and GitHub copies equal; no token, personal address or email text in tracked files; unit tests pass locally (79 pass, 3 skipped, 1 error from Windows symlink rights only); `make_supporting.py` and `make_s8_file.py` reproduce S1 to S3, S5 to S7 and every value of all 43 S8 sheets; all nine Zenodo records resolve; manuscript 35 pages without errors; cover-letter numbers match the paper (D6 scored every level).
+- **Fixed.** (1) The PLOS style file printed "et al.." in nine references; `bbl.etal` is now "et~al", so the style's own full stop gives "et al.". (2) `ETHICS_AND_DECLARATIONS.md` still carried an early ethics draft (two author raters only, no committee, no institution) and an older AI-use summary; both now follow the manuscript and D103. (3) `DATA_AVAILABILITY_STATEMENT.md`: "EliteLab" corrected to 4ELITE Research Lab; open item names D101 to D104. (4) README v1.0 row names the later fixes D101 to D104. (5) `.zenodo.json` no longer says that version 1.0 holds the manuscript as submitted; the newest version does. (6) The corresponding-author checklist no longer asks for the ethics determination "before the main rating round": the ratings are finished, so a determination, not a prior approval, is needed now.
+- **Open.** The Linux CI has not run since 18 December because commits carry `[skip ci]`.
