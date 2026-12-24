@@ -1,100 +1,126 @@
-# AI-Generated Phishing Detection — PLOS ONE Research Project
+# AI-assisted writing and false phishing alarms
 
-**Primary target: [PLOS ONE](docs/PLOS_ONE_TARGET.md) (journal switch recorded 2026-10-24).**
+Code, pre-registered protocol and text-free results for the article **"AI-assisted writing and false phishing alarms: A pre-registered
+paired evaluation"** by Dipra Das, Johora Bibi Juhi, Kahakashan Ashraf, Amit Dasgupta and Md Kishor Morol (submitted to PLOS ONE).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24627572.svg)](https://doi.org/10.5281/zenodo.24627572)
 
-**Status (2026-11-28):**
-- **Study 1** (N05–N14) is exploratory. It was re-executed in the unified Kaggle image (`results/02_study1/`).
-- **Study 2** is confirmatory. Its protocol is frozen in `docs/PREREGISTRATION_V2.md` (v2.1, with every deviation logged in §9).
-- **Protocol snapshot** archived **before any detector was trained or scored**: Zenodo [10.5281/zenodo.24627573](https://doi.org/10.5281/zenodo.24627573) (`v0.1-protocol`, 2026-11-28).
-- **Exploratory extensions pre-specified** (deviation 15) **before any extension data were collected**: Zenodo [10.5281/zenodo.24629702](https://doi.org/10.5281/zenodo.24629702) (`v0.2-extensions`, 2026-11-28).
-- **Pipeline runner:** the scheduled GitHub Actions workflow `kaggle-pipeline` runs one tick of `scripts/pipeline.py --once` every 15 minutes and commits the text-free results and `pipeline_state/` (D027).
-- **Pre-scoring deviations 16–18 and the practical-guidance mapping**, archived **before any detector was trained**: Zenodo [10.5281/zenodo.24653349](https://doi.org/10.5281/zenodo.24653349) (`v0.3-prescoring`, 2026-11-29).
-- **Deviation 19** (answers to an external pre-results review), archived **before any sealed score was opened**: Zenodo [10.5281/zenodo.24654756](https://doi.org/10.5281/zenodo.24654756) (`v0.4-prescoring`, 2026-11-29).
-- **Deviation 20** (available pairs as the primary basis), archived **before any sealed score was opened**: Zenodo [10.5281/zenodo.24654993](https://doi.org/10.5281/zenodo.24654993) (`v0.5-prescoring`, 2026-11-29).
-- **Deviations 21–23** (Nazario 2022 dates, the format-matched analysis, the rating-workbook fix and further practice rounds), archived **before any sealed score was opened**: Zenodo [10.5281/zenodo.24783153](https://doi.org/10.5281/zenodo.24783153) (`v0.6-prescoring`, 2026-12-03).
-- **Deviation 24** (a third model family, Mistral-7B; an analysis of what drives false alarms; the test kit), archived **after 07 run 1 was cancelled unseen and before any result was viewed**: Zenodo [10.5281/zenodo.24995763](https://doi.org/10.5281/zenodo.24995763) (`v0.7-prescoring`, 2026-12-09).
-- **Deviation 25** (registered secondary metrics that 07 had omitted; a descriptive table of the mitigations by kind of email), made **after the results were seen** (2026-12-18); it enters Zenodo with `v1.0`.
-- **Deviation 26** (three newer detectors, D7 to D9; exploratory), made **after the results were seen and before any of them was trained** (2026-12-18); it enters Zenodo with `v1.0`.
-- **Deviation 27** (a second zero-shot judge, D10 gpt-oss-20b; exploratory; **not completed, no results**, see its outcome note), made **after the results were seen and before this model scored any email** (2026-12-18); it enters Zenodo with `v1.0`.
-- **Deviation 28** (a threshold set on local human email; exploratory, existing scores only), made **after the results were seen and before any value of this analysis was computed** (2026-12-18); it enters Zenodo with `v1.0`.
-- **Deviation 29** (one combined detector; exploratory, existing scores only), made **after the results were seen and before any value of this analysis was computed** (2026-12-18); it enters Zenodo with `v1.0`.
-- **Deviation 30** (checks asked for in a pre-submission review; descriptive, existing data only), made **after the results were seen and before any value of these analyses was computed** (2026-12-18); it enters Zenodo with `v1.0`.
-- **Deviation 31** (checks of the clustered paired test and of the pooled estimates, asked for in a second pre-submission review; it also corrects the name of the test; descriptive, existing data only), made **after the results were seen and before any value of these analyses was computed** (2026-12-18); it enters Zenodo with `v1.0`.
-- **Deviation 32** (intervals that include the uncertainty of the threshold, mitigations on external human email, PE2 on plausible composed emails, asked for in a third pre-submission review; descriptive, existing data only), made **after the results were seen and before any value of these analyses was computed** (2026-12-18); it enters Zenodo with `v1.0`.
-- **All versions:** concept DOI [10.5281/zenodo.24627572](https://doi.org/10.5281/zenodo.24627572).
+The study asks whether phishing detectors raise more false alarms on legitimate email when the sender used an AI to proofread, polish,
+rewrite or compose it. Each AI version is compared with its own human original. The study also tests six ways to reduce these false alarms,
+judged on false alarms and on phishing recall together.
 
-## START HERE (v2 plan, 2026-11-26)
-- **[Research overview: what, why, gap, contributions, novelty](docs/RESEARCH_OVERVIEW.md)**: read this first.
-- **[Gap analysis and execution plan](docs/GAP_ANALYSIS_AND_PLAN_2026-11-26.md)**: the reframed paper, Study 1 evidence, gaps G1–G5, roadmap N15–N23, reviewer-risk register and the Kaggle workflow.
-- **[Study 2 pre-registration (DRAFT)](docs/PREREGISTRATION_V2.md)**: fixed design, hypotheses, endpoints, statistics and the claim made for each outcome.
-- **[Verified 2024–2026 literature matrix](paper/LITERATURE_2024_2026.md)**: every DOI checked against Crossref and every arXiv ID against the arXiv API.
-- Decisions D007–D009 in the [decision log](docs/DECISION_LOG.md).
+**The repository contains no email text**, neither original nor generated. It holds code, identifiers, hashes, scores, decisions and
+aggregated results only (decision D009).
 
-The sections below record the earlier (v1) plan and are kept for history.
+## Status (24 December 2026)
 
-## M0 manuscript literature outputs (2026-10-24)
-- **[Related Work — 30-paper draft (adapt to PLOS template)](paper/related_work.tex)** — 6 thematic subsections, 30 in-text citations, double-column comparison table.
-- **[BibTeX references](paper/references.bib)** — 30 entries with journal/conference DOI or authoritative URL.
-- **[Evidence/access audit](paper/LITERATURE_EVIDENCE_AUDIT.md)** — which papers were read as full text vs abstract only, exact novelty overlaps and pending papers.
-- **[30-study detailed analysis matrix](paper/STUDY_MATRIX_30.md)** — each study's actual task, method, relevance, source link and full-text access status.
-- **[PLOS ONE target and compliance](docs/PLOS_ONE_TARGET.md)** — rigor, reproducibility, data rights, fees and exact submission steps.
-- **[Manuscript integration instructions](paper/README.md)** — required packages, `\\input`, BibTeX and publication QA.
+- All runs are finished. The manuscript is `paper/plos/main.tex`; the supporting information is in `paper/plos/supporting/`.
+- The protocol is `docs/PREREGISTRATION_V2.md`. Section 9 lists all 33 dated deviations; deviations 25 to 33 came after the results.
+- Every decision, with its reason, is in `docs/DECISION_LOG.md`.
+- Study 1 (`results/02_study1/`) is an earlier exploratory study. Study 2, the pre-registered experiment, is the subject of the article.
 
-Research gate M0 remains **IN PROGRESS**, even though the first draft is committed. Source limitations and still-unverified novelty are documented, and no results are invented.
+## Repository map
 
-## Kaggle one-cell resume / prevent repeated setup
-- [Session persistence and reusable one-cell setup](docs/KAGGLE_PERSISTENCE.md) — restores GitHub workspace, mounts approved private Kaggle inputs, skips unchanged metadata audits; no dataset re-download by default. Save notebook and use Persistence > Files only when available.
+| Folder | What it holds |
+|---|---|
+| `phishbench/` | The study code: data handling, generation, detectors, statistics, figures |
+| `scripts/notebook_builders/` | One builder per Kaggle notebook; each notebook is built from a pinned code commit |
+| `kaggle_kernels/<step>/` | The exact notebook and Kaggle metadata of every run |
+| `results/<step>/` | The text-free outputs of every run, each with a `run_manifest.json` (parameters and SHA-256 hashes; for the Kaggle runs also the environment) |
+| `scripts/` | Pipeline runner, analyses added after the results (07b to 07h), builders of the supporting files and figures |
+| `paper/plos/` | Manuscript, cover letter and supporting information (S1 to S9) |
+| `paper/figures/` | Fig 1 (Figma) and the code-drawn figures; see its README |
+| `docs/` | Pre-registration, decision log, rating guide, test kit and older planning documents |
+| `pipeline_state/` | Step names and states of the pipeline (no text) |
+| `phishing_n05_safe/` to `phishing_n14_safe/` | Original Study 1 outputs from GitHub Actions; the Kaggle re-execution in `results/02_study1/` is the reference (see its `REPRODUCTION_NOTE.md`) |
 
-## Single data workspace (new)
-- **[data/ — datasets, audits, splits and annotations](data/README.md)** is now the canonical home for **all five** research datasets. Raw/processed files stay private and are ignored; dataset receipts are centralized under [data/audit/receipts](data/audit/receipts).
-- Create/verify local folders with `python scripts/init_data_workspace.py` (safe and idempotent). No data are downloaded by this command.
+## Reproduce the paper
 
-## START HERE — one checkbox at a time
-- **[MASTER ROADMAP](ROADMAP.md)** — 10 milestones, each with a linked GitHub Issue and evidence-only checkbox.
-- **[BEGINNER'S GUIDE](docs/BEGINNERS_GUIDE.md)** — step-by-step lessons, plain-language concepts and what output to show after each task.
-- **[DATASET PLAYBOOK](docs/DATASET_PLAYBOOK.md)** — D1–D5 sources: exactly which data, when, why and constraints.
-- **[RESEARCH BLUEPRINT](docs/RESEARCH_BLUEPRINT.md)** — title, gap, hypotheses, method, experiments, metrics, GO/NO-GO.
-- [RELATED WORK MATRIX](docs/RELATED_WORK_MATRIX.md) — 2025–2026 closest competitor papers and novelty checks.
-- [PAIR ANNOTATION RUBRIC](docs/ANNOTATION_RUBRIC.md) — tell harmless rewrites from security-changing edits.
-- [DECISION LOG](docs/DECISION_LOG.md) — append-only history of scientific decisions and uncertainties.
-- [DATASET AUDIT RECEIPT](data/audit/receipts/_TEMPLATE.md) — template to copy to D1.md, D2.md, etc.
+### 1. Check every number, without email text (CPU, minutes)
 
-### Project question
-Can a detector classify **phishing vs legitimate** accurately under unseen LLM rewriting **while remaining stable for verified same-intent edits and sensitive to verified security-changing edits**, without excessive false alarms on legitimate AI-written email?
+- **Tables and figures.** Notebook 08 wrote `results/08_paper/` (tables, figures, `RESULTS_SUMMARY.md`). Its audit files show that every
+  result file matches its manifest hash, every notebook rebuilds byte for byte from its pinned commit, and all runs used one pinned image.
+- **Per-email data.** `results/07_confirmatory/per_row_predictions.csv.gz` holds the score and decision of D1 to D6, with and without
+  mitigations, for every test email by identifier. The raters' answers are in `results/04_human_validation/`.
+- **Analyses added after the results** (deviations 25 to 32), each written to its own folder:
 
-**Caution:** Existing `src/baseline.py` is an **auxiliary authorship classifier** (AI vs human *among phishing-only* samples). It is NOT the main phishing detector. Do not use its metrics to claim maliciousness detection. Our proposed security-sensitive objective is a **hypothesis, not proven novelty**.
+| Command | Output | Needs |
+|---|---|---|
+| `python scripts/secondary_metrics.py` | `results/07b_secondary_metrics/` | Repository only |
+| `python scripts/detector_comparison.py --scores DIR_D7_D8 DIR_D9` | `results/07c_detector_comparison/` | D7 to D9 score files (not public; their hashes are in `results/05_training/{modern,llm}/seal_manifest.json`) |
+| `python scripts/local_threshold.py --scores DIR_D7_D8 DIR_D9` | `results/07d_local_threshold/` | As above |
+| `python scripts/combined_detector.py` | `results/07e_combined_detector/` | Repository only |
+| `python scripts/review_checks.py --private DIR` | `results/07f_review_checks/` | The private outputs of 01 and 03 (texts are read; only counts are written) |
+| `python scripts/paired_test_checks.py` | `results/07g_paired_test_checks/` | Repository only |
+| `python scripts/threshold_uncertainty.py` | `results/07h_threshold_uncertainty/` | Repository only |
 
-## Datasets (candidates only; must pass rights+provenance checks)
-- D1: https://zenodo.org/records/8339691 — human originals / baseline and corpus shift.
-- D2: https://github.com/HarmJ0y/PhishingSpamDataSet — human/AI original and rewritten email, conditional generator holdout.
-- D3: https://github.com/DataPhish/PhishFuzzer — 3,300 seeds + 19,800 variants, paired testing; mutations may alter security cues.
-- D4: https://huggingface.co/datasets/Dizzzy0x00/LLMGen-Phishing-Email-Dataset — auxiliary synthetic/language-stratified evaluation, not clean LO-generator.
-- D5: https://zenodo.org/records/20250116 — phishing-only AI-origin replication, not primary classification.
+- **Supporting files and figures.** `python scripts/make_supporting.py` writes S1 Table and S2, S3, S5, S6 and S7 Files;
+  `python scripts/make_s8_file.py` writes S8 File (needs openpyxl); `python scripts/make_data_figures.py` draws Figs 2 and 3 and S1 and S2 Fig
+  (needs matplotlib). S4 and S9 Files are LaTeX (`paper/plos/supporting/`). Figs 4 to 6 and S3 Fig come from notebook 08.
+- **Tests.** `python -m unittest discover -s tests`.
 
-See **Dataset Playbook** for file-level intake order, licenses, potential source leakage and expected columns. No raw email data should be committed to this public repository.
+**Check of 24 December 2026 (decision D098).** The seven scripts above were run again on a fresh copy of the repository (Python 3.13.3,
+pandas 3.1.1, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.9.1, statsmodels 0.15.0). Every output was identical byte for byte, except in two
+files where a few average-precision values differ in the sixth decimal place (`07b_secondary_metrics/pair_metrics.csv` and
+`07f_review_checks/r5_ai_written_corpora.csv`); no printed value changes. The three builders above reproduced S1 Table, S2 to S7 Files,
+Figs 2 and 3, S1 and S2 Fig and every value of S8 File. All 24 committed notebooks rebuilt byte for byte from their pinned commits.
 
-## Kaggle (free GPU / CPU) quick start
-You already successfully cloned the repository and saw 2x Tesla T4 in your environment check. If **already inside repo**, use `!git pull --ff-only` in Kaggle to update to these new planning docs. For a new notebook:
+### 2. Repeat the runs (Kaggle, GPU)
 
-```python
-!git clone https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection.git
-%cd AI-Generated-Phishing-Detection
-!pip install -r requirements.txt
-!python -m unittest discover -s tests -v
-!python scripts/check_kaggle.py
-```
+Each folder in `kaggle_kernels/` can be run again with `kaggle kernels push -p kaggle_kernels/<step>`. The notebooks need the source corpora
+as private Kaggle inputs (S5 File lists every source, its address and its terms) and check every downloaded file against its published hash.
+All runs used the image `gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf`
+(Python 3.13.16, PyTorch 2.11.0, Transformers 5.20.2, scikit-learn 1.6.1, statsmodels 0.15.0). The model revisions are pinned in the builders
+and recorded in each manifest. Order of steps:
 
-GPU is not required for the initial literature review, data audit or TF-IDF classifier. Do not waste free GPU quota until **M4**.
+| Step | What it does |
+|---|---|
+| `01`, `01b-ext3` | Download, filter and decontaminate the sources; lock the test cells (`01b`: Apache email for X1) |
+| `02` | Study 1, executed again in the pinned image |
+| `03-*` | AI versions: Qwen2.5-7B and Phi-3.5-mini (primary), OLMo-2-7B (training rewrites for M1 and M5), Qwen2.5-14B (X2), Mistral-7B (X5), Apache email (X1) |
+| `04-kit`, `04-score` | Rating kit for the human validation; scoring of the ratings |
+| `05-*` | Training and sealed scoring: D1 to D3 (`classical`), D4 and D5 (`transformers-a/-b`), format-matched training (`format`), scoring of the Mistral-7B versions for X5 (`gen3`), D7 and D8 (`modern`), D9 (`llm`) |
+| `06` | D6, the zero-shot Granite judge (`06-gptoss`, a second judge, was stopped and has no results) |
+| `07` | The single confirmatory analysis |
+| `08` | Tables, figures and the reproducibility audit |
 
-## Evidence-only progress marking
-**[Issue #1 — start literature/problem gate](https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection/issues/1)**. For each checkbox: show dated artifact + dataset/code versions/hashes + executed test/log + GO/NO-GO. Once a milestone is complete, close its issue and tick the corresponding ROADMAP item. Never tick for unrun code, a paper citation alone, or an unaudited dataset.
+Generation is sampled, so a repeat reproduces the results closely but not byte for byte; RoBERTa trained twice agreed on 97.2% of its decisions.
 
-Security: do not publish private messages, credentials, live-looking phishing links or copyrighted/raw restricted corpora.
+### 3. What needs our help
 
-## Licence and citation
-- **Code:** MIT (`LICENSE`).
-- **Results and documents:** CC BY 4.0 (`LICENSE-CC-BY-4.0.md`).
-- **Third-party datasets** keep their own terms. The repository contains no email text.
-- **Citation:** see `CITATION.cff`. Each release is archived on Zenodo with a DOI. Version 1 is the protocol snapshot, archived before the confirmatory analysis.
+The generated texts are not public. AI versions of legitimate email derive from third-party emails with personal details, and rewrites of
+phishing emails are withheld so that no ready-to-use phishing text is released. Their hashes are published, so a copy can be verified. The
+per-email scores of D7 to D9 are not in the repository; their aggregated results and the hashes of the score files are.
+
+## Archived versions (Zenodo)
+
+Concept DOI (all versions): [10.5281/zenodo.24627572](https://doi.org/10.5281/zenodo.24627572). Each snapshot timestamps the protocol
+before the step named.
+
+| Version | DOI | Archived | Before |
+|---|---|---|---|
+| v0.1-protocol | [24627573](https://doi.org/10.5281/zenodo.24627573) | 28 Nov 2026 | any detector was trained or scored |
+| v0.2-extensions (deviation 15) | [24629702](https://doi.org/10.5281/zenodo.24629702) | 28 Nov 2026 | any extension data were collected |
+| v0.3-prescoring (deviations 16 to 18) | [24653349](https://doi.org/10.5281/zenodo.24653349) | 29 Nov 2026 | any detector was trained |
+| v0.4-prescoring (deviation 19) | [24654756](https://doi.org/10.5281/zenodo.24654756) | 29 Nov 2026 | any sealed score was opened |
+| v0.5-prescoring (deviation 20) | [24654993](https://doi.org/10.5281/zenodo.24654993) | 29 Nov 2026 | any sealed score was opened |
+| v0.6-prescoring (deviations 21 to 23) | [24783153](https://doi.org/10.5281/zenodo.24783153) | 3 Dec 2026 | any sealed score was opened |
+| v0.7-prescoring (deviation 24) | [24995763](https://doi.org/10.5281/zenodo.24995763) | 9 Dec 2026 | any result was viewed |
+| v1.0 | at submission | | Code, all results and the paper package, with deviations 25 to 33 |
+
+## Data, licences and citation
+
+- Sources and their terms: S5 File (`paper/plos/supporting/S5_File_licences.md`) and `paper/DATASET_LICENSES.md`.
+- Code: MIT (`LICENSE`). Results and documents: CC BY 4.0 (`LICENSE-CC-BY-4.0.md`). Third-party data keep their own terms.
+- Citation: `CITATION.cff`.
+
+## Automation
+
+`.github/workflows/kaggle-pipeline.yml` ran the pipeline (`scripts/pipeline.py`) on GitHub Actions and is now idle; `tests.yml` runs the
+unit tests and `paper-latex.yml` compiles an early LaTeX test file (`paper/validation_main.tex`), not the manuscript. `.github/workflows_disabled/` holds the Study 1 workflows.
+
+## Older planning documents
+
+`ROADMAP.md`, `docs/RESEARCH_OVERVIEW.md` (with the earlier working title), `docs/RESEARCH_BLUEPRINT.md`, `docs/BEGINNERS_GUIDE.md`, `docs/DATASET_PLAYBOOK.md`, `docs/GAP_ANALYSIS_AND_PLAN_2026-11-26.md`
+and the dated files in `docs/` and `reports/` record earlier plans. They are kept for the record and do not describe the final study;
+the article, the pre-registration and the decision log do.

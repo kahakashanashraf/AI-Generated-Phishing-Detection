@@ -1,10 +1,10 @@
 # Data Availability Statement: final draft for PLOS ONE
 
-**Status:** draft of 2026-11-29. It replaces `DATA_AVAILABILITY_TEMPLATE.md` and is built on the verified licence table (`DATASET_LICENSES.md`). Before submission, fill in the two bracketed items and re-check the current PLOS policy (https://journals.plos.org/plosone/s/data-availability).
+**Status:** updated 2026-12-24. The manuscript carries a short form of this statement (section "Data availability" in `plos/main.tex`); the text below is for the submission form. It is built on the verified licence table (`DATASET_LICENSES.md`). Before submission, fill in the two bracketed items and re-check the current PLOS policy (https://journals.plos.org/plosone/s/data-availability).
 
 ## Statement for the submission form and the manuscript
 
-> The analysis code, the pre-registration with all dated protocol deviations, the exact notebooks run, and every text-free study datum are publicly available on Zenodo (concept DOI 10.5281/zenodo.24627572; the version for this article is [10.5281/zenodo.XXXXXXX]) and on GitHub (https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection). The text-free data are the sample identifiers, cell assignments and content hashes, the human-validation answers without text, every detector's per-email score and decision, and the values behind every table and figure.
+> The analysis code, the pre-registration with all dated protocol deviations, the exact notebooks run, and every text-free study datum are publicly available on Zenodo (concept DOI 10.5281/zenodo.24627572; the version for this article is [10.5281/zenodo.XXXXXXX]) and on GitHub (https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection). The text-free data are the sample identifiers, cell assignments and content hashes, the human-validation answers without text, the per-email score and decision of the six pre-registered detectors (D1 to D6), the aggregated results and score-file hashes of the exploratory detectors D7 to D9, and the values behind every table and figure.
 >
 > The emails analysed are third-party data that we may not redistribute in full. All source corpora are publicly available from their providers, on the same terms under which we obtained them:
 > - D1, the curated corpora containing Enron, SpamAssassin, CEAS_08 and Nigerian_Fraud: https://doi.org/10.5281/zenodo.8339691
@@ -22,7 +22,7 @@
 ## Why this form satisfies the policy (internal notes, not for submission)
 
 - **Third-party data.** PLOS accepts third-party data that other researchers can obtain the way the authors did. Every source above is public and needs no author credential.
-- **Minimal dataset.** Everything needed to reproduce the reported numbers from the public sources is released. This covers the IDs, hashes, splits, decisions and the code, and is listed in `results/` and `results/08_paper/zenodo_file_manifest.csv`.
+- **Minimal dataset.** Everything needed to reproduce the reported numbers from the public sources is released. This covers the IDs, hashes, splits, decisions and the code, and is in `results/` (the main README explains how each part is checked).
 - **Restricted part.** Only the generated phishing rewrites are restricted, for a safety reason, and with an access route. PLOS asks for a **non-author** point of contact for restricted data. The owners must name one (open item 1).
 - **Generated legitimate text** (L1–L4 of legitimate emails) is also not released. These texts derive from third-party emails that contain personal data. They can be regenerated with the released code, but sampling on different GPU hardware may not reproduce them byte for byte. That is why the per-email decisions are released.
 

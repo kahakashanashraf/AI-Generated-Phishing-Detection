@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
 type: software
-title: "Is it the AI or the inbox? Code, pre-registered protocol and text-free results"
+title: "AI-assisted writing and false phishing alarms: code, pre-registered protocol and text-free results"
 authors:
   - family-names: "Das"
     given-names: "Dipra"
