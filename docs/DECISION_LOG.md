@@ -780,3 +780,10 @@ None of these may be scored before N20.
 - **Use of AI tools.** The paragraph now starts with the authors' role (they designed the study, made every decision and take responsibility), then names the assistant as a tool under their direction: the computing pipeline, keeping the work organised, the draft of Fig 1 (design chosen by the authors), and help drafting and editing the text for structure, grammar and fluency. The checks are unchanged. All authors still have to confirm it.
 - **Legends.** Fig 1: "Drafted with an AI assistant and drawn in Figma; the authors chose the design." Figs 2 to 6 and S1 to S3 Fig: "Drawn with AI-assisted code (see Use of AI tools)." S1 and S2 Fig had no note before. This follows the PLOS rule that AI use in figures is disclosed in the legend.
 - **Cover letter and figures README** point to the same section with the same facts.
+
+## D104 — 2026-12-24 — Three wording fixes from a full re-read (owner)
+
+- **Thresholds.** "Thresholds used validation email only and were never tuned on test data" was not true for M6 (set on unlabelled test cells) or the post hoc local threshold (set on 200 Enron emails). The sentence now names both as exceptions.
+- **Signature edit.** "A signature raised every score" now reads "the mean score of every detector", as in the H4 results; the same change was made in S9.
+- **Training data.** Contribution 2 and the comparison with Paul et al. now say "without a mitigation", because M1, M2 and M5 add AI rewrites to training.
+- No number or result changed. Main text 35 pages; S9 8 pages.
