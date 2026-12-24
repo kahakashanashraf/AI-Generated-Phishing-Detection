@@ -4,7 +4,7 @@
 
 ## Statement for the submission form and the manuscript
 
-> The analysis code, the pre-registration with all dated protocol deviations, the exact notebooks run, and every text-free study datum are publicly available on Zenodo (concept DOI 10.5281/zenodo.24627572; the version for this article is [10.5281/zenodo.XXXXXXX]) and on GitHub (https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection). The text-free data are the sample identifiers, cell assignments and content hashes, the human-validation answers without text, the per-email score and decision of the six pre-registered detectors (D1 to D6), the aggregated results and score-file hashes of the exploratory detectors D7 to D9, and the values behind every table and figure.
+> The analysis code, the pre-registration with all dated protocol deviations, the exact notebooks run, and every text-free study datum are publicly available on Zenodo (concept DOI 10.5281/zenodo.24627572; the version for this article is [10.5281/zenodo.XXXXXXX]) and on GitHub (https://github.com/kahakashanashraf/AI-Generated-Phishing-Detection). The text-free data are the sample identifiers, cell assignments and content hashes, the human-validation answers without text, the per-email score of every detector (D1 to D9) and the per-email decision of the six pre-registered detectors, and the values behind every table and figure.
 >
 > The emails analysed are third-party data that we may not redistribute in full. All source corpora are publicly available from their providers, on the same terms under which we obtained them:
 > - D1, the curated corpora containing Enron, SpamAssassin, CEAS_08 and Nigerian_Fraud: https://doi.org/10.5281/zenodo.8339691

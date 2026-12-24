@@ -1,0 +1,41 @@
+[{"stream_name":"stderr","time":43.617472376,"data":"\rFetching 10 files:   0%|          | 0/10 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":109.79607648,"data":"\rFetching 10 files:  20%|██        | 2/10 [00:00\u003c00:00, 10.83it/s]\rFetching 10 files:  70%|███████   | 7/10 [00:00\u003c00:00,  8.39it/s]\rFetching 10 files:  80%|████████  | 8/10 [01:06\u003c00:24, 12.03s/it]\rFetching 10 files: 100%|██████████| 10/10 [01:06\u003c00:00,  6.62s/it]\n"}
+,{"stream_name":"stderr","time":113.756698649,"data":"\rFetching 44 files:   0%|          | 0/44 [00:00\u003c?, ?it/s]\rFetching 44 files:   5%|▍         | 2/44 [00:00\u003c00:02, 14.96it/s]\rFetching 44 files:  32%|███▏      | 14/44 [00:00\u003c00:00, 66.04it/s]\rFetching 44 files:  55%|█████▍    | 24/44 [00:00\u003c00:00, 79.03it/s]\rFetching 44 files:  77%|███████▋  | 34/44 [00:00\u003c00:00, 85.89it/s]\rFetching 44 files:  98%|█████████▊| 43/44 [00:00\u003c00:00, 75.24it/s]\rFetching 44 files: 100%|██████████| 44/44 [00:00\u003c00:00, 72.44it/s]\n"}
+,{"stream_name":"stderr","time":127.87560171,"data":"\rLoading weights:   0%|          | 0/411 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/411 [00:05\u003c35:26,  5.19s/it]\rLoading weights:   1%|          | 5/411 [00:06\u003c06:59,  1.03s/it]\rLoading weights:  28%|██▊       | 116/411 [00:06\u003c00:09, 32.37it/s]\rLoading weights:  38%|███▊      | 156/411 [00:06\u003c00:05, 44.15it/s]\rLoading weights:  45%|████▌     | 187/411 [00:07\u003c00:04, 47.28it/s]\rLoading weights:  51%|█████     | 209/411 [00:07\u003c00:04, 49.93it/s]\rLoading weights:  55%|█████▍    | 226/411 [00:07\u003c00:03, 51.18it/s]\rLoading weights:  58%|█████▊    | 239/411 [00:08\u003c00:03, 53.28it/s]\rLoading weights:  61%|██████▏   | 252/411 [00:08\u003c00:02, 56.35it/s]\rLoading weights:  65%|██████▌   | 269/411 [00:08\u003c00:02, 60.83it/s]\rLoading weights:  70%|██████▉   | 286/411 [00:08\u003c00:01, 66.43it/s]\rLoading weights:  74%|███████▎  | 303/411 [00:09\u003c00:02, 43.37it/s]\rLoading weights:  76%|███████▌  | 313/411 [00:10\u003c00:03, 24.63it/s]\rLoading weights:  78%|███████▊  | 320/411 [00:11\u003c00:04, 19.48it/s]\rLoading weights:  80%|████████  | 329/411 [00:12\u003c00:04, 17.45it/s]\rLoading weights:  82%|████████▏ | 337/411 [00:12\u003c00:03, 19.60it/s]\rLoading weights:  84%|████████▍ | 346/411 [00:12\u003c00:02, 24.69it/s]\rLoading weights:  86%|████████▌ | 354/411 [00:12\u003c00:02, 27.53it/s]\rLoading weights:  90%|█████████ | 371/411 [00:12\u003c00:01, 39.90it/s]\rLoading weights:  94%|█████████▍| 388/411 [00:12\u003c00:00, 50.54it/s]\rLoading weights:  99%|█████████▊| 405/411 [00:13\u003c00:00, 59.97it/s]\rLoading weights: 100%|██████████| 411/411 [00:13\u003c00:00, 31.21it/s]\n"}
+,{"stream_name":"stdout","time":150.591343452,"data":"[  107.2s] FAST [-4.287, 2.075, 12.856, 4.911, 2.126, 4.933, -0.485, 3.836, 0.518, -1.481, 5.947, 3.097]\n"}
+,{"stream_name":"stdout","time":153.13112439,"data":"[  109.7s] library classes GptOssMLP GptOssExperts transformers.models.gpt_oss.modeling_gpt_oss attention of this layer sliding_attention\n"}
+,{"stream_name":"stdout","time":155.108240818,"data":"[  111.7s] layer 0\n"}
+,{"stream_name":"stdout","time":157.524955293,"data":"[  114.1s] layer 1\n"}
+,{"stream_name":"stdout","time":159.889125879,"data":"[  116.5s] layer 2\n"}
+,{"stream_name":"stdout","time":162.262961547,"data":"[  118.9s] layer 3\n"}
+,{"stream_name":"stdout","time":164.625884775,"data":"[  121.2s] layer 4\n"}
+,{"stream_name":"stdout","time":166.929470541,"data":"[  123.5s] layer 5\n"}
+,{"stream_name":"stdout","time":169.296491004,"data":"[  125.9s] layer 6\n"}
+,{"stream_name":"stdout","time":171.707299247,"data":"[  128.3s] layer 7\n"}
+,{"stream_name":"stdout","time":174.071258346,"data":"[  130.7s] layer 8\n"}
+,{"stream_name":"stdout","time":176.394050194,"data":"[  133.0s] layer 9\n"}
+,{"stream_name":"stdout","time":178.700189853,"data":"[  135.3s] layer 10\n"}
+,{"stream_name":"stdout","time":180.970139882,"data":"[  137.6s] layer 11\n"}
+,{"stream_name":"stdout","time":183.281540858,"data":"[  139.9s] layer 12\n"}
+,{"stream_name":"stdout","time":185.607543689,"data":"[  142.2s] layer 13\n"}
+,{"stream_name":"stdout","time":187.976899505,"data":"[  144.6s] layer 14\n"}
+,{"stream_name":"stdout","time":190.413747386,"data":"[  147.0s] layer 15\n"}
+,{"stream_name":"stdout","time":192.735421577,"data":"[  149.3s] layer 16\n"}
+,{"stream_name":"stdout","time":195.017959983,"data":"[  151.6s] layer 17\n"}
+,{"stream_name":"stdout","time":197.432058315,"data":"[  154.0s] layer 18\n"}
+,{"stream_name":"stdout","time":199.783460981,"data":"[  156.4s] layer 19\n"}
+,{"stream_name":"stdout","time":202.185135726,"data":"[  158.8s] layer 20\n"}
+,{"stream_name":"stdout","time":204.595775913,"data":"[  161.2s] layer 21\n"}
+,{"stream_name":"stdout","time":206.990628217,"data":"[  163.6s] layer 22\n"}
+,{"stream_name":"stdout","time":209.38307251,"data":"[  166.0s] layer 23\n"}
+,{"stream_name":"stdout","time":209.987559648,"data":"[  166.6s] LIBRARY fp32 [-4.264, 2.078, 12.867, 4.877, 2.129, 4.913, -0.489, 3.833, 0.518, -1.262, 5.946, 3.101]\n"}
+,{"stream_name":"stdout","time":210.053449196,"data":"[  166.7s] LIBRARY bf16 [-5.0, 1.749, 12.0, 4.374, 1.748, 3.872, -1.251, 3.124, -0.001, -2.251, 5.749, 2.749]\n"}
+,{"stream_name":"stdout","time":210.053489578,"data":"[  166.7s] INFO library fp32 against library bf16 (1.041, False)\n"}
+,{"stream_name":"stdout","time":210.053503552,"data":"[  166.7s] RESULT max difference 0.219 same label True pass False\n"}
+,{"stream_name":"stderr","time":216.063227817,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":216.063293759,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":216.303797264,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":216.303856306,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":217.105689005,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":218.118256439,"data":"[NbConvertApp] Writing 317084 bytes to __results__.html\n"}
+]

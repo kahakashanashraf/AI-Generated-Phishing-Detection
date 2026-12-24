@@ -41,14 +41,16 @@ aggregated results only (decision D009).
 - **Tables and figures.** Notebook 08 wrote `results/08_paper/` (tables, figures, `RESULTS_SUMMARY.md`). Its audit files show that every
   result file matches its manifest hash, every notebook rebuilds byte for byte from its pinned commit, and all runs used one pinned image.
 - **Per-email data.** `results/07_confirmatory/per_row_predictions.csv.gz` holds the score and decision of D1 to D6, with and without
-  mitigations, for every test email by identifier. The raters' answers are in `results/04_human_validation/`.
+  mitigations, for every test email by identifier. The scores of D7 to D9 are in `results/05_training/modern/scores/` and
+  `results/05_training/llm/scores/`; their hashes equal the seal manifests written before any of them was opened. The answers of all raters
+  are in `results/04_human_validation/` (the two outside raters in `outside/`, under the same item IDs as `score/items.csv`).
 - **Analyses added after the results** (deviations 25 to 32), each written to its own folder:
 
 | Command | Output | Needs |
 |---|---|---|
 | `python scripts/secondary_metrics.py` | `results/07b_secondary_metrics/` | Repository only |
-| `python scripts/detector_comparison.py --scores DIR_D7_D8 DIR_D9` | `results/07c_detector_comparison/` | D7 to D9 score files (not public; their hashes are in `results/05_training/{modern,llm}/seal_manifest.json`) |
-| `python scripts/local_threshold.py --scores DIR_D7_D8 DIR_D9` | `results/07d_local_threshold/` | As above |
+| `python scripts/detector_comparison.py --scores results/05_training/modern/scores results/05_training/llm/scores` | `results/07c_detector_comparison/` | Repository only (the D7 to D9 score files are checked against their seal hashes) |
+| `python scripts/local_threshold.py --scores results/05_training/modern/scores results/05_training/llm/scores` | `results/07d_local_threshold/` | Repository only |
 | `python scripts/combined_detector.py` | `results/07e_combined_detector/` | Repository only |
 | `python scripts/review_checks.py --private DIR` | `results/07f_review_checks/` | The private outputs of 01 and 03 (texts are read; only counts are written) |
 | `python scripts/paired_test_checks.py` | `results/07g_paired_test_checks/` | Repository only |
@@ -89,8 +91,8 @@ Generation is sampled, so a repeat reproduces the results closely but not byte f
 ### 3. What needs our help
 
 The generated texts are not public. AI versions of legitimate email derive from third-party emails with personal details, and rewrites of
-phishing emails are withheld so that no ready-to-use phishing text is released. Their hashes are published, so a copy can be verified. The
-per-email scores of D7 to D9 are not in the repository; their aggregated results and the hashes of the score files are.
+phishing emails are withheld so that no ready-to-use phishing text is released. Their hashes are published, so a copy can be verified.
+`scripts/review_checks.py` also reads these texts, for the lengths and counts in `results/07f_review_checks/`.
 
 ## Archived versions (Zenodo)
 

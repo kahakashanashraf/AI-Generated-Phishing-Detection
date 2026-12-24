@@ -13,3 +13,8 @@ kernel installs `bitsandbytes==0.50.2` (D025). The probe kernel was deleted afte
 with the pinned image (no internet). It reports the same image digest (`fc720c15…`) and statsmodels 0.15.0, the version used for the
 GEE models of PE0; the notebooks install nothing over the image except langdetect. It also confirms Python 3.13.16, scikit-learn 1.6.1,
 transformers 5.20.2 and torch 2.11.0+cu130.
+
+`gptoss_check_D070.log` is the full Kaggle log of the one-off private kernel `06-gptoss-speed-probe` (GPU, pinned image), run on 2026-12-18
+for the check of decision D070. It scored 12 invented texts, no study email, with the faster gpt-oss computation and with the library code
+in fp32 and bf16. The log prints the 12 logits of each and the result: largest difference 0.219 (limit 0.1), same labels, rule not met, so
+D10 was dropped. The kernel was deleted on 2026-12-24 after this log was saved (D099).
