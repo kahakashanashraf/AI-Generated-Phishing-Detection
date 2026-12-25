@@ -805,3 +805,8 @@ None of these may be scored before N20.
 - **Abstract.** A new second sentence says what earlier tests did (separate collections of AI-written and human-written email, which mixes AI with source and format), and the third says what this study does instead (each legitimate email against its own AI versions, at graded levels, on a source the detectors had not learned from). To stay within 300 words, five sentences were shortened without changing any number or claim; the abstract has 299 words.
 - **Introduction.** The second paragraph now ends with the novelty claim ("to our knowledge, the first …", as in the cover letter). Contributions 1 to 4 each say what is new against earlier work: separate collections or training-source email (1), the closest study's explanation by AI-written phishing in training (2), no earlier study held the text format fully equal (3, Table 1), and both mitigations that passed raised false alarms on some human email from other sources (4).
 - No number or result changed. Main text 35 pages.
+
+## D108 — 2026-12-25 — Zenodo DOIs and the GitHub address made clickable (owner)
+
+- **Why.** In the manuscript and the cover letter the Zenodo DOIs were plain text, and the GitHub address in the Methods was plain text too, so a reader could not click them.
+- **Fixed.** Every `doi:10.5281/zenodo.…` is now a link to `https://doi.org/…` (four places in the manuscript, one in the cover letter) and the address in "Computing environment and reproducibility" is a `\url`. The PDFs carry the links (checked in the annotations). No wording or number changed.
