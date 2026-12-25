@@ -810,3 +810,8 @@ None of these may be scored before N20.
 
 - **Why.** In the manuscript and the cover letter the Zenodo DOIs were plain text, and the GitHub address in the Methods was plain text too, so a reader could not click them.
 - **Fixed.** Every `doi:10.5281/zenodo.…` is now a link to `https://doi.org/…` (four places in the manuscript, one in the cover letter) and the address in "Computing environment and reproducibility" is a `\url`. The PDFs carry the links (checked in the annotations). No wording or number changed.
+
+## D109 — 2026-12-25 — Study 1 builders moved to an archive folder (owner)
+
+- `scripts/notebook_builders/archive_build_n15.py` and `archive_build_n16.py` (builders of the Study 1 notebooks) moved to `scripts/notebook_builders/archive/` as `build_n15_study1.py` and `build_n16_study1.py`, with a short README. Nothing imports them, and the pipeline of Study 2 does not use them. The builders of Study 2 (`build_01.py` to `build_08.py`, `common.py`) stay where they are, because `pipeline.py`, `make_supporting.py` (S6 File) and `review_checks.py` read them.
+- `results/08_paper/zenodo_file_manifest.csv` still lists the two old paths: it records the files as they were when notebook 08 ran and is not rewritten.
