@@ -828,3 +828,9 @@ None of these may be scored before N20.
 - **S4 File** keeps eight tables, lettered A to H again: screening of each source (A), cue interventions (B), human-validation sample (C), sensitivity and exploratory analyses (D), generation runs (E), retained outputs (F), measured change (G), validation performance (H). Every reference to an S4 table was changed to the new letters (main text, S9 File, S2 File through `paper/REFORMS_CHECKLIST.md`, and the S4 list in the supporting-information section).
 - **Table numbers in the main text** moved: the mitigation table is now Table 7, the endpoint table Table 8, the human-validation table Table 9, the false-alarm table Table 10. The REFORMS checklist (S2 File) and the figures README were updated.
 - The main text now has 35 pointers to supporting files (53 before D110). No number, claim or result changed. Main text 36 pages; S4 File 4 pages.
+
+## D112 — 2026-12-25 — Name of Md Kishor Morol's lab corrected (owner)
+
+- **Correction.** The lab is **ELITE Research Lab, LLC** (Queens, NY, United States), not "4ELITE". The "4" was an affiliation number in the source from which the name was copied on 2026-11-29 and was read as part of the name. Crossref records of the author's 2026 papers also give "ELITE Research Lab".
+- **Fixed** in the manuscript (affiliation 5 and the Data availability section), `CITATION.cff`, `.zenodo.json`, `paper/ETHICS_AND_DECLARATIONS.md` and `paper/DATA_AVAILABILITY_STATEMENT.md`. Earlier entries of this log that say "4ELITE" (D039 onwards) are left as written; read them as ELITE Research Lab.
+- Zenodo versions that are already published keep their files; the next release will carry the correct name.

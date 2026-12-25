@@ -12,7 +12,7 @@ The manuscript section *Ethics statement* in `plos/main.tex` is the current text
 
 ## Author affiliations
 **Confirmed affiliations (owner, 2026-11-29):**
-- Md Kishor Morol: 4ELITE Research Lab, LLC, Queens, NY, United States.
+- Md Kishor Morol: ELITE Research Lab, LLC, Queens, NY, United States.
 - Kahakashan Ashraf: Department of Computer Science and Engineering, Chittagong University of Engineering and Technology, Chattogram 4349, Bangladesh. Kahakashan Ashraf supervised the study (CRediT: Supervision).
 - Dipra Das: Melbourne Institute of Technology, Sydney, New South Wales, Australia.
 - Johora Bibi Juhi: Department of Computer Science and Engineering, East Delta University, Chattogram 4209, Bangladesh.
@@ -20,7 +20,7 @@ The manuscript section *Ethics statement* in `plos/main.tex` is the current text
 
 These three were given by the owner on 2026-11-30 and replace the earlier "EliteLab" entry (D046). To confirm before submission: the
 school or faculty names and the campus address of the Melbourne Institute of Technology. Otherwise settled: the owner confirmed on 2026-11-30 that the three
-authors study there and that 4ELITE is not a second affiliation.
+authors study there and that ELITE Research Lab is not a second affiliation.
 Personal contact emails are held by the authors and are not stored in the repository; only the corresponding author's
 address appears in the manuscript. Consequence for ethics: the authors have institutions, so the ratings by the authors and by the two outside raters
 should be covered by an institutional determination (to be arranged by Md Kishor Morol; corresponding author not yet named).
