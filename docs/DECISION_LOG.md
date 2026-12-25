@@ -815,3 +815,9 @@ None of these may be scored before N20.
 
 - `scripts/notebook_builders/archive_build_n15.py` and `archive_build_n16.py` (builders of the Study 1 notebooks) moved to `scripts/notebook_builders/archive/` as `build_n15_study1.py` and `build_n16_study1.py`, with a short README. Nothing imports them, and the pipeline of Study 2 does not use them. The builders of Study 2 (`build_01.py` to `build_08.py`, `common.py`) stay where they are, because `pipeline.py`, `make_supporting.py` (S6 File) and `review_checks.py` read them.
 - `results/08_paper/zenodo_file_manifest.csv` still lists the two old paths: it records the files as they were when notebook 08 ran and is not rewritten.
+
+## D110 — 2026-12-25 — Fewer pointers to the supporting files in the main text (owner)
+
+- **Why.** The main text pointed to a supporting file 53 times (S9 24 times, often only "described in S9"), which interrupts reading.
+- **Done.** Eighteen pointers that only said where more detail is were removed (seventeen to S9 File, one to S8 File), among them the three S9 pointers in the clustered-test paragraph and the "reports them in full" sentences of the Methods and the Results. One sentence at the start of Materials and methods now names S9 File and S8 File once. Pointers that give the source of a number or a table (Table B in S4 File, S1 Table, S5 File, the figures) and pointers to content that is not in the main text (for example the abstention and AUPRC results) stay. The main text now has 37 pointers (S9 File 8).
+- No number, claim or result changed. Main text 35 pages.
