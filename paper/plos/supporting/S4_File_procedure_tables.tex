@@ -14,24 +14,6 @@ Supporting information for ``AI-assisted writing and false phishing alarms: A pr
 
 \begin{table}[!ht]\small
 \centering
-\caption{\textbf{Language models used for generation and filtering.} Revisions are the first eight characters of the pinned commit hash.}
-\begin{tabular}{|p{1.9in}|p{0.8in}|p{0.9in}|p{2.1in}|}
-\hline
-\textbf{Model} & \textbf{Revision} & \textbf{Precision} & \textbf{Role} \\ \thickhline
-Qwen2.5-7B-Instruct & a09a3545 & float16 & test generator \\ \hline
-Phi-3.5-mini-instruct & 2fe19245 & float16 & test generator \\ \hline
-OLMo-2-1124-7B-Instruct & 470b1fba & float16 & training generator (M1, M5) \\ \hline
-Qwen2.5-14B-Instruct & cf98f3b3 & 4-bit NF4 & exploratory generator (X2) \\ \hline
-Mistral-7B-Instruct-v0.3 & c170c708 & float16 & exploratory generator (X5) \\ \hline
-all-MiniLM-L6-v2 & 1110a243 & --- & similarity filter and measured change \\ \hline
-\end{tabular}
-\begin{flushleft} All generations used temperature 0.7, top-$p$ 0.95 and at most 2,048 new tokens, sampled with per-batch seeds. The manipulation check used the same embedder.
-\end{flushleft}
-\label{table3}
-\end{table}
-
-\begin{table}[!ht]\small
-\centering
 \caption{\textbf{Screening of each source.} Messages examined, excluded by reason and kept.}
 \begin{tabular}{|p{1.45in}|r|r|r|r|r|r|r|r|}
 \hline
@@ -49,23 +31,6 @@ LLMGen & 3,746 & 0 & --- & --- & 0 & 0 & 0 & 3,746 \\ \hline
 \begin{flushleft} Short, fewer than 20 words; Long, more than 1,500 words; Lang., not detected as English; Linked, exact or near-duplicate link to a training or validation email; Dup., near-duplicate within the cell. Dashes: rule not applied to that source. From the R2 legitimate pool, 6,000 emails (4,815 CEAS-08 and 1,185 SpamAssassin) were drawn by proportional stratified sampling. In the in-source test set, 18 parents (3 legitimate, 15 phishing) linked to training or validation data were removed, leaving 139 and 147.
 \end{flushleft}
 \label{tabscreen}
-\end{table}
-
-\begin{table}[!ht]\small
-\centering
-\caption{\textbf{Training and validation sets.} L, legitimate; P, phishing.}
-\begin{tabular}{|p{0.95in}|r|r|r|p{3.3in}|}
-\hline
-\textbf{Set} & \textbf{L} & \textbf{P} & \textbf{Total} & \textbf{Content} \\ \thickhline
-R1 & 665 & 753 & 1,418 & In-source training split (primary regime); M4 uses the same emails after normalisation \\ \hline
-R2 (M3) & 6,065 & 1,882 & 7,947 & R1 plus 5,400 CEAS-08 and SpamAssassin legitimate emails and 1,129 Nazario 2015--2021 phishing emails \\ \hline
-R2 sensitivity & 6,065 & 4,602 & 10,667 & R2 plus 2,720 Nigerian-fraud emails as phishing \\ \hline
-M1, M2 & 2,832 & 753 & 3,585 & R1 plus 1,995 rewrites supplied with the in-source corpus and 172 OLMo-2 rewrites of training legitimate emails \\ \hline
-M5 & 813 & 901 & 1,714 & R1 plus 148 OLMo-2 composed legitimate emails and 148 OLMo-2 rewrites of training phishing \\ \hline
-Validation, R1 & 143 & 161 & 304 & In-source validation split \\ \hline
-Validation, R2 & 743 & 287 & 1,030 & R1 validation plus a 10\% group-stratified hold-out of the added sources \\ \hline
-\end{tabular}
-\label{tabtrain}
 \end{table}
 
 \begin{table}[!ht]\small
@@ -224,24 +189,6 @@ D5 with M5 & R1 & 304 & 0.9987 (0.9981--0.9991) & 0.0007 (0.0005--0.0031) & 99.4
 \begin{flushleft} The false-positive rate at $\tau_5$ on the validation set is 4.9\% (R1) or 4.7 to 5.0\% (R2) by construction. Scores of different detectors are not on a common scale.
 \end{flushleft}
 \label{tabval}
-\end{table}
-
-\begin{table}[!ht]\small
-\centering
-\caption{\textbf{Detectors, fixed in advance.} D2 and D5 are primary. The same text (subject followed by body) is the only input of every detector.}
-\begin{tabular}{|l|p{2.0in}|p{3.1in}|}
-\hline
-\textbf{ID} & \textbf{Model} & \textbf{Setting} \\ \thickhline
-D1 & TF-IDF logistic regression & word 1--2-grams, up to 120,000 features, minimum document frequency 2, maximum document frequency 0.98, sublinear term frequency; $C \in \{0.1, 1, 10\}$ by train-only grouped 5-fold CV (average precision) \\ \hline
-D2 & TF-IDF linear SVM & same features; squared-hinge loss; sigmoid (Platt) calibration with 3 folds; balanced class weights \\ \hline
-D3 & TF-IDF complement naive Bayes & same features; $\alpha \in \{0.1, 0.5, 1\}$ by inner CV \\ \hline
-D4 & DistilBERT-base-uncased & as D5, with 2 epochs \\ \hline
-D5 & RoBERTa-base & 256 tokens (128 head + 128 tail); learning rate $2\times10^{-5}$; batch 16; 4 epochs, keeping the epoch with the highest validation average precision; weight decay 0.01; 6\% warm-up; 5 seeds, ensemble mean probability \\ \hline
-D6 & Granite-3.1-8B-Instruct & zero-shot; the score is the sigmoid of the difference between the log-sum-exp first-token logits of ``phishing'' and of ``legitimate'' (all casing and leading-space variants) \\ \hline
-\end{tabular}
-\begin{flushleft} Seeds 2026 to 2030. Enron and the 2022--2025 Nazario archives are excluded from every training set. Thresholds use the validation set of the same regime only. CV, cross-validation.
-\end{flushleft}
-\label{tabdet}
 \end{table}
 
 \end{document}
